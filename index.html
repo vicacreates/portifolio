@@ -72,18 +72,33 @@
         </div>
       </div>
 
+      <!-- Layer: sticker on top of the cutting mat. Position, size and tilt
+           are in styles.css (.hero__layer--sticker, .hero__sticker-img for
+           the rotate). Shadow wrapper same pattern as everywhere else in
+           this scene. -->
+      <div class="hero__layer hero__layer--sticker" data-depth="18">
+        <div class="hero__sticker-shadow">
+          <img src="assets/hero-sticker.png" alt="" class="hero__sticker-img" />
+        </div>
+      </div>
+
       <!-- Layer: glasses resting on top of the cutting mat. Position, size
            and tilt are in styles.css (.hero__layer--glasses,
-           .hero__glasses-img for the rotate). -->
+           .hero__glasses-img for the rotate). Shadow wrapper stays unrotated
+           (same reason as the mat/pen) so the shadow falls straight down. -->
       <div class="hero__layer hero__layer--glasses" data-depth="22">
-        <img src="assets/hero-glasses.png" alt="" class="hero__glasses-img" />
+        <div class="hero__glasses-shadow">
+          <img src="assets/hero-glasses.png" alt="" class="hero__glasses-img" />
+        </div>
       </div>
 
       <!-- Layer: post-it note on the mat. Position, size and tilt are set
            in styles.css (.hero__layer--postit for top/left/width,
            .hero__postit-img for the rotate) — tweak the values there. -->
       <div class="hero__layer hero__layer--postit" data-depth="20">
-        <img src="assets/hero-postit.png" alt="" class="hero__postit-img" />
+        <div class="hero__postit-shadow">
+          <img src="assets/hero-postit.png" alt="" class="hero__postit-img" />
+        </div>
       </div>
 
       <!-- Layer: pen resting across the mat — same shadow/rotation split as the mat -->
@@ -96,32 +111,15 @@
       <!-- Layer: phone with looping video, resting on top of the cutting mat -->
       <div class="hero__layer hero__layer--phone" data-depth="40">
         <div class="iphone-mockup">
-          <!--
-            The 4 values below position the video inside assets/hero-phone.png.
-            They're percentages of that PNG's own canvas (currently 2500x2500,
-            with the phone silhouette centered inside it — lots of transparent
-            padding on the sides), so they stay correct at any render size.
-
-            To re-measure for a different hero-phone.png: open the file, find
-            the pixel box of the screen cutout (the transparent hole in the
-            frame) and convert to % of the full image — e.g. screen starts
-            764px from the left on a 2500px-wide image = 764/2500 = 30.6%.
-              --video-top    = screen's distance from the top
-              --video-left   = screen's distance from the left
-              --video-width  = screen width
-              --video-height = screen height
-              --video-radius = corner rounding, in px (doesn't need remeasuring
-                                unless the screen corners look noticeably off)
-
-            --phone-tilt rotates the whole phone (frame + video together, as
-            one rigid object) so it looks like it's resting at an angle on
-            the mat, matching the tilt on the mat/pen.
-          -->
-          <div class="phone-wrap" style="--video-top:11.4%; --video-left:30.6%; --video-width:39%; --video-height:81%; --video-radius:20px; --phone-tilt:-8deg;">
+          <!-- Video position/size inside the phone (top/left/width/height),
+               corner radius and phone tilt are all set in styles.css on
+               .phone-wrap — move/resize the video there without touching
+               this markup or assets/hero-phone.png. -->
+          <div class="phone-wrap">
             <!-- Clipping wrapper: clips video to screen rect, then transforms it -->
             <div class="phone-screen-clip">
               <video class="phone-video" autoplay muted loop playsinline preload="auto">
-                <source src="assets/your-video.mp4" type="video/mp4" />
+                <source src="assets/your-video.h264.mp4" type="video/mp4" />
               </video>
             </div>
             <!-- PNG frame on top — naturally covers video edges -->

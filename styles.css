@@ -359,9 +359,9 @@ ul { list-style: none; }
 
 /* Cutting mat, tilted on the desk like the reference */
 .hero__layer--mat {
-  top: -2%;
+  top: 1%;
   left: 36%;
-  width: 64%;
+  width: 70%;
   z-index: 3;
 }
 /* Shadow wrapper stays unrotated — filter is computed in screen space here,
@@ -376,13 +376,36 @@ ul { list-style: none; }
   transform: rotate(-14deg);
 }
 
-/* Glasses resting on top of the cutting mat. Shadow already baked into the
-   PNG. Same rotation-on-the-img rule as the clips above. */
-.hero__layer--glasses {
-  top: 6%;
+/* Sticker resting on top of the cutting mat. Same shadow/rotation split as
+   the mat/pen: shadow on the outer (unrotated) wrapper, tilt on the img. */
+.hero__layer--sticker {
+  top: 14%;
   left: 36%;
-  width: 30%;
+  width: 12%;
   z-index: 4;
+}
+.hero__sticker-shadow {
+  filter: drop-shadow(0 6px 10px rgba(20,12,4,0.28));
+}
+.hero__sticker-img {
+  width: 100%;
+  height: auto;
+  transform: rotate(10deg);
+}
+
+/* Glasses resting on top of the cutting mat. Two shadow layers (like the
+   pen/phone) since they have real thickness — a tight contact shadow near
+   the frame + a softer, wider one underneath. */
+.hero__layer--glasses {
+  top: -3%;
+  left: 43%;
+  width: 36%;
+  z-index: 5;
+}
+.hero__glasses-shadow {
+  filter:
+    drop-shadow(0 4px 4px rgba(20,12,4,0.34))
+    drop-shadow(0 12px 16px rgba(20,12,4,0.20));
 }
 .hero__glasses-img {
   width: 100%;
@@ -390,26 +413,28 @@ ul { list-style: none; }
   transform: rotate(-25deg);
 }
 
-/* Post-it note on the mat. Shadow is already baked into the PNG, so there's
-   no filter/box-shadow to add here — just position, size and tilt. */
+/* Post-it note on the mat. Thin and flat, so a single soft shadow reads best. */
 .hero__layer--postit {
-  top: 24%;
+  top: 26%;
   left: 65%;
   width: 22%;
-  z-index: 5;
+  z-index: 6;
+}
+.hero__postit-shadow {
+  filter: drop-shadow(0 8px 14px rgba(20,12,4,0.30));
 }
 .hero__postit-img {
   width: 100%;
   height: auto;
-  transform: rotate(20deg);
+  transform: rotate(10deg);
 }
 
 /* Pen, resting diagonally across the mat */
 .hero__layer--pen {
-  top: 2%;
+  top: 1%;
   left: 60%;
   width: 24%;
-  z-index: 6;
+  z-index: 7;
 }
 /* Same overhead light as the mat/phone: straight-down shadow, tight contact
    shadow near the pen + a softer, wider spread underneath it. Unrotated
@@ -422,7 +447,7 @@ ul { list-style: none; }
 .hero__pen-img {
   width: 100%;
   height: auto;
-  transform: rotate(38deg);
+  transform: rotate(15deg);
 }
 
 /* Phone with the looping video, resting on top of the cutting mat.
@@ -435,7 +460,7 @@ ul { list-style: none; }
   left: 40%;
   width: 30%;
   min-width: 190px;
-  z-index: 7;
+  z-index: 8;
 }
 
 /* ---- Text content, sits above the whole scene ---- */
@@ -554,7 +579,7 @@ ul { list-style: none; }
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: float 5s ease-in-out infinite;
+ 
 }
 
 @keyframes float {
@@ -562,15 +587,20 @@ ul { list-style: none; }
   50%       { transform: translateY(-18px); }
 }
 
-/* --video-top/left/width/height/radius/tilt are set inline on this element
-   in index.html (right next to the <img>) so they're quick to find and tune
-   — see the comment there for how to measure new values. Fallbacks here
-   only apply if that inline style is ever removed. */
+/* Video position/size inside the phone screen — edit these 4 directly to
+   move/resize the video WITHOUT touching the phone image or its own
+   position/size (.hero__layer--phone, further down). They're percentages of
+   assets/hero-phone.png's own canvas (currently a 2500x2500 square with the
+   phone centered inside it), not of the phone silhouette itself, so a
+   width/height of 100% would fill that whole square, not just the screen —
+   that's why they're well under 100%. Increase --video-width/--video-height
+   to make the video bigger inside the frame, adjust --video-top/--video-left
+   to slide it around; nothing else needs to change. */
 .phone-wrap {
-  --video-top:    11.4%;
-  --video-left:   30.6%;
-  --video-width:  39%;
-  --video-height: 81%;
+  --video-top:    7.8%;
+  --video-left:   30.4%;
+  --video-width:  40.6%;
+  --video-height: 85%;
   --video-radius: 20px;
   --video-tilt:   rotate(0deg);
   --phone-tilt:   -8deg; /* tilts the whole phone (frame + video together), like it's resting casually on the mat */
