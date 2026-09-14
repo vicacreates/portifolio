@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victoria Caroline  — Digital Creative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
+    <ul class="nav__links">
+      <li><a href="#" class="nav__link">Home</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="#about" class="nav__link">About</a></li>
+      <li><a href="#contact" class="nav__link">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn--sm">Let's talk</a>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#" class="nav__link">Home</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="#about" class="nav__link">About</a></li>
+      <li><a href="#contact" class="nav__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <div class="hero__badge fade-up">
+        <span class="badge__dot"></span>
+        Ready to create
+      </div>
+      <h1 class="hero__title fade-up delay-1">
+        I turn <span style="color:#FC98A4">ideas</span> into<br />
+        <span class="highlight">strategy</span> &<br />
+        <span style="color:#FC98A4">strategy</span> into <span class="highlight">results.</span>
+      </h1>
+      <p class="hero__sub fade-up delay-2">
+       I'm Victoria Caroline, a digital creative working across social strategy, campaign development, and community building, crafted with intentionality and a designer's eye for what makes people stop scrolling.
+      <div class="hero__stats fade-up delay-3">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="40" data-suffix="+">0</span>
+          <span class="hero__stat-label">Brands collab</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="47" data-suffix="k">0</span>
+          <span class="hero__stat-label">Community built</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="1900" data-suffix="%">0</span>
+          <span class="hero__stat-label">Campaign reach</span>
+        </div>
+      </div>
+      <div class="hero__cta fade-up delay-3">
+        <a href="#work" class="btn btn--primary">View my work</a>
+        <a href="#contact" class="btn btn--ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero__image hero__image--anim">
+      <div class="iphone-mockup">
+        <div class="phone-wrap">
+          <!-- Clipping wrapper: clips video to screen rect, then transforms it -->
+          <div class="phone-screen-clip">
+            <video class="phone-video" autoplay muted loop playsinline preload="auto">
+              <source src="assets/your-video.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <!-- PNG frame on top — naturally covers video edges -->
+          <img src="assets/iphone 15 png.png" alt="" class="phone-img" />
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Social Media</span><span class="ticker__dot">✦</span>
+      <span>Campaign Management</span><span class="ticker__dot">✦</span>
+      <span>Community Building</span><span class="ticker__dot">✦</span>
+      <span>Content Creation</span><span class="ticker__dot">✦</span>
+      <span>UGC Production</span><span class="ticker__dot">✦</span>
+      <span>Storytelling</span><span class="ticker__dot">✦</span>
+      <span>Photography</span><span class="ticker__dot">✦</span>
+      <span>Brand Strategy</span><span class="ticker__dot">✦</span>
+      <span>Photography</span><span class="ticker__dot">✦</span>
+      <span>Social Media</span><span class="ticker__dot">✦</span>
+      <span>Campaign Management</span><span class="ticker__dot">✦</span>
+      <span>Community Building</span><span class="ticker__dot">✦</span>
+      <span>Content Creation</span><span class="ticker__dot">✦</span>
+      <span>UGC Production</span><span class="ticker__dot">✦</span>
+      <span>Storytelling</span><span class="ticker__dot">✦</span>
+      <span>Photography</span><span class="ticker__dot">✦</span>
+      <span>Brand Strategy</span><span class="ticker__dot">✦</span>
+      <span>Photography</span><span class="ticker__dot">✦</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__label">Selected Work</span>
+        <h2 class="section__title">Projects I'm proud of</h2>
+      </div>
+
+      <!-- PROJECT 01 -->
+      <div class="proj fade-up" data-project="0">
+        <div class="proj__left">
+          <span class="proj__num">01</span>
+          <h3 class="proj__title">Gamestreet 1 </h3>
+          <p class="proj__meta">Jan - Jun 2026 &nbsp;·&nbsp; <span>Social media & Digital Creative</span></p>
+          <p class="proj__desc">
+            Sole owner of social media across Instagram, TikTok, and LinkedIn, handling
+content planning, filming, editing, posting, and performance tracking end to
+end. Also produce design assets for internal marketing needs.
+    
+          </p>
+
+          <ul class="proj__items">
+            <li class="proj__item active" data-src="assets/project1.mp4" data-type="video" data-label="Social Media" data-tags="Linkedin, Instagram, Tiktok">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Digital Creative</strong>
+                <span>Video Production, Photoshop, Content Creation</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project1b.jpg" data-type="image" data-label="Digital Creative" data-tags="Canva, Photoshop, Content Creation">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Social Media</strong>
+                <span>Instagram, Tiktok, Linkedin</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project1c.png" data-type="image" data-label="Internal Marketing" data-tags="campaign, social, e-mail">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Internal Marketing</strong>
+                <span>Digital & Physical Campaigns, Email Marketing</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+          </ul>
+
+          <div class="proj__tags">
+            <span>Social Media</span>
+            <span>Digital Design</span>
+            <span>Content Creation</span>
+            <span>Marketing Campaign</span>
+          </div>
+        </div>
+        <div class="proj__right" style="--img-pos: center center"> <!-- 01: esq/dir center | top/bottom -->
+          <div class="proj__img-wrap">
+            <img src="assets/project1a.jpg" alt="Project One" class="proj__img" />
+            <video class="proj__video" muted loop playsinline style="display:none"></video>
+          </div>
+          <div class="proj__img-label">
+            <span class="proj__img-title">Social Media</span>
+            <span class="proj__img-tags">Linkedin, Instagram, Tiktok</span>
+          </div>
+          <a href="project-gamestreet.html" class="proj__corner-btn" aria-label="View project">↗</a>
+        </div>
+      </div>
+
+      <!-- PROJECT 02 -->
+      <div class="proj fade-up delay-1" data-project="1">
+        <div class="proj__left">
+          <span class="proj__num">02</span>
+          <h3 class="proj__title">Svensk Musikvår 2026</h3>
+          <p class="proj__meta"> Mars 26 &nbsp;·&nbsp; <span> Social Media & Event Coverage</span></p>
+          <p class="proj__desc">
+Sole social media producer for Svensk Musikvår 2026, a month-long
+music event in Stockholm. Handled full-cycle content production
+including photography, video recording, daily Instagram Stories and Reels,
+and a paid ad campaign on a 540 SEK budget — achieving 94.8K+ views
+and 11.2K+ accounts reached, with the majority of results driven
+organically.          </p>
+
+          <ul class="proj__items">
+            <li class="proj__item active" data-src="assets/project2.mp4" data-type="video" data-label="Social Media" data-tags="Instagram, Facebook">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Social Media</strong>
+                <span>Instagram, Facebook</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project2.jpg" data-type="image" data-label="Campaign Management" data-tags="Meta Ads">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Campaign Management</strong>
+                <span>Meta Ads</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project2c.jpg" data-type="image" data-label="VideoMaker &amp; Photography" data-tags="CapCut, Photoshop, Lightroom">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>VideoMaker & Photography</strong>
+                <span>CapCut, Photoshop, Lightroom</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+          </ul>
+
+          <div class="proj__tags">
+            <span>Social Media</span>
+            <span>Event Coverage</span>
+            <span>Marketing Campaign</span>
+            <span>Content Creation</span>
+          </div>
+        </div>
+        <div class="proj__right" style="--img-pos: left center"> <!-- 02: esq/dir center | top/bottom -->
+          <div class="proj__img-wrap">
+            <img src="assets/project2a.jpg" alt="Project Two" class="proj__img" />
+            <video class="proj__video" muted loop playsinline style="display:none"></video>
+          </div>
+          <div class="proj__img-label">
+            <span class="proj__img-title">Social Media</span>
+            <span class="proj__img-tags">Instagram, Facebook</span>
+          </div>
+          <a href="project-svensk.html" class="proj__corner-btn" aria-label="View project">↗</a>
+        </div>
+      </div>
+
+      <!-- PROJECT 03 -->
+      <div class="proj fade-up delay-2" data-project="2" data-video-scale="1.25">
+        <div class="proj__left">
+          <span class="proj__num">03</span>
+          <h3 class="proj__title">Havocville Campaign</h3>
+          <p class="proj__meta">Set 2025 &nbsp;·&nbsp; <span>Digital Creative & Campaign Strategist</span></p>
+          <p class="proj__desc">
+           A two-month digital marketing campaign for Dice Coalition Games, built from scratch to promote the global launch of Havocville at SPIEL Essen 2025 — driving a 1,900% increase in reach and 7,300%+ growth in link clicks with a minimal budget.
+          </p>
+
+          <ul class="proj__items">
+            <li class="proj__item active" data-src="assets/project3.mp4" data-type="video" data-label="Creative Direction" data-tags="art direction, concept">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Creative Direction</strong>
+                <span>Content Planning & Creation, Creative Direction, Visual Identity, Copywriting</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project3b.jpg" data-type="image" data-label="Social &amp; Digital Ads" data-tags="social, paid media">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Strategy & Growth</strong>
+                <span>Campaign Strategy, Community Engagement, Performance Tracking</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project3c.jpg" data-type="image" data-label="Print &amp; OOH" data-tags="print, packaging">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Photography & Visual Storytelling</strong>
+                <span>Product Photography, Launch Visuals, Photo Editing</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+          </ul>
+
+          <div class="proj__tags">
+            <span>Digital Creative</span>
+            <span>Marketing Campaign</span>
+            <span>Social Media</span>
+            <span>Content Creation</span>
+          </div>
+        </div>
+        <div class="proj__right" style="--img-pos: left center"> <!-- 03: esq/dir center | top/bottom -->
+          <div class="proj__img-wrap">
+            <img src="assets/project3a.jpg" alt="Project Three" class="proj__img" />
+            <video class="proj__video" muted loop playsinline style="display:none"></video>
+          </div>
+          <div class="proj__img-label">
+            <span class="proj__img-title">Creative Direction</span>
+            <span class="proj__img-tags">art direction, concept</span>
+          </div>
+          <a href="project-havocville.html" class="proj__corner-btn" aria-label="View project">↗</a>
+        </div>
+      </div>
+
+      <div class="work__see-all fade-up">
+        <a href="projects.html" class="btn btn--ghost">See all my works ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container about__inner">
+      <div class="about__image fade-in">
+        <div class="about__img-wrap" style="--about-photo-size: 85%">
+          <img src="assets/about.gif" alt="About Your Name" />
+          <!-- 5 fotos extras em PNG — substitua pelos seus arquivos -->
+          <img src="assets/about-extra-1.png" class="about__extra about__extra--1" alt="" />
+          <img src="assets/about-extra-2.png" class="about__extra about__extra--2" alt="" />
+          <img src="assets/about-extra-3.png" class="about__extra about__extra--3" alt="" />
+          <img src="assets/about-extra-4.png" class="about__extra about__extra--4" alt="" />
+          <img src="assets/about-extra-5.png" class="about__extra about__extra--5" alt="" />
+        </div>
+      </div>
+      <div class="about__content fade-up">
+        <span class="section__label">About me</span>
+        <div class="about__title-row">
+          <div class="about__avatar">
+            <img src="assets/about.png" alt="Victoria Caroline" />
+          </div>
+          <h2 class="section__title">A creative who loves<br />solving problems</h2>
+        </div>
+        <p class="about__text">I'm a digital creative with a passion for design, storytelling, and building things that matter. With over 5 years of experience, I've worked with startups, agencies, and established brands to bring ideas to life.</p>
+        <p class="about__text">When I'm not designing, you'll find me exploring new coffee spots, obsessing over typography, or hiking somewhere beautiful.</p>
+        <div class="about__stats">
+          <div class="about__stat">
+            <span class="about__stat-num hero__stat-num" data-target="40" data-suffix="+">0</span>
+            <span class="about__stat-label">Brands collab</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-num hero__stat-num" data-target="47" data-suffix="k">0</span>
+            <span class="about__stat-label">Community built</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-num hero__stat-num" data-target="1900" data-suffix="%">0</span>
+            <span class="about__stat-label">Campaign reach</span>
+          </div>
+        </div>
+        <div class="about__btns">
+          <a href="https://drive.google.com/file/d/1RST8WDqU2vkO8xH4AnE8R51PPhLvQKWH/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener">Download Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV / EXPERIENCE -->
+  <section class="section cv-section">
+    <div class="container">
+      <div class="cv__inner">
+
+        <div class="cv__right fade-up">
+          <div class="cv__timeline">
+
+            <div class="cv__item">
+              <span class="cv__date">JAN 2026 – PRESENT</span>
+              <span class="cv__dot cv__dot--current"></span>
+              <div class="cv__body">
+                <h4 class="cv__role">Digital Creative & Social Media Intern</h4>
+                <p>Sole owner of social media across Instagram, TikTok, and LinkedIn, handling content planning, filming, editing, posting, and performance tracking end to end. Also produce design assets for internal marketing needs.</p>
+              </div>
+            </div>
+
+            <div class="cv__item">
+              <span class="cv__date">FEB 2024 – PRESENT</span>
+              <span class="cv__dot cv__dot--current"></span>
+              <div class="cv__body">
+                <h4 class="cv__role">Content Creator and Strategist</h4>
+                <p><strong>Content Production & Localization:</strong><br>
+                • Created engaging content at @vicksecretgarden on Instagram, growing and engaging a community of 24K followers and 7.7M reach. Also 16K followers and 10.5M views on Facebook.<br>
+                • Created high-performing User-Generated Content (UGC) for over 40 geek and technology brands.<br>
+                • Developed digital content for MangaPlaza (global manga platform), in collaboration with Influencer Japan.<br>
+                • Produced localized Instagram content and event coverage in Portuguese for Swedish clients.</p>
+                <p><strong>Digital Marketing & Campaign Management:</strong><br>
+                • Led the creation, production, and management of the two-month digital marketing campaign for Havocville (Dice Coalition Games) at SPIEL Essen 2025 — reaching 63,800 unique accounts (+1900%), 99,200 video views (+718%), and 741 link clicks (+7,300%) on a budget of ~€270.<br>
+                • Executed rebranding and content strategy for NoorD Consulting.</p>
+                <p><strong>Event Coverage & Social Media:</strong><br>
+                • Sole social media producer for Svensk Musikvår 2026, a month-long music event in Stockholm. Handled full-cycle content production including photography, video recording, daily Instagram Stories and Reels, and a paid ad campaign on a 540 SEK budget — achieving 94.8K+ views and 11.2K+ accounts reached, with the majority of results driven organically.</p>
+              </div>
+            </div>
+
+            <div class="cv__item">
+              <span class="cv__date">JAN 2018 – JAN 2024</span>
+              <span class="cv__dot cv__dot--past"></span>
+              <div class="cv__body">
+                <h4 class="cv__role">Civil Engineering Career</h4>
+                <p>Experience across multiple roles in engineering and project management, developing skills in planning, cost control, and cross-functional collaboration with leading companies in Brazil and Sweden.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS TICKER -->
+  <div class="tools-ticker">
+    <p class="tools-ticker__label">Tools that power my every day:</p>
+    <div class="tools-ticker__wrap">
+      <div class="tools-ticker__track">
+        <!-- coloque seus 9 PNGs em assets/tool-1.png … tool-9.png -->
+        <span class="tools-ticker__item"><img src="assets/tool-1.png" alt="Lightroom" /><span>Lightroom</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-2.png" alt="ProCreate" /><span>ProCreate</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-3.png" alt="MS Project" /><span>MS Project</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-4.png" alt="Canva" /><span>Canva</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-5.png" alt="CapCut" /><span>CapCut</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-6.png" alt="Tool 6" /><span>Tool 6</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-7.png" alt="Tool 7" /><span>Tool 7</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-8.png" alt="Tool 8" /><span>Tool 8</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-9.png" alt="Tool 9" /><span>Tool 9</span></span><span class="ticker__dot">✦</span>
+        <!-- duplicado para loop contínuo -->
+        <span class="tools-ticker__item"><img src="assets/tool-1.png" alt="Lightroom" /><span>Lightroom</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-2.png" alt="ProCreate" /><span>ProCreate</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-3.png" alt="MS Project" /><span>MS Project</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-4.png" alt="Canva" /><span>Canva</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-5.png" alt="CapCut" /><span>CapCut</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-6.png" alt="Tool 6" /><span>Tool 6</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-7.png" alt="Tool 7" /><span>Tool 7</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-8.png" alt="Tool 8" /><span>Tool 8</span></span><span class="ticker__dot">✦</span>
+        <span class="tools-ticker__item"><img src="assets/tool-9.png" alt="Tool 9" /><span>Tool 9</span></span><span class="ticker__dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__label">Kind words</span>
+        <h2 class="section__title">What clients say</h2>
+      </div>
+      <div class="testimonials__grid">
+
+        <div class="testimonial__card fade-up">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"Working with [Your Name] was an absolute pleasure. They brought our brand vision to life in a way we couldn't have imagined. Highly recommend!"</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar"></div>
+            <div>
+              <strong>Client Name</strong>
+              <span>CEO, Company Name</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial__card fade-up delay-1">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"Exceptional creative thinking and flawless execution. The new website has increased our conversion rate significantly. Amazing work!"</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar"></div>
+            <div>
+              <strong>Client Name</strong>
+              <span>Marketing Director, Startup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial__card fade-up delay-2">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"Delivered beyond expectations — on time, on budget, and with incredible attention to detail. A true professional and talented creative."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar"></div>
+            <div>
+              <strong>Client Name</strong>
+              <span>Founder, Agency</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial__card fade-up delay-1">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"The rebrand transformed how our customers perceive us. We've seen measurable growth in brand recognition and customer trust."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar"></div>
+            <div>
+              <strong>Client Name</strong>
+              <span>Brand Manager, Retailer</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__left fade-up">
+        <span class="section__label">Let's work together</span>
+        <h2 class="contact__title">Have a project<br />in mind?</h2>
+        <p class="contact__sub">I'm currently available for freelance projects and full-time opportunities. Let's build something great together.</p>
+        <div class="contact__info">
+          <a href="mailto:victoria@caroline.eng.br" class="contact__email">victoria@caroline.eng.br</a>
+          <div class="contact__socials">
+            <a href="https://www.linkedin.com/in/victoriacarolinecerqueira/" class="social__link" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.instagram.com/vicksecretgarden" class="social__link" target="_blank" rel="noopener">Instagram</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <p class="footer__copy">© 2026 Victoria Caroline. All rights reserved.</p>
+      <a href="#hero" class="footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

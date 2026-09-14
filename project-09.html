@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 09 — Victoria Caroline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
+    <ul class="nav__links">
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="btn btn--sm">Let's talk</a>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- PROJECT HERO -->
+  <section class="proj-hero">
+    <div class="proj-hero__img">
+      <img src="" alt="[Project Title]" style="background: var(--surface);" />
+    </div>
+    <div class="proj-hero__overlay">
+      <a href="projects.html" class="proj-back">← All projects</a>
+      <span class="proj-hero__cat">[Category · Role]</span>
+      <h1 class="proj-hero__title">[Project Title]</h1>
+    </div>
+  </section>
+
+  <!-- PROJECT META -->
+  <section class="proj-meta">
+    <div class="container proj-meta__grid">
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Role</span>
+        <p class="proj-meta__value">[Your Role]</p>
+      </div>
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Year</span>
+        <p class="proj-meta__value">[Month Year]</p>
+      </div>
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Tools</span>
+        <p class="proj-meta__value">[Tools Used]</p>
+      </div>
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Platforms</span>
+        <p class="proj-meta__value">[Platforms / Channels]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="proj-overview">
+    <div class="container proj-overview__inner">
+      <h2>Overview</h2>
+      <p>[Write a 2–3 sentence summary of the project — what it was, what your role was, and what you achieved.]</p>
+      <p>[Add any additional context about the brand, challenge, or creative approach.]</p>
+    </div>
+  </section>
+
+  <!-- PROJECT CONTENT -->
+  <section class="proj-content">
+    <div class="container">
+
+      <div class="proj-content__block">
+        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+      </div>
+
+      <div class="proj-content__text">
+        <h3>[Section Title]</h3>
+        <p>[Describe this aspect of the project in detail.]</p>
+      </div>
+
+      <div class="proj-content__block">
+        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+      </div>
+
+      <div class="proj-content__text">
+        <h3>[Results & Impact]</h3>
+        <p>[Add metrics, outcomes, and key takeaways from this project.]</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEXT PROJECT -->
+  <section class="proj-next">
+    <a href="project-10.html" class="proj-next__link">
+      <div class="proj-next__meta">
+        <span class="proj-next__label">Next project</span>
+        <span class="proj-next__name">[Next Project Title]</span>
+      </div>
+      <span class="proj-next__arrow">→</span>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 Victoria Caroline. All rights reserved.</p>
+      <a href="#" class="footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
