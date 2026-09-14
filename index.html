@@ -38,54 +38,102 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="hero__inner">
-      <div class="hero__badge fade-up">
-        <span class="badge__dot"></span>
-        Ready to create
+    <div class="hero__scene" id="heroScene">
+
+      <!-- Layer 0: wood desk — full-bleed background, no parallax -->
+      <div class="hero__layer hero__layer--wood">
+        <img src="assets/hero-wood.jpg" alt="" class="hero__wood-img" />
       </div>
-      <h1 class="hero__title fade-up delay-1">
-        I turn <span style="color:#FC98A4">ideas</span> into<br />
-        <span class="highlight">strategy</span> &<br />
-        <span style="color:#FC98A4">strategy</span> into <span class="highlight">results.</span>
-      </h1>
-      <p class="hero__sub fade-up delay-2">
-       I'm Victoria Caroline, a digital creative working across social strategy, campaign development, and community building, crafted with intentionality and a designer's eye for what makes people stop scrolling.
-      <div class="hero__stats fade-up delay-3">
-        <div class="hero__stat">
-          <span class="hero__stat-num" data-target="40" data-suffix="+">0</span>
-          <span class="hero__stat-label">Brands collab</span>
-        </div>
-        <div class="hero__stat">
-          <span class="hero__stat-num" data-target="47" data-suffix="k">0</span>
-          <span class="hero__stat-label">Community built</span>
-        </div>
-        <div class="hero__stat">
-          <span class="hero__stat-num" data-target="1900" data-suffix="%">0</span>
-          <span class="hero__stat-label">Campaign reach</span>
+      <div class="hero__scene-overlay"></div>
+
+      <!-- Layer 1: cutting mat, tilted on the desk.
+           Shadow lives on the outer (unrotated) wrapper and the tilt on the
+           inner img, so the shadow keeps falling straight down regardless
+           of the mat's own rotation. -->
+      <div class="hero__layer hero__layer--mat" data-depth="16">
+        <div class="hero__mat-shadow">
+          <img src="assets/hero-cutting-mat.png" alt="" class="hero__mat-img" />
         </div>
       </div>
-      <div class="hero__cta fade-up delay-3">
-        <a href="#work" class="btn btn--primary">View my work</a>
-        <a href="#contact" class="btn btn--ghost">Get in touch</a>
+
+      <!-- Layer 2: pen resting across the mat — same shadow/rotation split as the mat -->
+      <div class="hero__layer hero__layer--pen" data-depth="26">
+        <div class="hero__pen-shadow">
+          <img src="assets/hero-pen.png" alt="" class="hero__pen-img" />
+        </div>
       </div>
-    </div>
-    <div class="hero__image hero__image--anim">
-      <div class="iphone-mockup">
-        <div class="phone-wrap">
-          <!-- Clipping wrapper: clips video to screen rect, then transforms it -->
-          <div class="phone-screen-clip">
-            <video class="phone-video" autoplay muted loop playsinline preload="auto">
-              <source src="assets/your-video.mp4" type="video/mp4" />
-            </video>
+
+      <!-- Layer 3: phone with looping video, resting on top of the cutting mat -->
+      <div class="hero__layer hero__layer--phone" data-depth="40">
+        <div class="iphone-mockup">
+          <!--
+            The 4 values below position the video inside assets/hero-phone.png.
+            They're percentages of that PNG's own canvas (currently 2500x2500,
+            with the phone silhouette centered inside it — lots of transparent
+            padding on the sides), so they stay correct at any render size.
+
+            To re-measure for a different hero-phone.png: open the file, find
+            the pixel box of the screen cutout (the transparent hole in the
+            frame) and convert to % of the full image — e.g. screen starts
+            764px from the left on a 2500px-wide image = 764/2500 = 30.6%.
+              --video-top    = screen's distance from the top
+              --video-left   = screen's distance from the left
+              --video-width  = screen width
+              --video-height = screen height
+              --video-radius = corner rounding, in px (doesn't need remeasuring
+                                unless the screen corners look noticeably off)
+          -->
+          <div class="phone-wrap" style="--video-top:11.4%; --video-left:30.6%; --video-width:39%; --video-height:81%; --video-radius:20px;">
+            <!-- Clipping wrapper: clips video to screen rect, then transforms it -->
+            <div class="phone-screen-clip">
+              <video class="phone-video" autoplay muted loop playsinline preload="auto">
+                <source src="assets/your-video.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <!-- PNG frame on top — naturally covers video edges -->
+            <img src="assets/hero-phone.png" alt="" class="phone-img" />
           </div>
-          <!-- PNG frame on top — naturally covers video edges -->
-          <img src="assets/iphone 15 png.png" alt="" class="phone-img" />
         </div>
       </div>
-    </div>
-    <div class="hero__scroll">
-      <span>Scroll</span>
-      <div class="hero__scroll-line"></div>
+
+      <div class="hero__inner">
+        <div class="hero__badge fade-up">
+          <span class="badge__dot"></span>
+          Ready to create
+        </div>
+        <h1 class="hero__title fade-up delay-1">
+          I turn <span style="color:#FC98A4">ideas</span> into<br />
+          <span class="highlight">strategy</span> &<br />
+          <span style="color:#FC98A4">strategy</span> into <span class="highlight">results.</span>
+        </h1>
+        <p class="hero__sub fade-up delay-2">
+          I'm Victoria Caroline, a digital creative working across social strategy, campaign development, and community building, crafted with intentionality and a designer's eye for what makes people stop scrolling.
+        </p>
+        <div class="hero__stats fade-up delay-3">
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-target="40" data-suffix="+">0</span>
+            <span class="hero__stat-label">Brands collab</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-target="47" data-suffix="k">0</span>
+            <span class="hero__stat-label">Community built</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-target="1900" data-suffix="%">0</span>
+            <span class="hero__stat-label">Campaign reach</span>
+          </div>
+        </div>
+        <div class="hero__cta fade-up delay-3">
+          <a href="#work" class="btn btn--primary">View my work</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+
     </div>
   </section>
 

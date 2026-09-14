@@ -294,43 +294,115 @@ ul { list-style: none; }
 .mobile-menu .nav__link { font-size: 1.6rem; font-family: var(--font-display); font-weight: 700; }
 
 /* ================================================
-   HERO
+   HERO — full-bleed desk scene (wood + cutting mat + pen + phone)
    ================================================ */
 .hero {
-  /* ↓ Cor do quadriculado — troque aqui ↓ */
-  --hero-grid-color: rgba(0,0,0,0.045);
-
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 560px;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: 40px;
-  padding: 140px var(--pad-x) 80px;
-  max-width: var(--max-w);
-  margin: 0 auto;
   position: relative;
+  min-height: 100vh;
+  overflow: hidden;
 }
 
-.hero::before {
-  content: '';
+/* Positioning context for every layer of the scene */
+.hero__scene {
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 100%;
-  background-image:
-    linear-gradient(var(--hero-grid-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hero-grid-color) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---- Layer 0: wood desk background, fills the whole hero ---- */
+.hero__layer--wood {
+  position: absolute;
+  inset: 0;
   z-index: 0;
 }
+.hero__wood-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
-.hero > * { position: relative; z-index: 1; }
+/* Simulates an overhead light source: soft glow near the top of the frame,
+   fading to a subtle vignette at the edges/base. Kept off the text corner
+   (left side) so the darkening gradient below can still hold contrast there. */
+.hero__scene-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 48% at 64% -6%, rgba(255,248,232,0.4) 0%, rgba(255,248,232,0) 65%),
+    linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.36) 100%),
+    linear-gradient(100deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 48%);
+}
 
-.hero__inner { grid-column: 1; }
+/* ---- Layers 1-3: objects resting on the desk — each gets its own mouse-parallax depth ---- */
+.hero__layer {
+  position: absolute;
+  will-change: transform;
+  transition: transform 0.3s ease-out;
+}
+
+/* Cutting mat, tilted on the desk like the reference */
+.hero__layer--mat {
+  top: -2%;
+  left: 36%;
+  width: 64%;
+  z-index: 2;
+}
+/* Shadow wrapper stays unrotated — filter is computed in screen space here,
+   so it isn't dragged sideways by the img's own tilt below */
+.hero__mat-shadow {
+  /* Light from directly above → shadow falls straight down (no x-offset), lying flush against the mat */
+  filter: drop-shadow(0 14px 24px rgba(20,12,4,0.34));
+}
+.hero__mat-img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-14deg);
+}
+
+/* Pen, resting diagonally across the mat */
+.hero__layer--pen {
+  top: 2%;
+  left: 60%;
+  width: 24%;
+  z-index: 3;
+}
+/* Same overhead light as the mat/phone: straight-down shadow, tight contact
+   shadow near the pen + a softer, wider spread underneath it. Unrotated
+   wrapper again, so the shadow doesn't tilt with the pen. */
+.hero__pen-shadow {
+  filter:
+    drop-shadow(0 3px 3px rgba(20,12,4,0.36))
+    drop-shadow(0 10px 14px rgba(20,12,4,0.22));
+}
+.hero__pen-img {
+  width: 100%;
+  height: auto;
+  transform: rotate(38deg);
+}
+
+/* Phone with the looping video, resting on top of the cutting mat.
+   hero-phone.png is a 2500x2500 canvas with the phone silhouette centered
+   inside it (lots of transparent padding around it), so this box is bigger
+   than the phone actually looks — top/left/width position that padded
+   square, not the visible phone edges. */
+.hero__layer--phone {
+  top: 30%;
+  left: 40%;
+  width: 22%;
+  min-width: 190px;
+  z-index: 4;
+}
+
+/* ---- Text content, sits above the whole scene ---- */
+.hero__inner {
+  position: relative;
+  z-index: 5;
+  max-width: 620px;
+  padding: 160px var(--pad-x) 120px;
+}
 
 .hero__badge {
   display: inline-flex;
@@ -370,6 +442,7 @@ ul { list-style: none; }
   line-height: 1.0;
   letter-spacing: -0.02em;
   margin-bottom: 28px;
+  color: #FDFCEE; /* creme — legível sobre a foto da madeira */
 }
 
 .highlight {
@@ -390,7 +463,7 @@ ul { list-style: none; }
 
 .hero__sub {
   font-size: 1.1rem;
-  color: var(--text-muted);
+  color: rgba(253,252,238,0.82);
   line-height: 1.75;
   margin-bottom: 40px;
   max-width: 520px;
@@ -398,7 +471,7 @@ ul { list-style: none; }
 
 .hero__sub em {
   font-style: normal;
-  color: var(--text);
+  color: #FDFCEE;
   font-weight: 600;
 }
 
@@ -416,12 +489,12 @@ ul { list-style: none; }
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 800;
-  color: var(--text);
+  color: #FDFCEE;
   line-height: 1;
 }
 .hero__stat-label {
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: rgba(253,252,238,0.72);
   letter-spacing: 0.01em;
 }
 
@@ -429,11 +502,6 @@ ul { list-style: none; }
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-}
-
-.hero__image {
-  grid-column: 2;
-  align-self: center;
 }
 
 /* ================================================
@@ -452,23 +520,26 @@ ul { list-style: none; }
   50%       { transform: translateY(-18px); }
 }
 
+/* --video-top/left/width/height/radius/tilt are set inline on this element
+   in index.html (right next to the <img>) so they're quick to find and tune
+   — see the comment there for how to measure new values. Fallbacks here
+   only apply if that inline style is ever removed. */
 .phone-wrap {
-  /* Fine-tune screen position within the PNG */
-  --video-top:    10.4%;
-  --video-left:   27.9%;
-  --video-width:  40.1%;
-  --video-height: 78%;
-  --video-radius: 35px;
+  --video-top:    11.4%;
+  --video-left:   30.6%;
+  --video-width:  39%;
+  --video-height: 81%;
+  --video-radius: 20px;
+  --video-tilt:   rotate(0deg);
 
   position: relative;
   display: block;
   line-height: 0;
   width: 100%;
-  max-width: 550px;
 }
 
 /* Clip wrapper: overflow:hidden clips the video to screen rect,
-   then the transform tilts the whole clipped area in 3D */
+   then the transform tilts the whole clipped area if needed */
 .phone-screen-clip {
   position: absolute;
   top:    var(--video-top);
@@ -477,7 +548,7 @@ ul { list-style: none; }
   height: var(--video-height);
   overflow: hidden;
   border-radius: var(--video-radius);
-  transform: rotate(22deg) skewX(-1.8deg) skewY(-15.4deg) translateZ(0);
+  transform: var(--video-tilt) translateZ(0);
   transform-origin: center center;
   will-change: transform;
   filter: blur(0); /* força GPU compositing — visualmente inerte mas fix p/ Opera */
@@ -503,22 +574,12 @@ ul { list-style: none; }
   user-select: none;
 }
 
-.hero__image--anim {
-  animation: heroImageIn 0.9s ease 0.3s both;
-}
-@keyframes heroImageIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-.hero__img-placeholder {
-  background: linear-gradient(135deg, #D9D4CF 0%, #C5BDB6 100%);
-  border-radius: var(--radius-lg);
-  aspect-ratio: 3/4;
-}
-
 .hero__scroll {
-  grid-column: 1 / -1;
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -526,14 +587,13 @@ ul { list-style: none; }
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-top: 40px;
+  color: rgba(253,252,238,0.85);
 }
 
 .hero__scroll-line {
   width: 60px;
   height: 1px;
-  background: var(--text-muted);
+  background: rgba(253,252,238,0.5);
   position: relative;
   overflow: hidden;
 }
@@ -544,7 +604,7 @@ ul { list-style: none; }
   left: -100%;
   width: 100%;
   height: 100%;
-  background: var(--text);
+  background: #FDFCEE;
   animation: scroll-line 1.8s ease-in-out infinite;
 }
 @keyframes scroll-line {
@@ -1358,30 +1418,22 @@ ul { list-style: none; }
     --pad-x: 48px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 120px;
+  .hero__inner {
+    max-width: 100%;
+    padding: 120px 48px 320px;
     text-align: center;
   }
 
-  .hero__inner { grid-column: 1; }
-
   .hero__sub { margin-left: auto; margin-right: auto; }
+
+  .hero__stats { justify-content: center; }
 
   .hero__cta { justify-content: center; }
 
-  .hero__image {
-    grid-column: 1;
-    width: 100%;
-    max-width: 380px;
-    margin: 0 auto;
-  }
-
-  .phone-wrap {
-    max-width: 380px;
-  }
-
-  .hero__scroll { justify-content: center; }
+  /* Reflow the desk objects lower on the frame so they don't fight the text */
+  .hero__layer--mat  { top: auto; bottom: 12%; left: 12%; width: 66%; }
+  .hero__layer--pen  { top: auto; bottom: 30%; left: 54%; width: 30%; }
+  .hero__layer--phone{ bottom: 5%; right: 6%; width: 24%; min-width: 130px; }
 
   .about__inner {
     grid-template-columns: 1fr;
@@ -1413,7 +1465,12 @@ ul { list-style: none; }
 
   .nav__burger { display: flex; }
 
-  .hero { padding: 100px var(--pad-x) 60px; }
+  .hero__inner { padding: 100px 20px 300px; }
+
+  /* Objeto pequeno demais para caber bem em telas de celular — some, mat + phone continuam */
+  .hero__layer--pen { display: none; }
+  .hero__layer--mat { width: 78%; left: 11%; bottom: 8%; }
+  .hero__layer--phone { width: 30%; min-width: 120px; right: 6%; bottom: 4%; }
 
   /* Project cards: stack vertically on mobile */
   .proj {

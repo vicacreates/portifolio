@@ -252,6 +252,48 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ================================================
+   HERO — mouse parallax on the desk objects
+   (cutting mat, pen, phone — each moves by its own
+   data-depth in px, following the cursor)
+   ================================================ */
+(() => {
+  const scene = document.getElementById('heroScene');
+  if (!scene) return;
+
+  const layers = scene.querySelectorAll('.hero__layer[data-depth]');
+  if (!layers.length) return;
+
+  let targetX = 0;
+  let targetY = 0;
+  let rafId = null;
+
+  function render() {
+    layers.forEach((layer) => {
+      const depth = parseFloat(layer.dataset.depth) || 0;
+      layer.style.transform = `translate3d(${targetX * depth}px, ${targetY * depth}px, 0)`;
+    });
+    rafId = null;
+  }
+
+  function queueRender() {
+    if (!rafId) rafId = requestAnimationFrame(render);
+  }
+
+  scene.addEventListener('mousemove', (e) => {
+    const rect = scene.getBoundingClientRect();
+    targetX = (e.clientX - rect.left) / rect.width - 0.5;
+    targetY = (e.clientY - rect.top) / rect.height - 0.5;
+    queueRender();
+  });
+
+  scene.addEventListener('mouseleave', () => {
+    targetX = 0;
+    targetY = 0;
+    queueRender();
+  });
+})();
+
+/* ================================================
    CARD STACKING EFFECT — projects page + home work section
    ================================================ */
 function initStackCards(cards) {
