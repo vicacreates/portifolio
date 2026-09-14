@@ -46,7 +46,23 @@
       </div>
       <div class="hero__scene-overlay"></div>
 
-      <!-- Layer 1: cutting mat, tilted on the desk.
+      <!-- Layers: 3 paperclips scattered near the title, on the bare wood.
+           Position, size and tilt for each are in styles.css
+           (.hero__layer--clip-1/2/3 for top/left/width/z-index,
+           .hero__clip-img for the rotate on each). Reusing one PNG three
+           times — point each <img> at its own file instead if you have
+           three separate clip assets. -->
+      <div class="hero__layer hero__layer--clip-1" data-depth="12">
+        <img src="assets/hero-clip.png" alt="" class="hero__clip-img hero__clip-img--1" />
+      </div>
+      <div class="hero__layer hero__layer--clip-2" data-depth="14">
+        <img src="assets/hero-clip.png" alt="" class="hero__clip-img hero__clip-img--2" />
+      </div>
+      <div class="hero__layer hero__layer--clip-3" data-depth="10">
+        <img src="assets/hero-clip.png" alt="" class="hero__clip-img hero__clip-img--3" />
+      </div>
+
+      <!-- Layer: cutting mat, tilted on the desk.
            Shadow lives on the outer (unrotated) wrapper and the tilt on the
            inner img, so the shadow keeps falling straight down regardless
            of the mat's own rotation. -->
@@ -56,14 +72,28 @@
         </div>
       </div>
 
-      <!-- Layer 2: pen resting across the mat — same shadow/rotation split as the mat -->
+      <!-- Layer: glasses resting on top of the cutting mat. Position, size
+           and tilt are in styles.css (.hero__layer--glasses,
+           .hero__glasses-img for the rotate). -->
+      <div class="hero__layer hero__layer--glasses" data-depth="22">
+        <img src="assets/hero-glasses.png" alt="" class="hero__glasses-img" />
+      </div>
+
+      <!-- Layer: post-it note on the mat. Position, size and tilt are set
+           in styles.css (.hero__layer--postit for top/left/width,
+           .hero__postit-img for the rotate) — tweak the values there. -->
+      <div class="hero__layer hero__layer--postit" data-depth="20">
+        <img src="assets/hero-postit.png" alt="" class="hero__postit-img" />
+      </div>
+
+      <!-- Layer: pen resting across the mat — same shadow/rotation split as the mat -->
       <div class="hero__layer hero__layer--pen" data-depth="26">
         <div class="hero__pen-shadow">
           <img src="assets/hero-pen.png" alt="" class="hero__pen-img" />
         </div>
       </div>
 
-      <!-- Layer 3: phone with looping video, resting on top of the cutting mat -->
+      <!-- Layer: phone with looping video, resting on top of the cutting mat -->
       <div class="hero__layer hero__layer--phone" data-depth="40">
         <div class="iphone-mockup">
           <!--
@@ -82,8 +112,12 @@
               --video-height = screen height
               --video-radius = corner rounding, in px (doesn't need remeasuring
                                 unless the screen corners look noticeably off)
+
+            --phone-tilt rotates the whole phone (frame + video together, as
+            one rigid object) so it looks like it's resting at an angle on
+            the mat, matching the tilt on the mat/pen.
           -->
-          <div class="phone-wrap" style="--video-top:11.4%; --video-left:30.6%; --video-width:39%; --video-height:81%; --video-radius:20px;">
+          <div class="phone-wrap" style="--video-top:11.4%; --video-left:30.6%; --video-width:39%; --video-height:81%; --video-radius:20px; --phone-tilt:-8deg;">
             <!-- Clipping wrapper: clips video to screen rect, then transforms it -->
             <div class="phone-screen-clip">
               <video class="phone-video" autoplay muted loop playsinline preload="auto">

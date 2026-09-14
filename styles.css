@@ -343,12 +343,26 @@ ul { list-style: none; }
   transition: transform 0.3s ease-out;
 }
 
+/* 3 paperclips scattered on the bare wood near the title. Shadow is already
+   baked into each PNG, so there's no filter/box-shadow to add — just
+   position, size and tilt. Tilt lives on the <img> (not the div), same
+   reason as everywhere else in this scene: the div is what the mouse-
+   parallax translate3d() from main.js moves on every mousemove, so a
+   rotation set there would get fought over/reset constantly. */
+.hero__layer--clip-1 { top: 12%;  left: 24%;  width: 6%;   z-index: 2; }
+.hero__layer--clip-2 { top: 21%;  left: 27%; width: 6%; z-index: 2; }
+.hero__layer--clip-3 { top: 30%;  left: 29%;  width: 6%;   z-index: 2; }
+.hero__clip-img { width: 100%; height: auto; }
+.hero__clip-img--1 { transform: rotate(-20deg); }
+.hero__clip-img--2 { transform: rotate(-70deg); }
+.hero__clip-img--3 { transform: rotate(5deg); }
+
 /* Cutting mat, tilted on the desk like the reference */
 .hero__layer--mat {
   top: -2%;
   left: 36%;
   width: 64%;
-  z-index: 2;
+  z-index: 3;
 }
 /* Shadow wrapper stays unrotated — filter is computed in screen space here,
    so it isn't dragged sideways by the img's own tilt below */
@@ -362,12 +376,40 @@ ul { list-style: none; }
   transform: rotate(-14deg);
 }
 
+/* Glasses resting on top of the cutting mat. Shadow already baked into the
+   PNG. Same rotation-on-the-img rule as the clips above. */
+.hero__layer--glasses {
+  top: 6%;
+  left: 36%;
+  width: 30%;
+  z-index: 4;
+}
+.hero__glasses-img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-25deg);
+}
+
+/* Post-it note on the mat. Shadow is already baked into the PNG, so there's
+   no filter/box-shadow to add here — just position, size and tilt. */
+.hero__layer--postit {
+  top: 24%;
+  left: 65%;
+  width: 22%;
+  z-index: 5;
+}
+.hero__postit-img {
+  width: 100%;
+  height: auto;
+  transform: rotate(20deg);
+}
+
 /* Pen, resting diagonally across the mat */
 .hero__layer--pen {
   top: 2%;
   left: 60%;
   width: 24%;
-  z-index: 3;
+  z-index: 6;
 }
 /* Same overhead light as the mat/phone: straight-down shadow, tight contact
    shadow near the pen + a softer, wider spread underneath it. Unrotated
@@ -391,15 +433,15 @@ ul { list-style: none; }
 .hero__layer--phone {
   top: 30%;
   left: 40%;
-  width: 22%;
+  width: 30%;
   min-width: 190px;
-  z-index: 4;
+  z-index: 7;
 }
 
 /* ---- Text content, sits above the whole scene ---- */
 .hero__inner {
   position: relative;
-  z-index: 5;
+  z-index: 10;
   max-width: 620px;
   padding: 160px var(--pad-x) 120px;
 }
@@ -531,11 +573,14 @@ ul { list-style: none; }
   --video-height: 81%;
   --video-radius: 20px;
   --video-tilt:   rotate(0deg);
+  --phone-tilt:   -8deg; /* tilts the whole phone (frame + video together), like it's resting casually on the mat */
 
   position: relative;
   display: block;
   line-height: 0;
   width: 100%;
+  transform: rotate(var(--phone-tilt));
+  transform-origin: center center;
 }
 
 /* Clip wrapper: overflow:hidden clips the video to screen rect,
@@ -579,7 +624,7 @@ ul { list-style: none; }
   left: 50%;
   bottom: 40px;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 16px;
