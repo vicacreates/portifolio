@@ -252,15 +252,15 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ================================================
-   HERO — mouse parallax on the desk objects
-   (cutting mat, pen, phone — each moves by its own
-   data-depth in px, following the cursor)
+   MOUSE PARALLAX — reusable for any "scene" of layered objects (each
+   moves by its own data-depth in px, following the cursor within that
+   scene's own box). Used by the hero desk scene and the About section's
+   paper/photo/polaroid.
    ================================================ */
-(() => {
-  const scene = document.getElementById('heroScene');
+function initParallaxScene(scene, layerSelector) {
   if (!scene) return;
 
-  const layers = scene.querySelectorAll('.hero__layer[data-depth]');
+  const layers = scene.querySelectorAll(layerSelector);
   if (!layers.length) return;
 
   let targetX = 0;
@@ -291,25 +291,34 @@ window.addEventListener('DOMContentLoaded', () => {
     targetY = 0;
     queueRender();
   });
-})();
+}
+
+initParallaxScene(document.getElementById('heroScene'), '.hero__layer[data-depth]');
+initParallaxScene(
+  document.getElementById('aboutScene'),
+  '.about__deco[data-depth], .about__title-polaroid-photo-layer[data-depth], .about__title-polaroid-shadow[data-depth]'
+);
 
 /* ================================================
    CARD STACKING EFFECT — projects page + home work section
+   `gap` is the sticky offset each card stacks by. `fade` fades/scales a
+   covered card as the next one arrives.
    ================================================ */
-function initStackCards(cards) {
+function initStackCards(cards, { gap = 10, fade = true } = {}) {
   if (!cards.length) return;
   const NAV_H = (nav ? nav.offsetHeight : 80) + 8;
-  const STACK_GAP = 10;
 
   cards.forEach((card, i) => {
-    card.style.top = `${NAV_H + i * STACK_GAP}px`;
+    card.style.top = `${NAV_H + i * gap}px`;
     card.style.zIndex = i + 1;
   });
+
+  if (!fade) return;
 
   const updateStack = () => {
     cards.forEach((card, i) => {
       const rect = card.getBoundingClientRect();
-      const stickyTop = NAV_H + i * STACK_GAP;
+      const stickyTop = NAV_H + i * gap;
       const isStuck = rect.top <= stickyTop + 2;
       const nextCard = cards[i + 1];
 
@@ -320,7 +329,7 @@ function initStackCards(cards) {
       }
 
       const nextRect = nextCard.getBoundingClientRect();
-      const nextStickyTop = NAV_H + (i + 1) * STACK_GAP;
+      const nextStickyTop = NAV_H + (i + 1) * gap;
       const fadeStart = stickyTop + card.offsetHeight * 0.6;
       const progress = Math.max(0, Math.min(1,
         (fadeStart - nextRect.top) / (fadeStart - nextStickyTop)
@@ -335,7 +344,125 @@ function initStackCards(cards) {
   requestAnimationFrame(updateStack);
 }
 
-initStackCards([...document.querySelectorAll('.work .proj')]);
+initStackCards([...document.querySelectorAll('.work .proj')], { gap: 10, fade: true });
+
+/* ================================================
+   TESTIMONIALS — draggable card stack
+   Edit this array to change what shows: quote, name, role. Cards are
+   built from it in stack order (index 0 = front/draggable card).
+   ================================================ */
+const TESTIMONIALS = [
+  { quote: "Working with Victoria was an absolute pleasure. She brought our brand vision to life in a way we couldn't have imagined. Highly recommend!", name: 'Client Name', role: 'CEO, Company Name' },
+  { quote: 'Exceptional creative thinking and flawless execution. The new website has increased our conversion rate significantly. Amazing work!', name: 'Client Name', role: 'Marketing Director, Startup' },
+  { quote: 'Delivered beyond expectations — on time, on budget, and with incredible attention to detail. A true professional and talented creative.', name: 'Client Name', role: 'Founder, Agency' },
+  { quote: "The rebrand transformed how our customers perceive us. We've seen measurable growth in brand recognition and customer trust.", name: 'Client Name', role: 'Brand Manager, Retailer' },
+  { quote: 'Our engagement more than doubled after she took over content — she just gets what makes people stop scrolling.', name: 'Client Name', role: 'Social Media Manager, Boutique' },
+  { quote: 'Sharp creative direction and fast turnarounds. She understood our product better than some people on our own team.', name: 'Client Name', role: 'Product Lead, SaaS' },
+  { quote: "Easy to work with from day one — clear communication, always on time, and the kind of person you don't have to double-check.", name: 'Client Name', role: 'Operations Manager, Agency' },
+];
+
+(() => {
+  const deck = document.getElementById('testimonialDeck');
+  const nameEl = document.getElementById('testimonialName');
+  const roleEl = document.getElementById('testimonialRole');
+  if (!deck || !nameEl || !roleEl) return;
+
+  const SNAP_TRANSITION = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+
+  // "records" is the stack in front-to-back order — records[0] is always the
+  // draggable one. Reordering this array (instead of touching z-index by
+  // hand, and instead of removing/re-adding cards) is what "which card is
+  // on top" means throughout this component: the same 7 records just keep
+  // circulating from front to back, forever — nothing is ever discarded.
+  const records = TESTIMONIALS.map((data) => {
+    const el = document.createElement('div');
+    el.className = 'testimonial-stack__card';
+    el.innerHTML = `
+      <div class="testimonial-stack__stars">★★★★★</div>
+      <p class="testimonial-stack__quote">"${data.quote}"</p>
+      <div class="testimonial-stack__avatar"></div>
+    `;
+    deck.appendChild(el);
+    return { data, el };
+  });
+
+  // Every stack index needs its own, unmistakably different offset — no
+  // two cards may ever land on the identical transform. That used to
+  // happen here: depth was capped at 4, so with more than 5 cards two
+  // different indices (e.g. i=4 and i=6, same "side" parity) computed the
+  // exact same translate/rotate and one sat perfectly hidden behind the
+  // other, indistinguishable from having been discarded. Depth now grows
+  // with `i` uncapped, so every card in the stack is visually distinct.
+  function transformFor(i) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const rotate = i === 0 ? 0 : side * (2.5 + i * 1.1);
+    const x = i === 0 ? 0 : side * i * 5;
+    const y = i * 7;
+    return `translate(${x}px, ${y}px) rotate(${rotate}deg)`;
+  }
+
+  function layout(animate) {
+    records.forEach((r, i) => {
+      r.el.style.zIndex = String(records.length - i);
+      r.el.classList.toggle('is-front', i === 0);
+      r.el.style.transition = animate ? SNAP_TRANSITION : 'none';
+      r.el.style.transform = transformFor(i);
+    });
+    nameEl.textContent = records[0].data.name;
+    roleEl.textContent = records[0].data.role;
+  }
+
+  layout(false);
+
+  // Pointer events (not separate mouse/touch handlers) so the same code
+  // drives drag on desktop and mobile. Only records[0].el has
+  // pointer-events:auto (see .testimonial-stack__card.is-front in
+  // styles.css), so a pointerdown inside the deck always targets the
+  // current front card.
+  let drag = null; // { el, startX, startY, width, pointerId }
+
+  deck.addEventListener('pointerdown', (e) => {
+    const front = records[0].el;
+    if (!front.contains(e.target)) return;
+    drag = { el: front, startX: e.clientX, startY: e.clientY, width: front.offsetWidth, pointerId: e.pointerId };
+    front.setPointerCapture(e.pointerId);
+    front.style.transition = 'none';
+    front.classList.add('is-dragging');
+  });
+
+  deck.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    drag.el.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx * 0.06}deg)`;
+  });
+
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+    const dx = e ? e.clientX - drag.startX : 0;
+    const threshold = Math.max(100, drag.width * 0.3);
+    const el = drag.el;
+    el.classList.remove('is-dragging');
+
+    if (Math.abs(dx) > threshold) {
+      // Past the threshold: reorder the data immediately (the dragged card
+      // moves from the front of the array to the back), then let layout()
+      // animate every card — including this one — straight from wherever
+      // it was dropped to its new slot. The card slides behind the deck,
+      // it never leaves the viewport and is never invisible.
+      records.push(records.shift());
+      layout(true);
+    } else {
+      // Short drag: spring back to the top of the stack.
+      layout(true);
+    }
+
+    drag = null;
+  }
+
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+})();
 
 /* ================================================
    HERO STATS — count-up animation

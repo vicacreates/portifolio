@@ -130,7 +130,7 @@
 
       <div class="hero__inner">
         <h1 class="hero__title fade-up delay-1">
-          I turn <span style="color:#fef9c2">ideas</span> into<br />
+          I turn <span style="color:#fef9c2">ideas</span> into
           <span class="highlight">strategy</span> &<br />
           <span style="color:#fef9c2">strategy</span> into <span class="highlight">results.</span>
         </h1>
@@ -390,7 +390,17 @@ organically.          </p>
 
   <!-- ABOUT -->
   <section class="section about" id="about">
-    <div class="container about__inner">
+    <div class="container about__inner" id="aboutScene">
+
+      <!-- Torn grid-paper, behind everything else — reaches under the
+           "A creative who loves solving problems" title. Position/size/
+           tilt are in styles.css (.about__deco--paper for top/left/width,
+           .about__paper-img for the rotate) — tweak the values there.
+           Same mouse-parallax as the hero desk scene, via data-depth. -->
+      <div class="about__deco about__deco--paper" data-depth="8">
+        <img src="assets/about-paper.png" alt="" class="about__paper-img" />
+      </div>
+
       <div class="about__image fade-in">
         <div class="about__img-wrap" style="--about-photo-size: 85%">
           <img src="assets/about.gif" alt="About Your Name" />
@@ -405,27 +415,25 @@ organically.          </p>
       <div class="about__content fade-up">
         <span class="section__label">About me</span>
         <div class="about__title-row">
-          <div class="about__avatar">
-            <img src="assets/about.png" alt="Victoria Caroline" />
+          <!-- Small polaroid next to the title. Width/tilt for each piece
+               are in styles.css (.about__title-polaroid for size,
+               .about__title-polaroid-photo / -frame for the rotate).
+               Photo and frame each move independently on mouse-parallax —
+               same mechanism as the paper (data-depth, handled by
+               initParallaxScene() in main.js for #aboutScene). -->
+          <div class="about__title-polaroid">
+            <div class="about__title-polaroid-photo-layer" data-depth="6">
+              <img src="assets/about-polaroid-photo.jpg" alt="" class="about__title-polaroid-photo" />
+            </div>
+            <div class="about__title-polaroid-shadow" data-depth="10">
+              <img src="assets/about-polaroid.png" alt="" class="about__title-polaroid-frame" />
+            </div>
           </div>
-          <h2 class="section__title">A creative who loves<br />solving problems</h2>
+          <h2 class="section__title"><br /></h2>
         </div>
         <p class="about__text">I'm a digital creative with a passion for design, storytelling, and building things that matter. With over 5 years of experience, I've worked with startups, agencies, and established brands to bring ideas to life.</p>
         <p class="about__text">When I'm not designing, you'll find me exploring new coffee spots, obsessing over typography, or hiking somewhere beautiful.</p>
-        <div class="about__stats">
-          <div class="about__stat">
-            <span class="about__stat-num hero__stat-num" data-target="40" data-suffix="+">0</span>
-            <span class="about__stat-label">Brands collab</span>
-          </div>
-          <div class="about__stat">
-            <span class="about__stat-num hero__stat-num" data-target="47" data-suffix="k">0</span>
-            <span class="about__stat-label">Community built</span>
-          </div>
-          <div class="about__stat">
-            <span class="about__stat-num hero__stat-num" data-target="1900" data-suffix="%">0</span>
-            <span class="about__stat-label">Campaign reach</span>
-          </div>
-        </div>
+      
         <div class="about__btns">
           <a href="https://drive.google.com/file/d/1RST8WDqU2vkO8xH4AnE8R51PPhLvQKWH/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener">Download Resume</a>
         </div>
@@ -522,57 +530,20 @@ organically.          </p>
         <span class="section__label">Kind words</span>
         <h2 class="section__title">What clients say</h2>
       </div>
-      <div class="testimonials__grid">
 
-        <div class="testimonial__card fade-up">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__quote">"Working with [Your Name] was an absolute pleasure. They brought our brand vision to life in a way we couldn't have imagined. Highly recommend!"</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar"></div>
-            <div>
-              <strong>Client Name</strong>
-              <span>CEO, Company Name</span>
-            </div>
-          </div>
+      <!-- Draggable card stack. Cards are built from the TESTIMONIALS array
+           in main.js (quote/name/role) — edit that array to change content,
+           no HTML editing needed. Drag (mouse or touch) the front card left
+           or right; past the threshold it flies off and rejoins the back
+           of the deck, and the next card becomes the draggable one. -->
+      <div class="testimonial-stack fade-up">
+        <div class="testimonial-stack__deck" id="testimonialDeck"></div>
+        <div class="testimonial-stack__caption">
+          <strong id="testimonialName"></strong>
+          <span id="testimonialRole"></span>
         </div>
-
-        <div class="testimonial__card fade-up delay-1">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__quote">"Exceptional creative thinking and flawless execution. The new website has increased our conversion rate significantly. Amazing work!"</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar"></div>
-            <div>
-              <strong>Client Name</strong>
-              <span>Marketing Director, Startup</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial__card fade-up delay-2">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__quote">"Delivered beyond expectations — on time, on budget, and with incredible attention to detail. A true professional and talented creative."</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar"></div>
-            <div>
-              <strong>Client Name</strong>
-              <span>Founder, Agency</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial__card fade-up delay-1">
-          <div class="testimonial__stars">★★★★★</div>
-          <p class="testimonial__quote">"The rebrand transformed how our customers perceive us. We've seen measurable growth in brand recognition and customer trust."</p>
-          <div class="testimonial__author">
-            <div class="testimonial__avatar"></div>
-            <div>
-              <strong>Client Name</strong>
-              <span>Brand Manager, Retailer</span>
-            </div>
-          </div>
-        </div>
-
       </div>
+
     </div>
   </section>
 
