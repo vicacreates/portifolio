@@ -1,4 +1,36 @@
 /* ================================================
+   SCROLL PROGRESS BAR
+   Width of #scrollProgress's ::before (see styles.css) is driven by the
+   --scroll-progress custom property, 0-100, set here. rAF-throttled so
+   the percentage is recalculated at most once per frame during scroll,
+   not on every single scroll event.
+   ================================================ */
+(() => {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+
+  let ticking = false;
+
+  function updateProgress() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    bar.style.setProperty('--scroll-progress', Math.min(100, Math.max(0, pct)));
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateProgress);
+
+  updateProgress();
+})();
+
+/* ================================================
    PROJECT SUB-ITEM SWITCHER
    Supports: data-type="image" | "gif" | "video"
              data-src="path/to/file"
@@ -93,6 +125,12 @@ document.querySelectorAll('.proj__img-wrap').forEach((wrap) => {
    ================================================ */
 const animatedEls = document.querySelectorAll('.fade-up, .fade-in');
 
+// rootMargin's bottom value is positive here (extends the viewport 200px
+// past its real bottom edge) so elements start revealing while still
+// below the fold — by the time the user actually scrolls them into view
+// they're already visible. The old negative margin required scrolling
+// well past the fold first, which read as a big empty gap before each
+// section's content appeared.
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -102,7 +140,7 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  { threshold: 0, rootMargin: '0px 0px 200px 0px' }
 );
 
 animatedEls.forEach((el) => observer.observe(el));

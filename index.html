@@ -11,6 +11,9 @@
 </head>
 <body>
 
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- NAV -->
   <nav class="nav" id="nav">
     <a href="#" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
@@ -390,52 +393,56 @@ organically.          </p>
 
   <!-- ABOUT -->
   <section class="section about" id="about">
-    <div class="container about__inner" id="aboutScene">
-
-      <!-- Torn grid-paper, behind everything else — reaches under the
-           "A creative who loves solving problems" title. Position/size/
-           tilt are in styles.css (.about__deco--paper for top/left/width,
-           .about__paper-img for the rotate) — tweak the values there.
-           Same mouse-parallax as the hero desk scene, via data-depth. -->
-      <div class="about__deco about__deco--paper" data-depth="8">
-        <img src="assets/about-paper.png" alt="" class="about__paper-img" />
-      </div>
-
-      <div class="about__image fade-in">
-        <div class="about__img-wrap" style="--about-photo-size: 85%">
-          <img src="assets/about.gif" alt="About Your Name" />
-          <!-- 5 fotos extras em PNG — substitua pelos seus arquivos -->
-          <img src="assets/about-extra-1.png" class="about__extra about__extra--1" alt="" />
-          <img src="assets/about-extra-2.png" class="about__extra about__extra--2" alt="" />
-          <img src="assets/about-extra-3.png" class="about__extra about__extra--3" alt="" />
-          <img src="assets/about-extra-4.png" class="about__extra about__extra--4" alt="" />
-          <img src="assets/about-extra-5.png" class="about__extra about__extra--5" alt="" />
-        </div>
-      </div>
-      <div class="about__content fade-up">
+    <div class="container">
+      <div class="section__header fade-up">
         <span class="section__label">About me</span>
-        <div class="about__title-row">
-          <!-- Small polaroid next to the title. Width/tilt for each piece
-               are in styles.css (.about__title-polaroid for size,
-               .about__title-polaroid-photo / -frame for the rotate).
-               Photo and frame each move independently on mouse-parallax —
-               same mechanism as the paper (data-depth, handled by
-               initParallaxScene() in main.js for #aboutScene). -->
-          <div class="about__title-polaroid">
-            <div class="about__title-polaroid-photo-layer" data-depth="6">
-              <img src="assets/about-polaroid-photo.jpg" alt="" class="about__title-polaroid-photo" />
-            </div>
-            <div class="about__title-polaroid-shadow" data-depth="10">
-              <img src="assets/about-polaroid.png" alt="" class="about__title-polaroid-frame" />
+        <h2 class="section__title">Know me as a professional</h2>
+      </div>
+
+      <div class="about__inner" id="aboutScene">
+
+        <!-- Torn grid-paper, behind everything else. Position/size/tilt
+             are in styles.css (.about__deco--paper for top/left/width,
+             .about__paper-img for the rotate) — tweak the values there.
+             Same mouse-parallax as the hero desk scene, via data-depth. -->
+        <div class="about__deco about__deco--paper" data-depth="8">
+          <img src="assets/about-paper.png" alt="" class="about__paper-img" />
+        </div>
+
+        <div class="about__image fade-in">
+          <div class="about__img-wrap" style="--about-photo-size: 85%">
+            <img src="assets/about.gif" alt="About Your Name" />
+            <!-- 5 fotos extras em PNG — substitua pelos seus arquivos -->
+            <img src="assets/about-extra-1.png" class="about__extra about__extra--1" alt="" />
+            <img src="assets/about-extra-2.png" class="about__extra about__extra--2" alt="" />
+            <img src="assets/about-extra-3.png" class="about__extra about__extra--3" alt="" />
+            <img src="assets/about-extra-4.png" class="about__extra about__extra--4" alt="" />
+            <img src="assets/about-extra-5.png" class="about__extra about__extra--5" alt="" />
+          </div>
+        </div>
+        <div class="about__content fade-up">
+          <div class="about__title-row">
+            <!-- Small polaroid. Width/tilt for each piece are in styles.css
+                 (.about__title-polaroid for size, .about__title-polaroid-photo
+                 / -frame for the rotate). Photo and frame each move
+                 independently on mouse-parallax — same mechanism as the
+                 paper (data-depth, handled by initParallaxScene() in
+                 main.js for #aboutScene). -->
+            <div class="about__title-polaroid">
+              <div class="about__title-polaroid-photo-layer" data-depth="6">
+                <img src="assets/about-polaroid-photo.jpg" alt="" class="about__title-polaroid-photo" />
+              </div>
+              <div class="about__title-polaroid-shadow" data-depth="10">
+                <img src="assets/about-polaroid.png" alt="" class="about__title-polaroid-frame" />
+              </div>
             </div>
           </div>
-          <h2 class="section__title"><br /></h2>
-        </div>
-        <p class="about__text">I'm a digital creative with a passion for design, storytelling, and building things that matter. With over 5 years of experience, I've worked with startups, agencies, and established brands to bring ideas to life.</p>
-        <p class="about__text">When I'm not designing, you'll find me exploring new coffee spots, obsessing over typography, or hiking somewhere beautiful.</p>
-      
-        <div class="about__btns">
-          <a href="https://drive.google.com/file/d/1RST8WDqU2vkO8xH4AnE8R51PPhLvQKWH/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener">Download Resume</a>
+          <p class="about__text">I'm a digital creative with a passion for design, storytelling, and building things that matter. With over 5 years of experience, I've worked with startups, agencies, and established brands to bring ideas to life.</p>
+          <p class="about__text">When I'm not designing, you'll find me exploring new coffee spots, obsessing over typography, or hiking somewhere beautiful.</p>
+
+          <div class="about__btns">
+            <a href="https://drive.google.com/file/d/1RST8WDqU2vkO8xH4AnE8R51PPhLvQKWH/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener">Download Resume</a>
+          </div>
         </div>
       </div>
     </div>

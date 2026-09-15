@@ -23,6 +23,9 @@
   --pad-x: 80px;
   --radius: 16px;
   --radius-lg: 24px;
+
+  /* Scroll progress bar — change just this to recolor it */
+  --progress-bar-color: #FF6B35;
 }
 
 html {
@@ -204,6 +207,34 @@ ul { list-style: none; }
 .delay-1 { transition-delay: 0.12s; }
 .delay-2 { transition-delay: 0.24s; }
 .delay-3 { transition-delay: 0.36s; }
+
+/* ================================================
+   SCROLL PROGRESS BAR
+   Fixed strip at the very top of the viewport; width tracks how far down
+   the page the user has scrolled (0% at the top, 100% at the bottom).
+   main.js writes the percentage to --scroll-progress on scroll (throttled
+   via requestAnimationFrame) and this rule just reads it.
+   ================================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 1000;
+  /* Faint full-width track so the bar's total length is visible even at
+     0% scrolled — set to transparent if you don't want that. */
+  background: rgba(43,43,43,0.06);
+  pointer-events: none;
+}
+.scroll-progress::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: calc(var(--scroll-progress, 0) * 1%);
+  background: var(--progress-bar-color);
+  transition: width 0.1s linear;
+}
 
 /* ================================================
    NAV
@@ -1101,7 +1132,7 @@ ul { list-style: none; }
 }
 .about__deco--paper {
   top: 5%;
-  left: 68%;
+  left: 72%;
   width: 41%;
   z-index: 1;
 }
@@ -1233,8 +1264,6 @@ ul { list-style: none; }
   z-index: 5;
 }
 
-.about__content .section__label { display: block; }
-
 .about__title-row {
   display: flex;
   align-items: center;
@@ -1330,7 +1359,7 @@ ul { list-style: none; }
 /* ================================================
    TESTIMONIALS — draggable card stack
    ================================================ */
-.testimonials { background: #FDF6EE; }
+.testimonials { background: #fdfcee; }
 
 .testimonial-stack {
   display: flex;
@@ -1357,7 +1386,7 @@ ul { list-style: none; }
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: #FFFFFF;
+  background: #f3f3f3;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: 0 20px 40px rgba(43,43,43,0.10), 0 4px 12px rgba(43,43,43,0.06);
