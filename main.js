@@ -335,9 +335,7 @@ function initStackCards(cards) {
   requestAnimationFrame(updateStack);
 }
 
-if (document.body.classList.contains('projects-page')) {
-  initStackCards([...document.querySelectorAll('.proj')]);
-}
+initStackCards([...document.querySelectorAll('.work .proj')]);
 
 /* ================================================
    HERO STATS — count-up animation

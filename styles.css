@@ -720,7 +720,7 @@ ul { list-style: none; }
 }
 
 .ticker__dot {
-  color: #fef9c2;
+  color: #B1E1A3;
   font-size: 0.7rem;
 }
 
@@ -1579,9 +1579,11 @@ ul { list-style: none; }
 }
 
 /* ================================================
-   PROJECTS PAGE — stacking cards
+   STACKING CARDS — projects page + home work section
+   Both pages put their .proj cards inside a <section class="work">, so one
+   selector covers the standalone projects page and the home page's 3 cards.
    ================================================ */
-.projects-page .proj {
+.work .proj {
   position: sticky;
   will-change: transform, opacity;
   transition: transform 0.15s ease, opacity 0.15s ease;
