@@ -121,6 +121,31 @@
 })();
 
 /* ================================================
+   BACK TO TOP (homepage) — fades the small floating button in once
+   you've scrolled a bit, so it's not shown (uselessly) right at the top.
+   ================================================ */
+(() => {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+
+  let ticking = false;
+
+  function updateVisibility() {
+    btn.classList.toggle('is-visible', window.scrollY > 500);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateVisibility);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  updateVisibility();
+})();
+
+/* ================================================
    PROJECT SUB-ITEM SWITCHER
    Supports: data-type="image" | "gif" | "video"
              data-src="path/to/file"

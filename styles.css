@@ -3105,6 +3105,47 @@ ul { list-style: none; }
   .proj-float-nav__btn span { display: none; } /* icon-only on small screens */
 }
 
+/* BACK TO TOP (homepage) — single small circular button, hidden until
+   you've scrolled past the hero (main.js toggles .is-visible), so it
+   doesn't clutter the view when "back to top" would be meaningless. */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(43, 43, 43, 0.14);
+  color: var(--text);
+  font-size: 1.2rem;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: #FF7E47;
+  color: #fff;
+  border-color: #FF7E47;
+}
+@media (max-width: 560px) {
+  .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; font-size: 1.05rem; }
+}
+
 /* ================================================
    PROJECTS PAGE — header
    ================================================ */
