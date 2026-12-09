@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/vicacreates-icon.png" />
   <title>All Projects — Victoria Caroline</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,8 +20,9 @@
     <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
     <ul class="nav__links">
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link active">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link active">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
     <a href="index.html#contact" class="btn btn--sm">Let's talk</a>
@@ -29,23 +31,41 @@
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE MENU — slides in from the right over a dimmed backdrop
+       (instead of covering the whole screen), closes via the X, the
+       backdrop, a link click, or Escape (see main.js). -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
   <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
+    <a href="index.html#contact" class="btn btn--primary mobile-menu__cta">Let's talk ↗</a>
   </div>
 
   <!-- PAGE HEADER -->
   <div class="projects-page-header fade-up">
     <span class="section__label">All Work</span>
-    <h1 class="section__title" style="font-size: clamp(2.4rem, 5vw, 3.8rem); margin-top: 12px;">Every project.<br />One vision.</h1>
+    <h1 class="section__title" style="font-size: clamp(2.4rem, 5vw, 3.8rem); margin-top: 12px;">Smart, Creative & Awesome.<br /></h1>
   </div>
 
-  <!-- ALL PROJECTS -->
+  <!-- ALL PROJECTS — simple cards: num, title, meta, description, tag
+       pills, and ONE cover (photo, gif, or looping video) per project (no
+       sub-item switcher, no label overlay on the image — see main.js's
+       "PROJECT SUB-ITEM SWITCHER", which no-ops harmlessly when
+       .proj__item/.proj__img-label aren't present). Placeholder covers
+       (04–10) point at a assets/cover-<slug>.<ext> filename that doesn't
+       exist yet (gif for most, mp4 for Knytis/KindRed — muted/loop/
+       playsinline/autoplay so they preview silently like other videos on
+       the site); the onerror hides the broken-media icon and falls back
+       to the .proj__img-empty gradient until the real file is dropped in
+       with that exact name. Each cover also sets --img-pos: center
+       (overriding the site-wide default of "left center") since a
+       centered crop reads better for these portrait/square covers. -->
   <section class="section work" style="padding-top: 0;" id="work">
     <div class="container">
 
@@ -53,44 +73,20 @@
       <div class="proj fade-up" data-project="0">
         <div class="proj__left">
           <span class="proj__num">01</span>
-          <h3 class="proj__title">Gamestreet 1</h3>
-          <p class="proj__meta">Jan 2026 – &nbsp;·&nbsp; <span>Social media & Digital Creative</span></p>
+          <h3 class="proj__title">Havocville Campaign + DCG SoMe Strategy</h3>
+          <p class="proj__meta">Set 2025 &nbsp;·&nbsp; <span>Digital Creative &amp; Campaign Strategist</span></p>
           <p class="proj__desc">
-            Sole owner of social media across Instagram, TikTok, and LinkedIn, handling
-            content planning, filming, editing, posting, and performance tracking end to
-            end. Also produce design assets for internal marketing needs.
+            A two-month digital marketing campaign for Dice Coalition Games, built from scratch to promote the global launch of Havocville at SPIEL Essen 2025 — driving a 1,900% increase in reach and 7,300%+ growth in link clicks with a minimal budget.
           </p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="assets/project1.mp4" data-type="video" data-label="Social Media" data-tags="Linkedin, Instagram, Tiktok">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Social Media</strong><span>Linkedin, Instagram, Tiktok</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project1b.png" data-type="image" data-label="Digital Creative" data-tags="Canva, Photoshop, Content Creation">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Digital Creative</strong><span>Canva, Photoshop, Content Creation</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project1c.png" data-type="image" data-label="Internal Marketing" data-tags="campaign, social, e-mail">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Internal Marketing</strong><span>campaign, social, e-mail</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
           <div class="proj__tags">
-            <span>Social Media</span><span>Digital Design</span><span>Content Creation</span><span>Marketing Campaign</span>
+            <span>Digital Creative</span><span>Marketing Campaign</span><span>Social Media</span><span>Content Creation</span>
           </div>
         </div>
         <div class="proj__right">
           <div class="proj__img-wrap">
-            <img src="assets/project1a.jpg" alt="Gamestreet 1" class="proj__img" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
+            <img src="assets/havocville-photo-1.jpg" alt="Havocville Campaign + DCG SoMe Strategy" class="proj__img" />
           </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">Social Media</span>
-            <span class="proj__img-tags">Linkedin, Instagram, Tiktok</span>
-          </div>
-          <a href="project-gamestreet.html" class="proj__corner-btn" aria-label="View project">↗</a>
+          <a href="project-havocville.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
       </div>
 
@@ -98,89 +94,41 @@
       <div class="proj fade-up delay-1" data-project="1">
         <div class="proj__left">
           <span class="proj__num">02</span>
-          <h3 class="proj__title">Svensk Musikvår 2026</h3>
-          <p class="proj__meta">Mars 26 &nbsp;·&nbsp; <span>Social Media & Event Coverage</span></p>
+          <h3 class="proj__title">Gamestreet 1 & Metropole</h3>
+          <p class="proj__meta">Jan - Jun 2026 &nbsp;·&nbsp; <span>Social media &amp; Digital Creative</span></p>
           <p class="proj__desc">
-            Sole social media producer for Svensk Musikvår 2026, a month-long music event
-            in Stockholm. Handled full-cycle content production including photography,
-            video recording, daily Instagram Stories and Reels, and a paid ad campaign on
-            a 540 SEK budget — achieving 94.8K+ views and 11.2K+ accounts reached.
+            Sole owner of social media across Instagram, TikTok, and LinkedIn, handling content planning, filming, editing, posting, and performance tracking end to end. Also produce design assets for internal marketing needs.
           </p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="assets/project2.mp4" data-type="video" data-label="Social Media" data-tags="Instagram, Facebook">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Social Media</strong><span>Instagram, Facebook</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project2.jpg" data-type="image" data-label="Campaign Management" data-tags="Meta Ads">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Campaign Management</strong><span>Meta Ads</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project2c.jpg" data-type="image" data-label="VideoMaker & Photography" data-tags="CapCut, Photoshop, Lightroom">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>VideoMaker & Photography</strong><span>CapCut, Photoshop, Lightroom</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
+          <div class="proj__tags">
+            <span>Social Media</span><span>Digital Design</span><span>Content Creation</span><span>Marketing Campaign</span>
+          </div>
+        </div>
+        <div class="proj__right">
+          <div class="proj__img-wrap">
+            <img src="assets/gamestreet-banner.png" alt="Gamestreet 1 & Metropole" class="proj__img" />
+          </div>
+          <a href="project-gamestreet.html" class="proj__corner-btn" aria-label="View project">↗</a>
+        </div>
+      </div>
+
+      <!-- PROJECT 03 -->
+      <div class="proj fade-up delay-2" data-project="2">
+        <div class="proj__left">
+          <span class="proj__num">03</span>
+          <h3 class="proj__title">Svensk Musikvår 2026</h3>
+          <p class="proj__meta">March 26 &nbsp;·&nbsp; <span>Social Media &amp; Event Coverage</span></p>
+          <p class="proj__desc">
+            Sole social media producer for Svensk Musikvår 2026, a month-long music event in Stockholm. Handled full-cycle content production including photography, video recording, daily Instagram Stories and Reels, and a paid ad campaign on a 540 SEK budget — achieving 94.8K+ views and 11.2K+ accounts reached, with the majority of results driven organically.
+          </p>
           <div class="proj__tags">
             <span>Social Media</span><span>Event Coverage</span><span>Marketing Campaign</span><span>Content Creation</span>
           </div>
         </div>
         <div class="proj__right">
           <div class="proj__img-wrap">
-            <img src="assets/project2a.jpg" alt="Svensk Musikvår 2026" class="proj__img" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">Social Media</span>
-            <span class="proj__img-tags">Instagram, Facebook</span>
+            <img src="assets/svensk-photo-1.JPG" alt="Svensk Musikvår 2026" class="proj__img" />
           </div>
           <a href="project-svensk.html" class="proj__corner-btn" aria-label="View project">↗</a>
-        </div>
-      </div>
-
-      <!-- PROJECT 03 -->
-      <div class="proj fade-up delay-2" data-project="2" data-video-scale="1.18">
-        <div class="proj__left">
-          <span class="proj__num">03</span>
-          <h3 class="proj__title">Havocville Campaign</h3>
-          <p class="proj__meta">Set 2025 &nbsp;·&nbsp; <span>ART DIRECTOR</span></p>
-          <p class="proj__desc">
-            End-to-end creative campaign: digital ads, print collateral, and social content
-            driving a product launch across three regions.
-          </p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="assets/project3.mp4" data-type="video" data-label="Creative Direction" data-tags="art direction, concept">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Creative Direction</strong><span>art direction, concept</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project3b.mp4" data-type="video" data-label="Social & Digital Ads" data-tags="social, paid media">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Social &amp; Digital Ads</strong><span>social, paid media</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project3c.jpg" data-type="image" data-label="Print & OOH" data-tags="print, packaging">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>Print &amp; OOH</strong><span>print, packaging</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags">
-            <span>Art Direction</span><span>Campaign</span><span>Social Media</span><span>Print</span>
-          </div>
-        </div>
-        <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="assets/project3a.jpg" alt="Havocville Campaign" class="proj__img" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">Creative Direction</span>
-            <span class="proj__img-tags">art direction, concept</span>
-          </div>
-          <a href="project-havocville.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
       </div>
 
@@ -188,26 +136,17 @@
       <div class="proj fade-up" data-project="3">
         <div class="proj__left">
           <span class="proj__num">04</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">Explore the Secret Garden</h3>
+          <p class="proj__meta">March 25 &nbsp;·&nbsp; <span>Content Creation</span></p>
+          <p class="proj__desc">Discover my work as a Content Creator at @vicksecretgarden.</p>
+          <div class="proj__tags">
+            <span>Content Creation</span><span>Art Direction</span><span>SoMe Strategy</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 04" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-secret-garden.gif -->
+            <img src="assets/cover-secret-garden.gif" alt="Explore the Secret Garden" class="proj__img" style="--img-pos: left center" onerror="this.style.display='none'" />
           </div>
           <a href="project-04.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
@@ -217,26 +156,17 @@
       <div class="proj fade-up delay-1" data-project="4">
         <div class="proj__left">
           <span class="proj__num">05</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">I will be there for your event!</h3>
+          <p class="proj__meta">Sep 25 &nbsp;·&nbsp; <span>Event Coverage</span></p>
+          <p class="proj__desc">My work as a videomaker and event coverage.</p>
+          <div class="proj__tags">
+            <span>Videomaker</span><span>Event Coverage</span><span>Content Creation</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 05" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-event-coverage.gif -->
+            <img src="assets/cover-event-coverage.gif" alt="I will be there for your event!" class="proj__img" style="--img-pos: left center" onerror="this.style.display='none'" />
           </div>
           <a href="project-05.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
@@ -246,26 +176,17 @@
       <div class="proj fade-up delay-2" data-project="5">
         <div class="proj__left">
           <span class="proj__num">06</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">Studio Knytis</h3>
+          <p class="proj__meta">Nov 25 &nbsp;·&nbsp; <span>Educational Project</span></p>
+          <p class="proj__desc">Knytis is a design studio born from the spirit of a "knytkalas", a potluck where everyone brings something to the table.</p>
+          <div class="proj__tags">
+            <span>Social Media Strategy</span><span>Branding</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 06" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-knytis.mp4 -->
+            <video src="assets/cover-knytis.mp4" class="proj__video" style="--img-pos: center" muted loop playsinline autoplay onerror="this.style.display='none'"></video>
           </div>
           <a href="project-06.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
@@ -275,26 +196,17 @@
       <div class="proj fade-up" data-project="6">
         <div class="proj__left">
           <span class="proj__num">07</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">My own brand - Vica Creates</h3>
+          <p class="proj__meta">Aug 25 &nbsp;·&nbsp; <span>Educational Project</span></p>
+          <p class="proj__desc">Vica Creates is a personal branding developed by me for myself.</p>
+          <div class="proj__tags">
+            <span>Branding</span><span>Web Design</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 07" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-vica-creates.gif -->
+            <img src="assets/cover-vica-creates.gif" alt="My own brand - Vica Creates" class="proj__img" style="--img-pos: center" onerror="this.style.display='none'" />
           </div>
           <a href="project-07.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
@@ -304,26 +216,17 @@
       <div class="proj fade-up delay-1" data-project="7">
         <div class="proj__left">
           <span class="proj__num">08</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">The Future of DEI is Bold - A rebranding story</h3>
+          <p class="proj__meta">Nov 24 &nbsp;·&nbsp; <span>Educational Project</span></p>
+          <p class="proj__desc">A rebranding project for NoorD Consulting with a refreshed strategy and inclusive visual identity, designed to amplify DEI impact.</p>
+          <div class="proj__tags">
+            <span>Branding</span><span>Marketing Strategy</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 08" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-dei-rebrand.gif -->
+            <img src="assets/cover-dei-rebrand.gif" alt="The Future of DEI is Bold" class="proj__img" style="--img-pos: center" onerror="this.style.display='none'" />
           </div>
           <a href="project-08.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
@@ -333,26 +236,17 @@
       <div class="proj fade-up delay-2" data-project="8">
         <div class="proj__left">
           <span class="proj__num">09</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">KindRed – A Sensitive Design for Healing Paths</h3>
+          <p class="proj__meta">Aug 24 &nbsp;·&nbsp; <span>Educational Project</span></p>
+          <p class="proj__desc">KindRed is a user-centered app concept that enhances youth engagement in recovery programs, with intuitive UX, clean UI, and a fully prototyped Figma journey.</p>
+          <div class="proj__tags">
+            <span>Branding</span><span>UX Design</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 09" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-kindred.mp4 -->
+            <video src="assets/cover-kindred.mp4" class="proj__video" style="--img-pos: center" muted loop playsinline autoplay onerror="this.style.display='none'"></video>
           </div>
           <a href="project-09.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>
@@ -362,26 +256,17 @@
       <div class="proj fade-up" data-project="9">
         <div class="proj__left">
           <span class="proj__num">10</span>
-          <h3 class="proj__title">[Project Title]</h3>
-          <p class="proj__meta">[Month Year] &nbsp;·&nbsp; <span>[Role]</span></p>
-          <p class="proj__desc">[Project description — fill in with your project details.]</p>
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="" data-type="image" data-label="[Deliverable 1]" data-tags="[tools]">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info"><strong>[Deliverable 1]</strong><span>[tools]</span></div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-          <div class="proj__tags"><span>[Tag 1]</span><span>[Tag 2]</span></div>
+          <h3 class="proj__title">Strike a Pose. Share the Stage. TWERK.</h3>
+          <p class="proj__meta">Feb 25 &nbsp;·&nbsp; <span>Educational Project</span></p>
+          <p class="proj__desc">Twerk is a vertical social network tailored to the Drag community, a stage where performers and fans connect, share, and shine.</p>
+          <div class="proj__tags">
+            <span>Branding</span><span>UX Design</span>
+          </div>
         </div>
         <div class="proj__right">
-          <div class="proj__img-wrap">
-            <img src="" alt="Project 10" class="proj__img" style="background: var(--surface);" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">[Deliverable 1]</span>
-            <span class="proj__img-tags">[tools]</span>
+          <div class="proj__img-wrap proj__img-empty">
+            <!-- drop the cover in as assets/cover-twerk.gif -->
+            <img src="assets/cover-twerk.gif" alt="Twerk" class="proj__img" style="--img-pos: center" onerror="this.style.display='none'" />
           </div>
           <a href="project-10.html" class="proj__corner-btn" aria-label="View project">↗</a>
         </div>

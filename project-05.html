@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project 05 — Victoria Caroline</title>
+  <link rel="icon" type="image/png" href="assets/vicacreates-icon.png" />
+  <title>I will be there for your event! — Victoria Caroline</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -19,8 +20,9 @@
     <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
     <ul class="nav__links">
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
     <a href="index.html#contact" class="btn btn--sm">Let's talk</a>
@@ -29,25 +31,32 @@
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE MENU — slides in from the right over a dimmed backdrop
+       (instead of covering the whole screen), closes via the X, the
+       backdrop, a link click, or Escape (see main.js). -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
   <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
+    <a href="index.html#contact" class="btn btn--primary mobile-menu__cta">Let's talk ↗</a>
   </div>
 
   <!-- PROJECT HERO -->
   <section class="proj-hero">
-    <div class="proj-hero__img">
-      <img src="" alt="[Project Title]" style="background: var(--surface);" />
+    <div class="proj-hero__img" style="background: linear-gradient(135deg, var(--c-empty-a, #D9D4CF) 0%, var(--c-empty-b, #C5BDB6) 100%);">
+      <img src="assets/cover-event-coverage.gif" alt="I will be there for your event!" onerror="this.style.display='none'" />
     </div>
     <div class="proj-hero__overlay">
       <a href="projects.html" class="proj-back">← All projects</a>
-      <span class="proj-hero__cat">[Category · Role]</span>
-      <h1 class="proj-hero__title">[Project Title]</h1>
+      <span class="proj-hero__cat">Content Creation &amp; Videomaker</span>
+      <h1 class="proj-hero__title">I will be there for your event!</h1>
+      <a href="https://www.instagram.com/reels/DPBh0Injb-5/" target="_blank" rel="noopener" class="proj-hero__live">See It In Action ↗</a>
     </div>
   </section>
 
@@ -55,53 +64,108 @@
   <section class="proj-meta">
     <div class="container proj-meta__grid">
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Role</span>
-        <p class="proj-meta__value">[Your Role]</p>
+        <span class="proj-meta__label">Client</span>
+        <p class="proj-meta__value">Brazil and Co. Store</p>
       </div>
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Year</span>
-        <p class="proj-meta__value">[Month Year]</p>
+        <span class="proj-meta__label">Date</span>
+        <p class="proj-meta__value">September 2025</p>
+      </div>
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Services</span>
+        <p class="proj-meta__value">Content Creation · Videomaker</p>
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Tools</span>
-        <p class="proj-meta__value">[Tools Used]</p>
-      </div>
-      <div class="proj-meta__item">
-        <span class="proj-meta__label">Platforms</span>
-        <p class="proj-meta__value">[Platforms / Channels]</p>
+        <p class="proj-meta__value">iPhone · Gimbal · CapCut · Canva</p>
       </div>
     </div>
   </section>
 
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
-    <div class="container proj-overview__inner">
-      <h2>Overview</h2>
-      <p>[Write a 2–3 sentence summary of the project — what it was, what your role was, and what you achieved.]</p>
-      <p>[Add any additional context about the brand, challenge, or creative approach.]</p>
+    <div class="container">
+      <div class="proj-overview__inner">
+        <h2>About the project</h2>
+        <p>
+          As a dedicated videomaker and event specialist, I bring stories to life through
+          compelling visual narratives. My passion is capturing the energy, emotion, and
+          impact of live events, transforming fleeting moments into high-quality,
+          creative and engaging video content. I worked mainly for Brazil and Co. Store
+          in Stockholm.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- PROJECT CONTENT -->
+  <!-- PROJECT CONTENT — mirrors the case-study brief from the Framer site
+       (vicacreates.framer.website/projects/i-will-be-there-for-your-event) -->
   <section class="proj-content">
     <div class="container">
 
-      <div class="proj-content__block">
-        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+      <div class="proj-content__text">
+        <h3>Project Details</h3>
+        <p>My first project was in the Brazil Independence Festival Day in September 2025.</p>
+        <p><strong>Storytelling &amp; Concept:</strong></p>
+        <ul>
+          <li>I start by defining the story and key message for the video, ensuring it aligns with the brand or theme. For the Brazilian Independence Festival, the focus was on capturing the maximalist energy, vibrant culture, and community joy.</li>
+          <li>Draft storyboards or outlines are created to visualize the flow and key moments, prioritizing the most colorful and high-energy segments of the event.</li>
+        </ul>
+        <p><strong>Draft &amp; Approval:</strong></p>
+        <ul>
+          <li>I work closely with clients or collaborators for feedback and approval, making sure the vision matches expectations.</li>
+        </ul>
+        <p><strong>Event Coverage:</strong></p>
+        <ul>
+          <li>This is where I apply the Vica Creates aesthetic on-site, focusing on candid, dynamic shots that capture the emotion and movement of the crowd, music, and cultural performances.</li>
+          <li>I prioritize capturing details — from colorful costumes to food and decorations — to build a rich, vibrant visual that reflects the festival's lively spirit.</li>
+        </ul>
+        <p><strong>Edition &amp; Delivery:</strong></p>
+        <ul>
+          <li>I utilize a fast-paced editing style to maintain the energy captured during the event, matching the rhythm of the music and ensuring a dynamic flow.</li>
+          <li>Color grading is a crucial step, enhancing the footage with my signature warm-color edition to make the final video pop with vibrancy and joy.</li>
+          <li>I refine the final cut and deliver the high-quality video package to the client, optimized for their chosen platform (e.g., social media or website).</li>
+        </ul>
+        <p><strong>Tools:</strong></p>
+        <ul>
+          <li><strong>Filming:</strong> iPhone, Gimbal, DJI Microphone</li>
+          <li><strong>Planning/Project Management:</strong> Notion</li>
+          <li><strong>Editing/Post-Production:</strong> CapCut, Wink</li>
+          <li><strong>Graphics/Branding:</strong> Canva</li>
+        </ul>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Section Title]</h3>
-        <p>[Describe this aspect of the project in detail.]</p>
-      </div>
-
-      <div class="proj-content__block">
-        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
-      </div>
-
-      <div class="proj-content__text">
-        <h3>[Results & Impact]</h3>
-        <p>[Add metrics, outcomes, and key takeaways from this project.]</p>
+        <h3>Watch the videos!</h3>
+        <!-- drop the reels in as assets/event-coverage-video-1.mp4 and
+             assets/event-coverage-video-2.mp4 (vertical, 9:16).
+             Click-to-expand like every other gallery (see "GALLERY
+             LIGHTBOX" in main.js and the #galleryLightbox modal below),
+             with the matching Instagram link button underneath each. -->
+        <div class="proj-content__videolinks proj-content__videolinks--with-media">
+          <div class="proj-content__video-item">
+            <div class="proj__gallery-item-wrap" style="aspect-ratio: 9 / 16;" data-lightbox-type="video" data-lightbox-src="assets/event-coverage-video-1.mp4">
+              <video class="proj__gallery-item" src="assets/event-coverage-video-1.mp4" muted loop playsinline autoplay></video>
+              <span class="proj__gallery-expand" aria-hidden="true"></span>
+            </div>
+            <a href="https://www.instagram.com/reels/DOx2KzfkdK5/" target="_blank" rel="noopener" class="proj-content__videolink">
+              <span class="proj-content__videolink-icon">▶</span>
+              <span class="proj-content__videolink-text">Brazil Independence Festival Day in the eyes of the Swedes</span>
+              <span class="proj-content__videolink-arrow">↗</span>
+            </a>
+          </div>
+          <div class="proj-content__video-item">
+            <div class="proj__gallery-item-wrap" style="aspect-ratio: 9 / 16;" data-lightbox-type="video" data-lightbox-src="assets/event-coverage-video-2.mp4">
+              <video class="proj__gallery-item" src="assets/event-coverage-video-2.mp4" muted loop playsinline autoplay></video>
+              <span class="proj__gallery-expand" aria-hidden="true"></span>
+            </div>
+            <a href="https://www.instagram.com/reels/DPBh0Injb-5/" target="_blank" rel="noopener" class="proj-content__videolink">
+              <span class="proj-content__videolink-icon">▶</span>
+              <span class="proj-content__videolink-text">Summary of the event and interviews</span>
+              <span class="proj-content__videolink-arrow">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -109,13 +173,22 @@
 
   <!-- NEXT PROJECT -->
   <section class="proj-next">
-    <a href="project-06.html" class="proj-next__link">
-      <div class="proj-next__meta">
-        <span class="proj-next__label">Next project</span>
-        <span class="proj-next__name">[Next Project Title]</span>
-      </div>
-      <span class="proj-next__arrow">→</span>
-    </a>
+    <div class="proj-next__row">
+      <a href="project-04.html" class="proj-next__link proj-next__link--prev">
+        <span class="proj-next__arrow">←</span>
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Previous project</span>
+          <span class="proj-next__name">Explore the Secret Garden</span>
+        </div>
+      </a>
+      <a href="project-06.html" class="proj-next__link proj-next__link--next">
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Next project</span>
+          <span class="proj-next__name">Studio Knytis</span>
+        </div>
+        <span class="proj-next__arrow">→</span>
+      </a>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -125,6 +198,17 @@
       <a href="#" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- GALLERY LIGHTBOX — click-to-expand for every gallery photo/video
+       above (see data-lightbox-src and the "GALLERY LIGHTBOX" block in
+       main.js). -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Expanded media" hidden>
+    <div class="lightbox__backdrop" id="galleryLightboxBackdrop"></div>
+    <div class="lightbox__box">
+      <button type="button" class="lightbox__close" id="galleryLightboxClose" aria-label="Close">✕</button>
+      <div class="lightbox__frame" id="galleryLightboxFrame"></div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

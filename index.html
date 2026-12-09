@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/vicacreates-icon.png" />
   <title>Victoria Caroline  — Digital Creative</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,8 +20,9 @@
     <a href="#" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
     <ul class="nav__links">
       <li><a href="#" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="#contact" class="nav__link">Contact</a></li>
     </ul>
     <a href="#contact" class="btn btn--sm">Let's talk</a>
@@ -29,14 +31,20 @@
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE MENU — slides in from the right over a dimmed backdrop
+       (instead of covering the whole screen), closes via the X, the
+       backdrop, a link click, or Escape (see main.js). -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
   <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="#" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="#contact" class="nav__link">Contact</a></li>
     </ul>
+    <a href="#contact" class="btn btn--primary mobile-menu__cta">Let's talk ↗</a>
   </div>
 
   <!-- HERO -->
@@ -137,9 +145,7 @@
           <span class="highlight">strategy</span> &<br />
           <span style="color:#fef9c2">strategy</span> into <span class="highlight">results.</span>
         </h1>
-        <p class="hero__sub fade-up delay-2">
-          I'm Victoria Caroline, a digital creative working across social strategy, campaign development, and community building, crafted with intentionality and a designer's eye for what makes people stop scrolling.
-        </p>
+        <p class="hero__byline fade-up delay-1">by Victoria Caroline</p>
         <div class="hero__stats fade-up delay-3">
           <div class="hero__stat">
             <span class="hero__stat-num" data-target="40" data-suffix="+">0</span>
@@ -168,29 +174,175 @@
     </div>
   </section>
 
-  <!-- TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>Social Media</span><span class="ticker__dot">✦</span>
-      <span>Campaign Management</span><span class="ticker__dot">✦</span>
-      <span>Community Building</span><span class="ticker__dot">✦</span>
-      <span>Content Creation</span><span class="ticker__dot">✦</span>
-      <span>UGC Production</span><span class="ticker__dot">✦</span>
-      <span>Storytelling</span><span class="ticker__dot">✦</span>
-      <span>Photography</span><span class="ticker__dot">✦</span>
-      <span>Brand Strategy</span><span class="ticker__dot">✦</span>
-      <span>Photography</span><span class="ticker__dot">✦</span>
-      <span>Social Media</span><span class="ticker__dot">✦</span>
-      <span>Campaign Management</span><span class="ticker__dot">✦</span>
-      <span>Community Building</span><span class="ticker__dot">✦</span>
-      <span>Content Creation</span><span class="ticker__dot">✦</span>
-      <span>UGC Production</span><span class="ticker__dot">✦</span>
-      <span>Storytelling</span><span class="ticker__dot">✦</span>
-      <span>Photography</span><span class="ticker__dot">✦</span>
-      <span>Brand Strategy</span><span class="ticker__dot">✦</span>
-      <span>Photography</span><span class="ticker__dot">✦</span>
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="section__label">About me</span>
+        <h2 class="section__title">Hi! I'm Victoria Caroline</h2>
+      </div>
+
+      <div class="about__inner" id="aboutScene">
+
+        <!-- COLUMN 1: polaroid photo + frame, and the intro paragraphs -->
+        <div class="about__col about__col--photo fade-in">
+
+          <div class="about__title-row">
+            <!-- Small polaroid. Width/tilt for each piece are in styles.css
+                 (.about__title-polaroid for size, .about__title-polaroid-photo
+                 / -frame for the rotate). Photo and frame each move
+                 independently on mouse-parallax — same mechanism as the
+                 paper (data-depth, handled by initParallaxScene() in
+                 main.js for #aboutScene). -->
+            <div class="about__title-polaroid">
+              <div class="about__title-polaroid-photo-layer" data-depth="6">
+                <img src="assets/about-polaroid-photo.jpg" alt="" class="about__title-polaroid-photo" />
+              </div>
+              <div class="about__title-polaroid-shadow" data-depth="10">
+                <img src="assets/about-polaroid.png" alt="" class="about__title-polaroid-frame" />
+              </div>
+            </div>
+          </div>
+
+          <p class="about__text">I'm Vick, a Social Media & Content Strategist based in Stockholm. I graduated from the Digital Creative program at Hyper Island, and before that I studied Civil Engineering in Brazil.</p>
+          <p class="about__text">I still work like an engineer: with structure, logic and an eye for detail behind every creative idea. I pair that with a designer's eye to make content that stops the scroll. Outside of work, I'm reading manga, watching anime or planning my next trip!</p>
+
+        </div>
+
+        <!-- COLUMN 2 (middle): experience timeline — pink line, green dots.
+             Edit dates/roles/companies directly here; add or remove
+             .exp__item blocks to add/remove entries (the line/dots follow
+             automatically). -->
+        <div class="about__col about__col--experience fade-up">
+          <h3 class="about__resume-heading">Experience</h3>
+          <div class="exp__timeline">
+
+            <div class="exp__item">
+              <span class="exp__dot"></span>
+              <span class="exp__date">Sep 2026 – Present</span>
+              <h4 class="exp__role">Freelance Social Media &amp; Content Marketing Manager</h4>
+              <p class="exp__company">Dice Coalition Games AB — Freelance, Remote</p>
+            </div>
+
+            <div class="exp__item">
+              <span class="exp__dot"></span>
+              <span class="exp__date">Feb 2024 – Present</span>
+              <h4 class="exp__role">Content Creator &amp; Marketing Strategist</h4>
+              <p class="exp__company">Vica Creates — Self-Employed, Stockholm</p>
+            </div>
+
+            <div class="exp__item">
+              <span class="exp__dot"></span>
+              <span class="exp__date">Jan – Jun 2026</span>
+              <h4 class="exp__role">Marketing &amp; Digital Creative Intern</h4>
+              <p class="exp__company">Metropole — Internship, Stockholm</p>
+            </div>
+
+            <div class="exp__item">
+              <span class="exp__dot"></span>
+              <span class="exp__date">Oct 2025 – Jan 2026</span>
+              <h4 class="exp__role">Content Strategist</h4>
+              <p class="exp__company">Studio Knytis — Freelance, Stockholm</p>
+            </div>
+
+            <div class="exp__item">
+              <span class="exp__dot"></span>
+              <span class="exp__date">2018 – 2024</span>
+              <h4 class="exp__role">Project Engineer &amp; Planning Analyst</h4>
+              <p class="exp__company">Civil Engineering — Brazil &amp; Sweden</p>
+            </div>
+
+          </div>
+
+          <div class="about__btns">
+            <a href="https://drive.google.com/file/d/1RST8WDqU2vkO8xH4AnE8R51PPhLvQKWH/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener">Download Resume</a>
+            <!-- Opens the video modal near the end of <body> — set your
+                 real YouTube video ID on the YOUTUBE_VIDEO_ID constant in
+                 main.js. -->
+            <button type="button" class="btn btn--ghost" id="videoTrigger" aria-haspopup="dialog">Watch my presentation video</button>
+          </div>
+        </div>
+
+        <!-- COLUMN 3: skills, education, softwares -->
+        <div class="about__col about__col--resume fade-up">
+
+          <div class="about__resume-block">
+            <h3 class="about__resume-heading">Core Skills</h3>
+            <!-- Edit this list freely — each <span> is one pill. -->
+            <div class="about__skills">
+              <span>Social Media</span>
+              <span>Campaign Management</span>
+              <span>Community Building</span>
+              <span>Content Creation</span>
+              <span>UGC Production</span>
+              <span>Storytelling</span>
+              <span>Photography</span>
+              <span>Brand Strategy</span>
+            </div>
+          </div>
+
+          <div class="about__resume-block">
+            <h3 class="about__resume-heading">Education</h3>
+            <!-- Fill in with your real degree/institution/years. -->
+            <p class="about__edu-degree">Digital Creative</p>
+            <p class="about__edu-school">Hyper Island &nbsp;·&nbsp; 2024 – 2026</p>
+            <p class="about__edu-degree">Bachelor's Degree in Civil Engineering</p>
+            <p class="about__edu-school">Universidade Salvador &nbsp;·&nbsp; 2016 – 2021</p>
+          </div>
+
+          <div class="about__resume-block">
+            <h3 class="about__resume-heading">Tools that power my every day:</h3>
+            <!-- Same 10 icons as the "Tools that power my every day" ticker
+                 further down (assets/tool-1.png … tool-10.png) — swap the
+                 files there to update both places at once. -->
+            <div class="about__software-grid">
+              <div class="about__software-item">
+                <img src="assets/tool-1.png" alt="Claude" />
+                <span>Claude</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-2.png" alt="ProCreate" />
+                <span>ProCreate</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-3.png" alt="MS Project" />
+                <span>MS Project</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-4.png" alt="Canva" />
+                <span>Canva</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-5.png" alt="CapCut" />
+                <span>CapCut</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-6.png" alt="Lightroom" />
+                <span>Lightroom</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-7.png" alt="Photoshop" />
+                <span>Photoshop</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-8.png" alt="Illustrator" />
+                <span>Illustrator</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-9.png" alt="Figma" />
+                <span>Figma</span>
+              </div>
+              <div class="about__software-item">
+                <img src="assets/tool-10.png" alt="Affinity" />
+                <span>Affinity</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- WORK -->
   <section class="section work" id="work">
@@ -199,133 +351,21 @@
         <span class="section__label">Selected Work</span>
         <h2 class="section__title">Projects I'm proud of</h2>
       </div>
+    </div>
 
-      <!-- PROJECT 01 -->
-      <div class="proj fade-up" data-project="0">
-        <div class="proj__left">
+    <!-- Each project is its own full-width section now (not a stacked
+         card) — .proj-section gives it the background + the separator
+         shadow (see styles.css: "separa cada sessão com uma sombra"), and
+         .proj--plain strips the old floating-card look (rounded corners,
+         fixed height, box-shadow) while every .proj/.proj__* rule for the
+         info panel, image panel, item switcher and tags stays the same. -->
+
+    <!-- PROJECT 01: Havocville Campaign + DCG SoMe Strategy -->
+    <section class="proj-section" id="project-havocville">
+      <div class="container proj proj--plain" data-project="2" data-video-scale="1.25">
+        <div class="proj__left fade-up">
           <span class="proj__num">01</span>
-          <h3 class="proj__title">Gamestreet 1 </h3>
-          <p class="proj__meta">Jan - Jun 2026 &nbsp;·&nbsp; <span>Social media & Digital Creative</span></p>
-          <p class="proj__desc">
-            Sole owner of social media across Instagram, TikTok, and LinkedIn, handling
-content planning, filming, editing, posting, and performance tracking end to
-end. Also produce design assets for internal marketing needs.
-    
-          </p>
-
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="assets/project1.mp4" data-type="video" data-label="Social Media" data-tags="Linkedin, Instagram, Tiktok">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info">
-                <strong>Digital Creative</strong>
-                <span>Video Production, Photoshop, Content Creation</span>
-              </div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project1b.jpg" data-type="image" data-label="Digital Creative" data-tags="Canva, Photoshop, Content Creation">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info">
-                <strong>Social Media</strong>
-                <span>Instagram, Tiktok, Linkedin</span>
-              </div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project1c.png" data-type="image" data-label="Internal Marketing" data-tags="campaign, social, e-mail">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info">
-                <strong>Internal Marketing</strong>
-                <span>Digital & Physical Campaigns, Email Marketing</span>
-              </div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-
-          <div class="proj__tags">
-            <span>Social Media</span>
-            <span>Digital Design</span>
-            <span>Content Creation</span>
-            <span>Marketing Campaign</span>
-          </div>
-        </div>
-        <div class="proj__right" style="--img-pos: center center"> <!-- 01: esq/dir center | top/bottom -->
-          <div class="proj__img-wrap">
-            <img src="assets/project1a.jpg" alt="Project One" class="proj__img" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">Social Media</span>
-            <span class="proj__img-tags">Linkedin, Instagram, Tiktok</span>
-          </div>
-          <a href="project-gamestreet.html" class="proj__corner-btn" aria-label="View project">↗</a>
-        </div>
-      </div>
-
-      <!-- PROJECT 02 -->
-      <div class="proj fade-up delay-1" data-project="1">
-        <div class="proj__left">
-          <span class="proj__num">02</span>
-          <h3 class="proj__title">Svensk Musikvår 2026</h3>
-          <p class="proj__meta"> Mars 26 &nbsp;·&nbsp; <span> Social Media & Event Coverage</span></p>
-          <p class="proj__desc">
-Sole social media producer for Svensk Musikvår 2026, a month-long
-music event in Stockholm. Handled full-cycle content production
-including photography, video recording, daily Instagram Stories and Reels,
-and a paid ad campaign on a 540 SEK budget — achieving 94.8K+ views
-and 11.2K+ accounts reached, with the majority of results driven
-organically.          </p>
-
-          <ul class="proj__items">
-            <li class="proj__item active" data-src="assets/project2.mp4" data-type="video" data-label="Social Media" data-tags="Instagram, Facebook">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info">
-                <strong>Social Media</strong>
-                <span>Instagram, Facebook</span>
-              </div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project2.jpg" data-type="image" data-label="Campaign Management" data-tags="Meta Ads">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info">
-                <strong>Campaign Management</strong>
-                <span>Meta Ads</span>
-              </div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-            <li class="proj__item" data-src="assets/project2c.jpg" data-type="image" data-label="VideoMaker &amp; Photography" data-tags="CapCut, Photoshop, Lightroom">
-              <span class="proj__item-dot"></span>
-              <div class="proj__item-info">
-                <strong>VideoMaker & Photography</strong>
-                <span>CapCut, Photoshop, Lightroom</span>
-              </div>
-              <button class="proj__item-btn" aria-label="View">↗</button>
-            </li>
-          </ul>
-
-          <div class="proj__tags">
-            <span>Social Media</span>
-            <span>Event Coverage</span>
-            <span>Marketing Campaign</span>
-            <span>Content Creation</span>
-          </div>
-        </div>
-        <div class="proj__right" style="--img-pos: left center"> <!-- 02: esq/dir center | top/bottom -->
-          <div class="proj__img-wrap">
-            <img src="assets/project2a.jpg" alt="Project Two" class="proj__img" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
-          </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">Social Media</span>
-            <span class="proj__img-tags">Instagram, Facebook</span>
-          </div>
-          <a href="project-svensk.html" class="proj__corner-btn" aria-label="View project">↗</a>
-        </div>
-      </div>
-
-      <!-- PROJECT 03 -->
-      <div class="proj fade-up delay-2" data-project="2" data-video-scale="1.25">
-        <div class="proj__left">
-          <span class="proj__num">03</span>
-          <h3 class="proj__title">Havocville Campaign</h3>
+          <h3 class="proj__title">Havocville Campaign + DCG SoMe Strategy</h3>
           <p class="proj__meta">Set 2025 &nbsp;·&nbsp; <span>Digital Creative & Campaign Strategist</span></p>
           <p class="proj__desc">
            A two-month digital marketing campaign for Dice Coalition Games, built from scratch to promote the global launch of Havocville at SPIEL Essen 2025 — driving a 1,900% increase in reach and 7,300%+ growth in link clicks with a minimal budget.
@@ -364,26 +404,481 @@ organically.          </p>
             <span>Social Media</span>
             <span>Content Creation</span>
           </div>
+
         </div>
-        <div class="proj__right" style="--img-pos: left center"> <!-- 03: esq/dir center | top/bottom -->
-          <div class="proj__img-wrap">
-            <img src="assets/project3a.jpg" alt="Project Three" class="proj__img" />
-            <video class="proj__video" muted loop playsinline style="display:none"></video>
+        <!-- Galleries live here now, one per tab above (Creative
+             Direction, Strategy & Growth, Photography & Visual
+             Storytelling). -->
+        <div class="proj__right fade-in delay-1">
+          <!-- Creative Direction tab (6 vertical videos, 9:16): drop files in as
+               assets/havocville-video-1.mp4 … assets/havocville-video-6.mp4 -->
+          <div class="proj__gallery proj__gallery--video active">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/havocville-video-1.mp4">
+            <video class="proj__gallery-item" src="assets/havocville-video-1.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
           </div>
-          <div class="proj__img-label">
-            <span class="proj__img-title">Creative Direction</span>
-            <span class="proj__img-tags">art direction, concept</span>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/havocville-video-2.mp4">
+            <video class="proj__gallery-item" src="assets/havocville-video-2.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
           </div>
-          <a href="project-havocville.html" class="proj__corner-btn" aria-label="View project">↗</a>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/havocville-video-3.mp4">
+            <video class="proj__gallery-item" src="assets/havocville-video-3.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/havocville-video-4.mp4">
+            <video class="proj__gallery-item" src="assets/havocville-video-4.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/havocville-video-5.mp4">
+            <video class="proj__gallery-item" src="assets/havocville-video-5.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/havocville-video-6.mp4">
+            <video class="proj__gallery-item" src="assets/havocville-video-6.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- Strategy & Growth tab (6 images): drop files in as
+               assets/havocville-strategy-1.jpg … assets/havocville-strategy-6.jpg -->
+          <div class="proj__gallery proj__gallery--grid3">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-strategy-1.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-strategy-1.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-strategy-2.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-strategy-2.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-strategy-3.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-strategy-3.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-strategy-4.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-strategy-4.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-strategy-5.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-strategy-5.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-strategy-6.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-strategy-6.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- Photography & Visual Storytelling tab (6 images): drop files
+               in as assets/havocville-photo-1.jpg … assets/havocville-photo-6.jpg -->
+          <div class="proj__gallery proj__gallery--grid3">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-photo-1.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-photo-1.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-photo-2.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-photo-2.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-photo-3.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-photo-3.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-photo-4.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-photo-4.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-photo-5.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-photo-5.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/havocville-photo-6.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/havocville-photo-6.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <a href="project-havocville.html" class="proj__corner-btn" aria-label="View project">See full case ↗</a>
+        </div>
+
+        <div class="proj__performance">
+          <h3 class="proj__performance-heading">Performance</h3>
+          <div class="proj__performance-stats">
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="1900" data-prefix="+" data-suffix="%" data-commas="true">0</span>
+              <span class="proj__performance-label">Reach increase</span>
+            </div>
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="7300" data-prefix="+" data-suffix="%" data-commas="true">0</span>
+              <span class="proj__performance-label">Link clicks growth</span>
+            </div>
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num">~€270</span>
+              <span class="proj__performance-label">Ad budget</span>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
+    <!-- PROJECT 02: Gamestreet 1 & Metropole -->
+    <section class="proj-section" id="project-gamestreet">
+      <div class="container proj proj--plain" data-project="0">
+        <div class="proj__left fade-up">
+          <span class="proj__num">02</span>
+          <h3 class="proj__title">Gamestreet 1 & Metropole</h3>
+          <p class="proj__meta">Jan - Jun 2026 &nbsp;·&nbsp; <span>Social media & Digital Creative</span></p>
+          <p class="proj__desc">
+            Sole owner of social media across Instagram, TikTok, and LinkedIn, handling
+content planning, filming, editing, posting, and performance tracking end to
+end. Also produce design assets for internal marketing needs.
 
-    <!-- Outside the sticky cards' container on purpose: the last card stays
-         pinned (position: sticky) until it fully scrolls past its own
-         container, so a button placed inside that same container would sit
-         underneath/behind it with almost no visible gap. -->
+          </p>
+
+          <ul class="proj__items">
+            <li class="proj__item active" data-src="assets/project1.mp4" data-type="video" data-label="Social Media" data-tags="Linkedin, Instagram, Tiktok">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Digital Creative</strong>
+                <span>Video Production, Photoshop, Content Creation</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project1b.jpg" data-type="image" data-label="Digital Creative" data-tags="Canva, Photoshop, Content Creation">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Social Media</strong>
+                <span>Instagram, Tiktok, Linkedin</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project1c.png" data-type="image" data-label="Internal Marketing" data-tags="campaign, social, e-mail">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Internal Marketing</strong>
+                <span>Digital & Physical Campaigns, Email Marketing</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+          </ul>
+
+          <div class="proj__tags">
+            <span>Social Media</span>
+            <span>Digital Design</span>
+            <span>Content Creation</span>
+            <span>Marketing Campaign</span>
+          </div>
+
+        </div>
+        <!-- Galleries live here now, one per tab in .proj__items above
+             (same order: Digital Creative, Social Media, Internal
+             Marketing) — only the one matching the active tab shows, and
+             clicking a tab swaps it (see main.js). Drop your real
+             thumbnails into each .proj__gallery-item (as a
+             background-image, or replace the div with an <img>) — add or
+             remove items freely, the grid reflows on its own.
+
+             Every .proj__gallery-item is cropped to fill its box, so if
+             the important part of an image/video gets cut off, nudge it
+             by adding style="--gallery-pos: <value>" on that ONE
+             element (works on any tab, any project) — e.g.
+             style="--gallery-pos: center top" to show more of the top,
+             "center 80%" to show more of the bottom, "left center" for
+             the left edge, etc. Leave it off to keep it centered. -->
+        <div class="proj__right fade-in delay-1">
+          <!-- Drop your 6 files in as assets/gamestreet-video-1.mp4 …
+               assets/gamestreet-video-6.mp4 — muted+loop+playsinline+
+               autoplay so they preview silently like the other videos on
+               the site. Swap the src of any <video> you don't have a
+               file for yet back to a plain empty div if you'd rather
+               leave it as a placeholder. -->
+          <div class="proj__gallery proj__gallery--video active">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-1.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-video-1.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-2.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-video-2.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-3.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-video-3.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-4.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-video-4.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-5.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-video-5.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-6.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-video-6.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- Social Media tab (9 images, 3x3): drop files in as
+               assets/gamestreet-social-1.jpg … assets/gamestreet-social-9.jpg -->
+          <div class="proj__gallery proj__gallery--grid3">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-1.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-1.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-2.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-2.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-3.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-3.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-4.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-4.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-5.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-5.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-6.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-6.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-7.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-7.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-8.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-8.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-9.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-social-9.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- Internal Marketing tab: 1 horizontal video + 1 vertical
+               video + 3 mockup photos. Drop files in as:
+               assets/gamestreet-internal-video-h.mp4  (horizontal video)
+               assets/gamestreet-internal-video-v.mp4  (vertical video)
+               assets/gamestreet-internal-mockup-1.jpg … -mockup-3.jpg -->
+          <div class="proj__gallery proj__gallery--mixed">
+            <div class="proj__gallery-item-wrap proj__gallery-item-wrap--video-h" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-internal-video-h.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-internal-video-h.mp4" muted loop playsinline autoplay style="--gallery-pos: center top"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-internal-video-v.mp4">
+            <video class="proj__gallery-item" src="assets/gamestreet-internal-video-v.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-internal-mockup-1.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-internal-mockup-1.png'); --gallery-pos: 72% 90%"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-internal-mockup-2.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-internal-mockup-2.png'); --gallery-pos: 42% 100%"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-internal-mockup-3.png">
+            <div class="proj__gallery-item" style="background-image:url('assets/gamestreet-internal-mockup-3.png'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <a href="project-gamestreet.html" class="proj__corner-btn" aria-label="View project">See full case ↗</a>
+        </div>
+
+        <!-- Results — add your real numbers/labels above. -->
+        <div class="proj__performance">
+          <h3 class="proj__performance-heading">Performance</h3>
+          <div class="proj__performance-stats">
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="12.6" data-suffix="K+">0</span>
+              <span class="proj__performance-label">video views in 4 months</span>
+            </div>
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="9.2" data-prefix="+" data-suffix="%">0</span>
+              <span class="proj__performance-label">LinkedIn growth</span>
+            </div>
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="16">0</span>
+              <span class="proj__performance-label">videos produced</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 03: Svensk Musikvår 2026 -->
+    <section class="proj-section" id="project-svensk">
+      <div class="container proj proj--plain" data-project="1">
+        <div class="proj__left fade-up">
+          <span class="proj__num">03</span>
+          <h3 class="proj__title">Svensk Musikvår 2026</h3>
+          <p class="proj__meta"> Mars 26 &nbsp;·&nbsp; <span> Social Media & Event Coverage</span></p>
+          <p class="proj__desc">
+Sole social media producer for Svensk Musikvår 2026, a month-long
+music event in Stockholm. Handled full-cycle content production
+including photography, video recording, daily Instagram Stories and Reels,
+and a paid ad campaign on a 540 SEK budget — achieving 94.8K+ views
+and 11.2K+ accounts reached, with the majority of results driven
+organically.          </p>
+
+          <ul class="proj__items">
+            <li class="proj__item active" data-src="assets/Project2.mp4" data-type="video" data-label="Social Media" data-tags="Instagram, Facebook">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Social Media</strong>
+                <span>Instagram, Facebook</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/Project2.mp4" data-type="video" data-label="Campaign Management" data-tags="Meta Ads">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>Campaign Management</strong>
+                <span>Meta Ads</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+            <li class="proj__item" data-src="assets/project2c.jpg" data-type="image" data-label="VideoMaker &amp; Photography" data-tags="CapCut, Photoshop, Lightroom">
+              <span class="proj__item-dot"></span>
+              <div class="proj__item-info">
+                <strong>VideoMaker & Photography</strong>
+                <span>CapCut, Photoshop, Lightroom</span>
+              </div>
+              <button class="proj__item-btn" aria-label="View">↗</button>
+            </li>
+          </ul>
+
+          <div class="proj__tags">
+            <span>Social Media</span>
+            <span>Event Coverage</span>
+            <span>Marketing Campaign</span>
+            <span>Content Creation</span>
+          </div>
+
+        </div>
+        <!-- Galleries live here now, one per tab above (Social Media,
+             Campaign Management, VideoMaker & Photography) — same
+             mechanism as Gamestreet, the active one follows the tab
+             click. -->
+        <div class="proj__right fade-in delay-1">
+          <!-- Social Media tab (9 videos, 3x3 — same grid as Gamestreet's
+               Social Media tab, but video content): drop files in as
+               assets/svensk-social-1.mp4 … assets/svensk-social-9.mp4 -->
+          <div class="proj__gallery proj__gallery--video proj__gallery--grid3 active">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-1.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-1.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-2.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-2.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-3.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-3.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-4.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-4.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-5.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-5.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-6.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-6.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-7.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-7.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-8.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-8.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-social-9.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-social-9.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- Campaign Management tab: 1 big vertical video. Drop the file
+               in as assets/svensk-campaign-video.mp4 — its size is fully
+               manual, see --solo-width/--solo-ratio on .proj__gallery--solo
+               in styles.css. -->
+          <div class="proj__gallery proj__gallery--video proj__gallery--solo">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/svensk-campaign-video.mp4">
+            <video class="proj__gallery-item" src="assets/svensk-campaign-video.mp4" muted loop playsinline autoplay style="--gallery-pos: center"></video>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- VideoMaker & Photography tab (9 images, 3x3 — same grid as
+               Gamestreet's Social Media tab, but filling each tile instead
+               of showing the full photo): drop files in as
+               assets/svensk-photo-1.JPG … assets/svensk-photo-9.JPG — tile
+               shape is manual, see --grid3-ratio on .proj__gallery--fill in
+               styles.css. -->
+          <div class="proj__gallery proj__gallery--grid3 proj__gallery--fill">
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-1.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-1.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-2.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-2.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-3.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-3.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-4.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-4.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-5.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-5.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-6.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-6.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-7.jpg">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-7.jpg'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-8.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-8.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+            <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/svensk-photo-9.JPG">
+            <div class="proj__gallery-item" style="background-image:url('assets/svensk-photo-9.JPG'); --gallery-pos: center"></div>
+            <span class="proj__gallery-expand" aria-hidden="true"></span>
+          </div>
+          </div>
+          <a href="project-svensk.html" class="proj__corner-btn" aria-label="View project">See full case ↗</a>
+        </div>
+
+        <!-- Results — add your real numbers/labels above. -->
+        <div class="proj__performance">
+          <h3 class="proj__performance-heading">Performance</h3>
+          <div class="proj__performance-stats">
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="94.8" data-suffix="K+">0</span>
+              <span class="proj__performance-label">Views</span>
+            </div>
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="11.2" data-suffix="K+">0</span>
+              <span class="proj__performance-label">Accounts reached</span>
+            </div>
+            <div class="proj__performance-stat">
+              <span class="proj__performance-num" data-target="540" data-suffix=" SEK">0</span>
+              <span class="proj__performance-label">Ad budget</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="container">
       <div class="work__see-all fade-up">
         <a href="projects.html" class="btn btn--ghost">See all my works ↗</a>
@@ -391,147 +886,8 @@ organically.          </p>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section__header fade-up">
-        <span class="section__label">About me</span>
-        <h2 class="section__title">Know me as a professional</h2>
-      </div>
-
-      <div class="about__inner" id="aboutScene">
-
-        <!-- Torn grid-paper, behind everything else. Position/size/tilt
-             are in styles.css (.about__deco--paper for top/left/width,
-             .about__paper-img for the rotate) — tweak the values there.
-             Same mouse-parallax as the hero desk scene, via data-depth. -->
-        <div class="about__deco about__deco--paper" data-depth="8">
-          <img src="assets/about-paper.png" alt="" class="about__paper-img" />
-        </div>
-
-        <div class="about__image fade-in">
-          <div class="about__img-wrap" style="--about-photo-size: 85%">
-            <img src="assets/about.gif" alt="About Your Name" />
-            <!-- 5 fotos extras em PNG — substitua pelos seus arquivos -->
-            <img src="assets/about-extra-1.png" class="about__extra about__extra--1" alt="" />
-            <img src="assets/about-extra-2.png" class="about__extra about__extra--2" alt="" />
-            <img src="assets/about-extra-3.png" class="about__extra about__extra--3" alt="" />
-            <img src="assets/about-extra-4.png" class="about__extra about__extra--4" alt="" />
-            <img src="assets/about-extra-5.png" class="about__extra about__extra--5" alt="" />
-          </div>
-        </div>
-        <div class="about__content fade-up">
-          <div class="about__title-row">
-            <!-- Small polaroid. Width/tilt for each piece are in styles.css
-                 (.about__title-polaroid for size, .about__title-polaroid-photo
-                 / -frame for the rotate). Photo and frame each move
-                 independently on mouse-parallax — same mechanism as the
-                 paper (data-depth, handled by initParallaxScene() in
-                 main.js for #aboutScene). -->
-            <div class="about__title-polaroid">
-              <div class="about__title-polaroid-photo-layer" data-depth="6">
-                <img src="assets/about-polaroid-photo.jpg" alt="" class="about__title-polaroid-photo" />
-              </div>
-              <div class="about__title-polaroid-shadow" data-depth="10">
-                <img src="assets/about-polaroid.png" alt="" class="about__title-polaroid-frame" />
-              </div>
-            </div>
-          </div>
-          <p class="about__text">I'm a digital creative with a passion for design, storytelling, and building things that matter. With over 5 years of experience, I've worked with startups, agencies, and established brands to bring ideas to life.</p>
-          <p class="about__text">When I'm not designing, you'll find me exploring new coffee spots, obsessing over typography, or hiking somewhere beautiful.</p>
-
-          <div class="about__btns">
-            <a href="https://drive.google.com/file/d/1RST8WDqU2vkO8xH4AnE8R51PPhLvQKWH/view?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener">Download Resume</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CV / EXPERIENCE -->
-  <section class="section cv-section">
-    <div class="container">
-      <div class="cv__inner">
-
-        <div class="cv__right fade-up">
-          <div class="cv__timeline">
-
-            <div class="cv__item">
-              <span class="cv__date">JAN 2026 – PRESENT</span>
-              <span class="cv__dot cv__dot--current"></span>
-              <div class="cv__body">
-                <h4 class="cv__role">Digital Creative & Social Media Intern</h4>
-                <p>Sole owner of social media across Instagram, TikTok, and LinkedIn, handling content planning, filming, editing, posting, and performance tracking end to end. Also produce design assets for internal marketing needs.</p>
-              </div>
-            </div>
-
-            <div class="cv__item">
-              <span class="cv__date">FEB 2024 – PRESENT</span>
-              <span class="cv__dot cv__dot--current"></span>
-              <div class="cv__body">
-                <h4 class="cv__role">Content Creator and Strategist</h4>
-                <p><strong>Content Production & Localization:</strong><br>
-                • Created engaging content at @vicksecretgarden on Instagram, growing and engaging a community of 24K followers and 7.7M reach. Also 16K followers and 10.5M views on Facebook.<br>
-                • Created high-performing User-Generated Content (UGC) for over 40 geek and technology brands.<br>
-                • Developed digital content for MangaPlaza (global manga platform), in collaboration with Influencer Japan.<br>
-                • Produced localized Instagram content and event coverage in Portuguese for Swedish clients.</p>
-                <p><strong>Digital Marketing & Campaign Management:</strong><br>
-                • Led the creation, production, and management of the two-month digital marketing campaign for Havocville (Dice Coalition Games) at SPIEL Essen 2025 — reaching 63,800 unique accounts (+1900%), 99,200 video views (+718%), and 741 link clicks (+7,300%) on a budget of ~€270.<br>
-                • Executed rebranding and content strategy for NoorD Consulting.</p>
-                <p><strong>Event Coverage & Social Media:</strong><br>
-                • Sole social media producer for Svensk Musikvår 2026, a month-long music event in Stockholm. Handled full-cycle content production including photography, video recording, daily Instagram Stories and Reels, and a paid ad campaign on a 540 SEK budget — achieving 94.8K+ views and 11.2K+ accounts reached, with the majority of results driven organically.</p>
-              </div>
-            </div>
-
-            <div class="cv__item">
-              <span class="cv__date">JAN 2018 – JAN 2024</span>
-              <span class="cv__dot cv__dot--past"></span>
-              <div class="cv__body">
-                <h4 class="cv__role">Civil Engineering Career</h4>
-                <p>Experience across multiple roles in engineering and project management, developing skills in planning, cost control, and cross-functional collaboration with leading companies in Brazil and Sweden.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- TOOLS TICKER -->
-  <div class="tools-ticker">
-    <p class="tools-ticker__label">Tools that power my every day:</p>
-    <div class="tools-ticker__wrap">
-      <div class="tools-ticker__track">
-        <!-- coloque seus 9 PNGs em assets/tool-1.png … tool-9.png -->
-        <span class="tools-ticker__item"><img src="assets/tool-1.png" alt="Claude" /><span>Claude</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-2.png" alt="ProCreate" /><span>ProCreate</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-3.png" alt="MS Project" /><span>MS Project</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-4.png" alt="Canva" /><span>Canva</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-5.png" alt="CapCut" /><span>CapCut</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-6.png" alt="Lightroom" /><span>Lightroom</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-7.png" alt="Photoshop" /><span>Photoshop</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-8.png" alt="Illustrator" /><span>Illustrator</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-9.png" alt="Figma" /><span>Figma</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-10.png" alt="Affinity" /><span>Affinity</span></span><span class="ticker__dot">✦</span>
-        <!-- duplicado para loop contínuo -->
-        <span class="tools-ticker__item"><img src="assets/tool-1.png" alt="Claude" /><span>Claude</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-2.png" alt="ProCreate" /><span>ProCreate</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-3.png" alt="MS Project" /><span>MS Project</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-4.png" alt="Canva" /><span>Canva</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-5.png" alt="CapCut" /><span>CapCut</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-6.png" alt="Lightroom" /><span>Lightroom</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-7.png" alt="Photoshop" /><span>Photoshop</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-8.png" alt="Illustrator" /><span>Illustrator</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-9.png" alt="Figma" /><span>Figma</span></span><span class="ticker__dot">✦</span>
-        <span class="tools-ticker__item"><img src="assets/tool-10.png" alt="Affinity" /><span>Affinity</span></span><span class="ticker__dot">✦</span>
-      </div>
-    </div>
-  </div>
-
   <!-- TESTIMONIALS -->
-  <section class="section testimonials">
+  <section class="section testimonials" id="testimonials">
     <div class="container">
       <div class="section__header fade-up">
         <span class="section__label">Kind words</span>
@@ -577,10 +933,40 @@ organically.          </p>
   <footer class="footer">
     <div class="container footer__inner">
 
+      <a href="#hero" class="footer__logo"><img src="assets/vicacreates-icon.png" alt="Vica Creates" /></a>
       <p class="footer__copy">© 2026 Victoria Caroline. All rights reserved.</p>
       <a href="#hero" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- VIDEO MODAL — opened by the folder in About (#videoTrigger).
+       Overlays the whole portfolio without navigating away; the iframe
+       src is only set when opened (and cleared on close) so the video
+       isn't loaded/playing in the background otherwise. Set your real
+       video's ID on YOUTUBE_VIDEO_ID in main.js. -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video presentation" hidden>
+    <div class="video-modal__backdrop" id="videoModalBackdrop"></div>
+    <div class="video-modal__box">
+      <button type="button" class="video-modal__close" id="videoModalClose" aria-label="Close video">✕</button>
+      <div class="video-modal__frame">
+        <iframe id="videoModalIframe" src="" title="Video presentation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX — opened by hovering + clicking any project
+       gallery photo/video or performance screenshot (see
+       .proj__gallery-item-wrap / .proj__performance-shot-wrap and the
+       "GALLERY LIGHTBOX" block in main.js). The <img>/<video> inside
+       .lightbox__frame is created fresh on each open and removed on
+       close, so nothing keeps loading/playing in the background. -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Expanded media" hidden>
+    <div class="lightbox__backdrop" id="galleryLightboxBackdrop"></div>
+    <div class="lightbox__box">
+      <button type="button" class="lightbox__close" id="galleryLightboxClose" aria-label="Close">✕</button>
+      <div class="lightbox__frame" id="galleryLightboxFrame"></div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

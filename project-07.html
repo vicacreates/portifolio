@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project 07 — Victoria Caroline</title>
+  <link rel="icon" type="image/png" href="assets/vicacreates-icon.png" />
+  <title>My own brand - Vica Creates — Victoria Caroline</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -19,8 +20,9 @@
     <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
     <ul class="nav__links">
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
     <a href="index.html#contact" class="btn btn--sm">Let's talk</a>
@@ -29,25 +31,32 @@
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE MENU — slides in from the right over a dimmed backdrop
+       (instead of covering the whole screen), closes via the X, the
+       backdrop, a link click, or Escape (see main.js). -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
   <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
+    <a href="index.html#contact" class="btn btn--primary mobile-menu__cta">Let's talk ↗</a>
   </div>
 
   <!-- PROJECT HERO -->
   <section class="proj-hero">
-    <div class="proj-hero__img">
-      <img src="" alt="[Project Title]" style="background: var(--surface);" />
+    <div class="proj-hero__img" style="background: linear-gradient(135deg, var(--c-empty-a, #D9D4CF) 0%, var(--c-empty-b, #C5BDB6) 100%);">
+      <img src="assets/cover-vica-creates.gif" alt="My own brand - Vica Creates" onerror="this.style.display='none'" />
     </div>
     <div class="proj-hero__overlay">
       <a href="projects.html" class="proj-back">← All projects</a>
-      <span class="proj-hero__cat">[Category · Role]</span>
-      <h1 class="proj-hero__title">[Project Title]</h1>
+      <span class="proj-hero__cat">Branding &amp; Web Design</span>
+      <h1 class="proj-hero__title">My own brand - Vica Creates</h1>
+      <a href="https://www.behance.net/gallery/233091919/Vica-Creates" target="_blank" rel="noopener" class="proj-hero__live">See It In Action ↗</a>
     </div>
   </section>
 
@@ -55,53 +64,102 @@
   <section class="proj-meta">
     <div class="container proj-meta__grid">
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Role</span>
-        <p class="proj-meta__value">[Your Role]</p>
+        <span class="proj-meta__label">Client</span>
+        <p class="proj-meta__value">Personal Project</p>
       </div>
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Year</span>
-        <p class="proj-meta__value">[Month Year]</p>
+        <span class="proj-meta__label">Date</span>
+        <p class="proj-meta__value">August 2025</p>
+      </div>
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Services</span>
+        <p class="proj-meta__value">Branding · Web Design</p>
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Tools</span>
-        <p class="proj-meta__value">[Tools Used]</p>
-      </div>
-      <div class="proj-meta__item">
-        <span class="proj-meta__label">Platforms</span>
-        <p class="proj-meta__value">[Platforms / Channels]</p>
+        <p class="proj-meta__value">Figma · Canva · Photoshop</p>
       </div>
     </div>
   </section>
 
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
-    <div class="container proj-overview__inner">
-      <h2>Overview</h2>
-      <p>[Write a 2–3 sentence summary of the project — what it was, what your role was, and what you achieved.]</p>
-      <p>[Add any additional context about the brand, challenge, or creative approach.]</p>
+    <div class="container">
+      <div class="proj-overview__inner">
+        <h2>About the project</h2>
+        <p>
+          During the Professional Path course at Hyper Island, I discovered myself as a
+          creator. Beyond being a Content Strategist and Digital Creative, I also wanted
+          to explore my personal style in the world. That's how Vica Creates was born, a
+          fusion of my full name, Victoria Caroline, into Vica.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- PROJECT CONTENT -->
+  <!-- PROJECT CONTENT — mirrors the case-study brief from the Framer site
+       (vicacreates.framer.website/projects/vica-creates) -->
   <section class="proj-content">
     <div class="container">
 
-      <div class="proj-content__block">
-        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+      <!-- Brand board (5 images) — drop in as assets/vica-creates-brandboard.jpg,
+           assets/vica-creates-typography.jpg, assets/vica-creates-totebag.jpg,
+           assets/vica-creates-tablet.jpg, assets/vica-creates-mug.jpg.
+           Click-to-expand, same as every other gallery (see "GALLERY
+           LIGHTBOX" in main.js and the #galleryLightbox modal below). -->
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2">
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-brandboard.jpg">
+          <img class="proj__gallery-item" src="assets/vica-creates-brandboard.jpg" alt="Vica Creates logo, business card mockup and color palette" style="--gallery-pos: top" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-typography.jpg">
+          <img class="proj__gallery-item" src="assets/vica-creates-typography.jpg" alt="Vica Creates typography" style="--gallery-pos: bottom" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="proj-content__block proj-content__gallery">
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-totebag.jpg">
+          <img class="proj__gallery-item" src="assets/vica-creates-totebag.jpg" alt="Vica Creates tote bag mockup" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-tablet.jpg">
+          <img class="proj__gallery-item" src="assets/vica-creates-tablet.jpg" alt="Vica Creates tablet mockup" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-mug.jpg">
+          <img class="proj__gallery-item" src="assets/vica-creates-mug.jpg" alt="Vica Creates mug mockup" style="--gallery-pos: top" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Section Title]</h3>
-        <p>[Describe this aspect of the project in detail.]</p>
-      </div>
-
-      <div class="proj-content__block">
-        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+        <h3>Project Details</h3>
+        <p>
+          The vibe of Vica Creates is all about fun, creativity, and vibrancy. I wanted
+          my personal brand to evoke joy, motivation, and a sense of playfulness in
+          everyone who interacts with it.
+        </p>
+        <p>
+          Visually, the brand draws inspiration from candy-colored palettes, embracing a
+          maximalist and lively aesthetic that reflects my love for colors, pop culture,
+          and Japanese culture. Every detail is meant to celebrate creativity and
+          self-expression, making the brand feel alive, energetic, and unapologetically
+          joyful.
+        </p>
+        <p>
+          Ultimately, Vica Creates embodies my personality: a space where imagination,
+          fun, and color come together to inspire and connect with others.
+        </p>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Results & Impact]</h3>
-        <p>[Add metrics, outcomes, and key takeaways from this project.]</p>
+        <h3>Things I Did</h3>
+        <ul>
+          <li>Designed the brand identity, including logo, colors and visual style.</li>
+          <li>Built the website portfolio to showcase my work and personality.</li>
+          <li>Developed mockups for branding applications and digital content.</li>
+          <li>Explored a playful, vibrant, and candy-colored aesthetic inspired by Japanese pop culture.</li>
+        </ul>
       </div>
 
     </div>
@@ -109,13 +167,22 @@
 
   <!-- NEXT PROJECT -->
   <section class="proj-next">
-    <a href="project-08.html" class="proj-next__link">
-      <div class="proj-next__meta">
-        <span class="proj-next__label">Next project</span>
-        <span class="proj-next__name">[Next Project Title]</span>
-      </div>
-      <span class="proj-next__arrow">→</span>
-    </a>
+    <div class="proj-next__row">
+      <a href="project-06.html" class="proj-next__link proj-next__link--prev">
+        <span class="proj-next__arrow">←</span>
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Previous project</span>
+          <span class="proj-next__name">Studio Knytis</span>
+        </div>
+      </a>
+      <a href="project-08.html" class="proj-next__link proj-next__link--next">
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Next project</span>
+          <span class="proj-next__name">The Future of DEI is Bold</span>
+        </div>
+        <span class="proj-next__arrow">→</span>
+      </a>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -125,6 +192,17 @@
       <a href="#" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- GALLERY LIGHTBOX — click-to-expand for every gallery photo/video
+       above (see data-lightbox-src and the "GALLERY LIGHTBOX" block in
+       main.js). -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Expanded media" hidden>
+    <div class="lightbox__backdrop" id="galleryLightboxBackdrop"></div>
+    <div class="lightbox__box">
+      <button type="button" class="lightbox__close" id="galleryLightboxClose" aria-label="Close">✕</button>
+      <div class="lightbox__frame" id="galleryLightboxFrame"></div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

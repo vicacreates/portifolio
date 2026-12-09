@@ -1,4 +1,94 @@
 /* ================================================
+   VIDEO MODAL — opened by the About section's folder (#videoTrigger)
+   ================================================ */
+(() => {
+  // Replace with your real YouTube video ID (the part after "v=" or
+  // after "youtu.be/" in the video's URL).
+  const YOUTUBE_VIDEO_ID = 'STOt7VhoQQM';
+
+  const trigger = document.getElementById('videoTrigger');
+  const modal = document.getElementById('videoModal');
+  const backdrop = document.getElementById('videoModalBackdrop');
+  const closeBtn = document.getElementById('videoModalClose');
+  const iframe = document.getElementById('videoModalIframe');
+  if (!trigger || !modal || !iframe) return;
+
+  function openModal() {
+    iframe.src = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1`;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    iframe.src = ''; // stops playback instead of just hiding it behind the scenes
+    document.body.style.overflow = '';
+  }
+
+  trigger.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+})();
+
+/* ================================================
+   GALLERY LIGHTBOX — hover-to-expand + click-to-open for every project
+   gallery photo/video and performance screenshot (.proj__gallery-item-wrap
+   / .proj__performance-shot-wrap in index.html). The hover fade + expand
+   icon are pure CSS (see .proj__gallery-expand in styles.css); this just
+   wires the click to open/close the shared lightbox and builds an
+   <img> or <video> for it based on each wrapper's data-lightbox-type.
+   ================================================ */
+(() => {
+  const modal = document.getElementById('galleryLightbox');
+  const backdrop = document.getElementById('galleryLightboxBackdrop');
+  const closeBtn = document.getElementById('galleryLightboxClose');
+  const frame = document.getElementById('galleryLightboxFrame');
+  const triggers = document.querySelectorAll('[data-lightbox-src]');
+  if (!modal || !frame || !triggers.length) return;
+
+  function openLightbox(src, type) {
+    frame.innerHTML = '';
+    let el;
+    if (type === 'video') {
+      el = document.createElement('video');
+      el.src = src;
+      el.controls = true;
+      el.autoplay = true;
+      el.loop = true;
+      el.playsInline = true;
+      el.volume = 0.1; // opens quiet — full volume was startling, viewer can raise it with the controls
+    } else {
+      el = document.createElement('img');
+      el.src = src;
+      el.alt = '';
+    }
+    frame.appendChild(el);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    modal.hidden = true;
+    frame.innerHTML = ''; // stops video playback instead of just hiding it behind the scenes
+    document.body.style.overflow = '';
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxType);
+    });
+  });
+  closeBtn.addEventListener('click', closeLightbox);
+  backdrop.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeLightbox();
+  });
+})();
+
+/* ================================================
    SCROLL PROGRESS BAR
    Width of #scrollProgress's ::before (see styles.css) is driven by the
    --scroll-progress custom property, 0-100, set here. rAF-throttled so
@@ -43,6 +133,9 @@ document.querySelectorAll('.proj').forEach((proj) => {
   const label      = proj.querySelector('.proj__img-title');
   const tags       = proj.querySelector('.proj__img-tags');
   const videoScale = parseFloat(proj.dataset.videoScale || '1');
+  // One .proj__gallery per tab (same order as .proj__item) — empty on
+  // pages/projects that don't have any, so this is a harmless no-op there.
+  const galleries  = proj.querySelectorAll('.proj__gallery');
 
   function showMedia(src, type) {
     const isVideo = type === 'video';
@@ -76,10 +169,11 @@ document.querySelectorAll('.proj').forEach((proj) => {
     }, 200);
   }
 
-  items.forEach((item) => {
+  items.forEach((item, idx) => {
     item.addEventListener('click', () => {
       items.forEach((i) => i.classList.remove('active'));
       item.classList.add('active');
+      galleries.forEach((g, gi) => g.classList.toggle('active', gi === idx));
 
       const src  = item.dataset.src  || item.dataset.img || '';
       const type = item.dataset.type || 'image';
@@ -94,6 +188,8 @@ document.querySelectorAll('.proj').forEach((proj) => {
   // Inicializa o item ativo na carga da página (sem delay de fade)
   const active = proj.querySelector('.proj__item.active');
   if (active) {
+    const activeIdx = [...items].indexOf(active);
+    galleries.forEach((g, gi) => g.classList.toggle('active', gi === activeIdx));
     const src  = active.dataset.src  || active.dataset.img || '';
     const type = active.dataset.type || 'image';
     if (type === 'video' && video) {
@@ -184,23 +280,42 @@ if (sections.length && navLinks.length) {
 }
 
 /* ================================================
-   MOBILE MENU
+   MOBILE MENU — slide-in drawer with a dimmed backdrop
    ================================================ */
 const burger = document.getElementById('burger');
 const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+function openMobileMenu() {
+  mobileMenu.classList.add('open');
+  mobileMenuBackdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  burger.setAttribute('aria-expanded', 'true');
+}
+
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  mobileMenuBackdrop.classList.remove('open');
+  document.body.style.overflow = '';
+  burger.setAttribute('aria-expanded', 'false');
+}
 
 burger.addEventListener('click', () => {
-  const isOpen = mobileMenu.classList.toggle('open');
-  document.body.style.overflow = isOpen ? 'hidden' : '';
-  burger.setAttribute('aria-expanded', isOpen);
+  if (mobileMenu.classList.contains('open')) closeMobileMenu();
+  else openMobileMenu();
+});
+
+mobileMenuClose.addEventListener('click', closeMobileMenu);
+mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMobileMenu();
 });
 
 // Close on link click
 mobileMenu.querySelectorAll('.nav__link').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-    document.body.style.overflow = '';
-  });
+  link.addEventListener('click', closeMobileMenu);
 });
 
 /* ================================================
@@ -329,12 +444,30 @@ function initParallaxScene(scene, layerSelector) {
     targetY = 0;
     queueRender();
   });
+
+  // Touch equivalent — same math, driven by the finger instead of the
+  // cursor. `passive: true` on both so this never blocks/fights the
+  // page's normal vertical scroll; it just rides along with it.
+  scene.addEventListener('touchmove', (e) => {
+    if (!e.touches.length) return;
+    const touch = e.touches[0];
+    const rect = scene.getBoundingClientRect();
+    targetX = (touch.clientX - rect.left) / rect.width - 0.5;
+    targetY = (touch.clientY - rect.top) / rect.height - 0.5;
+    queueRender();
+  }, { passive: true });
+
+  scene.addEventListener('touchend', () => {
+    targetX = 0;
+    targetY = 0;
+    queueRender();
+  }, { passive: true });
 }
 
 initParallaxScene(document.getElementById('heroScene'), '.hero__layer[data-depth]');
 initParallaxScene(
   document.getElementById('aboutScene'),
-  '.about__deco[data-depth], .about__title-polaroid-photo-layer[data-depth], .about__title-polaroid-shadow[data-depth]'
+  '.about__title-polaroid-photo-layer[data-depth], .about__title-polaroid-shadow[data-depth]'
 );
 
 /* ================================================
@@ -382,7 +515,7 @@ function initStackCards(cards, { gap = 10, fade = true } = {}) {
   requestAnimationFrame(updateStack);
 }
 
-initStackCards([...document.querySelectorAll('.work .proj')], { gap: 10, fade: true });
+initStackCards([...document.querySelectorAll('.work .proj:not(.proj--plain)')], { gap: 10, fade: true });
 
 /* ================================================
    TESTIMONIALS — draggable card stack
@@ -390,13 +523,11 @@ initStackCards([...document.querySelectorAll('.work .proj')], { gap: 10, fade: t
    built from it in stack order (index 0 = front/draggable card).
    ================================================ */
 const TESTIMONIALS = [
-  { quote: "Working with Victoria was an absolute pleasure. She brought our brand vision to life in a way we couldn't have imagined. Highly recommend!", name: 'Client Name', role: 'CEO, Company Name' },
-  { quote: 'Exceptional creative thinking and flawless execution. The new website has increased our conversion rate significantly. Amazing work!', name: 'Client Name', role: 'Marketing Director, Startup' },
-  { quote: 'Delivered beyond expectations — on time, on budget, and with incredible attention to detail. A true professional and talented creative.', name: 'Client Name', role: 'Founder, Agency' },
-  { quote: "The rebrand transformed how our customers perceive us. We've seen measurable growth in brand recognition and customer trust.", name: 'Client Name', role: 'Brand Manager, Retailer' },
-  { quote: 'Our engagement more than doubled after she took over content — she just gets what makes people stop scrolling.', name: 'Client Name', role: 'Social Media Manager, Boutique' },
-  { quote: 'Sharp creative direction and fast turnarounds. She understood our product better than some people on our own team.', name: 'Client Name', role: 'Product Lead, SaaS' },
-  { quote: "Easy to work with from day one — clear communication, always on time, and the kind of person you don't have to double-check.", name: 'Client Name', role: 'Operations Manager, Agency' },
+  { headline: 'Your authenticity and engagement with the audience had a positive impact!', quote: 'The partnership was a success! Your authenticity and engagement with the audience had a positive impact on our store, increasing visibility and interest in our products. We appreciate the collaboration and look forward to future partnership opportunities!', name: 'Aurea Cardoso', role: 'Communication Lead, Brazil & Co. Multistore', photo: 'assets/testimonial-aurea.jpg' },
+  { headline: 'Always communicative, professional, and responsive!', quote: 'Vick has been an outstanding affiliate partner—always communicative, professional, and responsive. Her high-quality content aligns perfectly with our brand, and her recent video showcased TokyoCatch authentically while boosting our visibility and audience connection. We’re grateful for the collaboration and look forward to more.', name: 'Michelle', role: 'Brand Partnerships Lead, TokyoCatch', photo: 'assets/testimonial-michelle.jpg' },
+  { headline: 'She knows how to elaborate a perfect copy and edit video with much professionalism.', quote: "Working with Victoria was an incredible experience. She is very charismatic and creative. She knows how to elaborate a perfect copy and edit video with much professionalism. Besides, she holds an amazing personality, and it's easy to communicate. I strongly recommend her with wherever endeavor she's up to.", name: 'Anna Patire', role: 'Writer, "A Borboleta e o Lampião"', photo: 'assets/testimonial-anna.jpg' },
+  { headline: "We're truly impressed by her professionalism.", quote: "It's been a pleasure working with Victoria, and we're truly impressed by her professionalism. We appreciate for her taking our collaboration seriously and could feel the effort she had put in through her high-quality videos.", name: 'Mechlands', role: 'Brand Partnerships Communication', photo: 'assets/testimonial-mechlands.jpg' },
+  { headline: "We highly appreciate Victoria's work!", quote: "We are very grateful for your support and trust in our brand, and we highly appreciate Victoria's work! We look forward to our continued efforts and progress together in the future.", name: 'Lucas', role: 'Brand Partnerships Lead, Rolife', photo: 'assets/testimonial-lucas.jpg' },
 ];
 
 (() => {
@@ -415,10 +546,15 @@ const TESTIMONIALS = [
   const records = TESTIMONIALS.map((data) => {
     const el = document.createElement('div');
     el.className = 'testimonial-stack__card';
+    // data.photo is optional — leave it unset and the avatar falls back to
+    // the plain gray circle below, so a missing/renamed file never shows
+    // a broken image, just the placeholder.
+    const avatarStyle = data.photo ? ` style="background-image:url('${data.photo}')"` : '';
+    const headline = data.headline ? `<p class="testimonial-stack__headline">${data.headline}</p>` : '';
     el.innerHTML = `
-      <div class="testimonial-stack__stars">★★★★★</div>
+      ${headline}
       <p class="testimonial-stack__quote">"${data.quote}"</p>
-      <div class="testimonial-stack__avatar"></div>
+      <div class="testimonial-stack__avatar"${avatarStyle}></div>
     `;
     deck.appendChild(el);
     return { data, el };
@@ -507,16 +643,25 @@ const TESTIMONIALS = [
    ================================================ */
 function runCountUp(el) {
   const target = parseFloat(el.dataset.target);
+  if (isNaN(target)) return; // e.g. a "[Number]" placeholder that hasn't been filled in yet — leave its text alone
+  const prefix = el.dataset.prefix || '';
   const suffix = el.dataset.suffix || '';
+  const useCommas = el.dataset.commas === 'true';
   const isDecimal = target % 1 !== 0;
   const duration = 1600;
   const start = performance.now();
+
+  function format(value) {
+    if (isDecimal) return value.toFixed(1);
+    const rounded = Math.floor(value);
+    return useCommas ? rounded.toLocaleString('en-US') : String(rounded);
+  }
 
   function step(now) {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = target * eased;
-    el.textContent = (isDecimal ? value.toFixed(1) : Math.floor(value)) + suffix;
+    el.textContent = prefix + format(value) + suffix;
     if (progress < 1) requestAnimationFrame(step);
   }
 
@@ -526,12 +671,12 @@ function runCountUp(el) {
 const statsObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      entry.target.querySelectorAll('.hero__stat-num').forEach(runCountUp);
+      entry.target.querySelectorAll('.hero__stat-num, .proj__performance-num').forEach(runCountUp);
       statsObserver.unobserve(entry.target);
     }
   });
 }, { threshold: 0.3 });
 
-document.querySelectorAll('.hero__stats, .about__stats').forEach((el) => {
+document.querySelectorAll('.hero__stats, .about__stats, .proj__performance-stats').forEach((el) => {
   if (el) statsObserver.observe(el);
 });

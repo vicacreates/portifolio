@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gamestreet 1 — Victoria Caroline</title>
+  <link rel="icon" type="image/png" href="assets/vicacreates-icon.png" />
+  <title>Gamestreet 1 & Metropole — Victoria Caroline</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -19,8 +20,9 @@
     <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
     <ul class="nav__links">
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
     <a href="index.html#contact" class="btn btn--sm">Let's talk</a>
@@ -29,25 +31,32 @@
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE MENU — slides in from the right over a dimmed backdrop
+       (instead of covering the whole screen), closes via the X, the
+       backdrop, a link click, or Escape (see main.js). -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
   <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
+    <a href="index.html#contact" class="btn btn--primary mobile-menu__cta">Let's talk ↗</a>
   </div>
 
   <!-- PROJECT HERO -->
   <section class="proj-hero">
     <div class="proj-hero__img">
-      <img src="assets/project1a.jpg" alt="Gamestreet 1" />
+      <img src="assets/gamestreet-banner.png" alt="Gamestreet 1 & Metropole" />
     </div>
     <div class="proj-hero__overlay">
       <a href="projects.html" class="proj-back">← All projects</a>
-      <span class="proj-hero__cat">Social Media · Digital Creative</span>
-      <h1 class="proj-hero__title">Gamestreet 1</h1>
+      <span class="proj-hero__cat">Digital Creative &amp; Social Media Intern</span>
+      <h1 class="proj-hero__title">Gamestreet 1 &amp; Metropole</h1>
+      <a href="https://www.instagram.com/gamestreetone/" target="_blank" rel="noopener" class="proj-hero__live">See It In Action ↗</a>
     </div>
   </section>
 
@@ -55,16 +64,16 @@
   <section class="proj-meta">
     <div class="container proj-meta__grid">
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Role</span>
-        <p class="proj-meta__value">Social Media Manager</p>
+        <span class="proj-meta__label">Client</span>
+        <p class="proj-meta__value">Gamestreet 1 and Metropole</p>
       </div>
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Year</span>
-        <p class="proj-meta__value">2026 – Ongoing</p>
+        <span class="proj-meta__label">Date</span>
+        <p class="proj-meta__value">Jan – Jun 2026</p>
       </div>
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Tools</span>
-        <p class="proj-meta__value">Canva · Photoshop · CapCut</p>
+        <span class="proj-meta__label">Services</span>
+        <p class="proj-meta__value">Mkt Strategy · Communication &amp; Social Media Strategy · Content Creation</p>
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Platforms</span>
@@ -75,37 +84,209 @@
 
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
-    <div class="container proj-overview__inner">
-      <h2>Overview</h2>
-      <p>
-        Sole owner of social media across Instagram, TikTok, and LinkedIn, handling
-        content planning, filming, editing, posting, and performance tracking end to
-        end. Also produce design assets for internal marketing needs.
-      </p>
-      <p>[Add more context about the brand, the challenge, and your approach here.]</p>
+    <div class="container">
+      <div class="proj-overview__inner">
+        <h2>About the project</h2>
+        <p>
+          I was responsible for managing the entire content pipeline end to end, including
+          content planning, filming, editing, publishing, and performance tracking. In
+          addition, I produced design assets to support internal marketing needs throughout
+          the project.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- PROJECT CONTENT -->
+  <!-- PROJECT CONTENT — mirrors the case-study brief from the Framer site
+       (vicacreates.framer.website/projects/gamestreet1): same section
+       order and copy, with real Gamestreet assets dropped in between the
+       text blocks the way .proj-content already alternates block/text. -->
   <section class="proj-content">
     <div class="container">
 
-      <div class="proj-content__block">
-        <img src="assets/project1b.png" alt="Digital Creative work" />
+      <div class="proj-content__text">
+        <h3>Overview</h3>
+        <p>
+          This project focused on building and managing a consistent and engaging social
+          media presence across Instagram, TikTok, and LinkedIn. The goal was to
+          strengthen brand visibility, improve audience engagement, and create a
+          scalable content system.
+        </p>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Section Title — e.g. Social Strategy]</h3>
-        <p>[Describe what you did in this area — content pillars, posting cadence, tone of voice, etc.]</p>
-      </div>
-
-      <div class="proj-content__block">
-        <img src="assets/project1c.png" alt="Internal marketing" />
+        <h3>Challenge</h3>
+        <p>
+          The main challenge was the lack of consistency, clear narrative, and
+          structured content across platforms, resulting in low engagement and limited
+          growth potential.
+        </p>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Section Title — e.g. Results]</h3>
-        <p>[Add metrics and outcomes — reach, engagement rate, follower growth, campaign results, etc.]</p>
+        <h3>Objective</h3>
+        <p>To fully own and execute an end-to-end social media strategy that would:</p>
+        <ul>
+          <li>Establish a consistent content flow</li>
+          <li>Develop a strong and recognizable brand voice</li>
+          <li>Increase engagement and audience growth</li>
+          <li>Improve content performance through data-driven decisions</li>
+        </ul>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>My Role &amp; Responsibilities</h3>
+        <p>As the sole owner of social media, I managed the entire content pipeline end to end:</p>
+        <ul>
+          <li>Content planning and storytelling</li>
+          <li>Filming and video production</li>
+          <li>Editing and post-production</li>
+          <li>Publishing and platform optimization</li>
+          <li>Performance tracking and analysis</li>
+        </ul>
+        <p>Additionally, I produced design assets to support internal marketing needs.</p>
+      </div>
+
+      <!-- Digital Creative — same 6 videos as the homepage card's
+           "Digital Creative" tab. Each tile is click-to-expand, same as
+           the homepage card's galleries (see "GALLERY LIGHTBOX" in
+           main.js and the #galleryLightbox modal below). -->
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--video">
+        <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-1.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-video-1.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-2.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-video-2.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-3.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-video-3.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-4.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-video-4.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-5.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-video-5.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-video-6.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-video-6.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Execution</h3>
+        <ul>
+          <li>Built a structured content system tailored for each platform</li>
+          <li>Created short-form video content aligned with trends and audience behavior</li>
+          <li>Ensured consistency in posting and visual identity</li>
+          <li>Continuously optimized content based on performance insights</li>
+        </ul>
+      </div>
+
+      <!-- Social Media — same 9 images as the homepage card's "Social
+           Media" tab. --portrait matches their real 4:5 shape so the
+           caption text baked into each post doesn't get cropped. -->
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--portrait">
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-1.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-1.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-2.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-2.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-3.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-3.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-4.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-4.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-5.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-5.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-6.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-6.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-7.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-7.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-8.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-8.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-social-9.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-social-9.png" alt="Gamestreet social media post" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Tools Used</h3>
+        <ul>
+          <li><strong>Production:</strong> iPhone, Camera, Gimbal, Microphone, Studio lighting</li>
+          <li><strong>Editing &amp; Design:</strong> CapCut, Adobe Suite, Canva</li>
+          <li><strong>Planning &amp; Analytics:</strong> Notion, Excel, Platform insights tools</li>
+        </ul>
+      </div>
+
+      <!-- Internal Marketing — same horizontal + vertical video and 3
+           mockups as the homepage card's "Internal Marketing" tab. The
+           2 videos share one row at equal height/different widths (each
+           keeps its own real aspect ratio — 16:9 vs 1080:1526); the 3
+           mockups form their own separate row below. -->
+      <div class="proj-content__block proj-content__video-row">
+        <div class="proj__gallery-item-wrap" style="aspect-ratio: 16 / 9;" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-internal-video-h.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-internal-video-ho.mp4" muted loop playsinline autoplay style="--gallery-pos: center top"></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" style="aspect-ratio: 1080 / 1526;" data-lightbox-type="video" data-lightbox-src="assets/gamestreet-internal-video-v.mp4">
+          <video class="proj__gallery-item" src="assets/gamestreet-internal-video-v.mp4" muted loop playsinline autoplay></video>
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--internal">
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-internal-mockup-1.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-internal-mockup-1.png" alt="Internal marketing design asset" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-internal-mockup-2.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-internal-mockup-2.png" alt="Internal marketing design asset" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/gamestreet-internal-mockup-3.png">
+          <img class="proj__gallery-item" src="assets/gamestreet-internal-mockup-3.png" alt="Internal marketing design asset" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Results &amp; Impact</h3>
+        <ul>
+          <li>Increased consistency and overall content quality</li>
+          <li>Improved engagement across platforms</li>
+          <li>Strengthened brand positioning through cohesive storytelling</li>
+          <li>Established a scalable workflow for ongoing content production</li>
+        </ul>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Key Learnings</h3>
+        <ul>
+          <li>Consistency is essential for growth</li>
+          <li>Strong storytelling drives engagement</li>
+          <li>Short-form video is key for reach and visibility</li>
+          <li>Continuous testing and iteration improve performance</li>
+        </ul>
       </div>
 
     </div>
@@ -113,13 +294,22 @@
 
   <!-- NEXT PROJECT -->
   <section class="proj-next">
-    <a href="project-svensk.html" class="proj-next__link">
-      <div class="proj-next__meta">
-        <span class="proj-next__label">Next project</span>
-        <span class="proj-next__name">Svensk Musikvår 2026</span>
-      </div>
-      <span class="proj-next__arrow">→</span>
-    </a>
+    <div class="proj-next__row">
+      <a href="project-havocville.html" class="proj-next__link proj-next__link--prev">
+        <span class="proj-next__arrow">←</span>
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Previous project</span>
+          <span class="proj-next__name">Havocville Campaign + DCG SoMe Strategy</span>
+        </div>
+      </a>
+      <a href="project-svensk.html" class="proj-next__link proj-next__link--next">
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Next project</span>
+          <span class="proj-next__name">Svensk Musikvår 2026</span>
+        </div>
+        <span class="proj-next__arrow">→</span>
+      </a>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -129,6 +319,17 @@
       <a href="#" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- GALLERY LIGHTBOX — click-to-expand for every gallery photo/video
+       above (see data-lightbox-src and the "GALLERY LIGHTBOX" block in
+       main.js). -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Expanded media" hidden>
+    <div class="lightbox__backdrop" id="galleryLightboxBackdrop"></div>
+    <div class="lightbox__box">
+      <button type="button" class="lightbox__close" id="galleryLightboxClose" aria-label="Close">✕</button>
+      <div class="lightbox__frame" id="galleryLightboxFrame"></div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

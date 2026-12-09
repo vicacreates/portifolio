@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project 06 — Victoria Caroline</title>
+  <link rel="icon" type="image/png" href="assets/vicacreates-icon.png" />
+  <title>Studio Knytis — Victoria Caroline</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -19,8 +20,9 @@
     <a href="index.html" class="nav__logo"><img src="assets/logo.png" alt="Logo" /></a>
     <ul class="nav__links">
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
     <a href="index.html#contact" class="btn btn--sm">Let's talk</a>
@@ -29,25 +31,33 @@
     </button>
   </nav>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE MENU — slides in from the right over a dimmed backdrop
+       (instead of covering the whole screen), closes via the X, the
+       backdrop, a link click, or Escape (see main.js). -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
   <div class="mobile-menu" id="mobileMenu">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="index.html" class="nav__link">Home</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="index.html#about" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="index.html#testimonials" class="nav__link">Testimonials</a></li>
       <li><a href="index.html#contact" class="nav__link">Contact</a></li>
     </ul>
+    <a href="index.html#contact" class="btn btn--primary mobile-menu__cta">Let's talk ↗</a>
   </div>
 
   <!-- PROJECT HERO -->
   <section class="proj-hero">
-    <div class="proj-hero__img">
-      <img src="" alt="[Project Title]" style="background: var(--surface);" />
+    <div class="proj-hero__img" style="background: linear-gradient(135deg, var(--c-empty-a, #D9D4CF) 0%, var(--c-empty-b, #C5BDB6) 100%);">
+      <!-- same cover as the projects.html card -->
+      <video src="assets/cover-knytis.mp4" muted loop playsinline autoplay onerror="this.style.display='none'"></video>
     </div>
     <div class="proj-hero__overlay">
       <a href="projects.html" class="proj-back">← All projects</a>
-      <span class="proj-hero__cat">[Category · Role]</span>
-      <h1 class="proj-hero__title">[Project Title]</h1>
+      <span class="proj-hero__cat">Communication &amp; Social Media Strategy · Branding</span>
+      <h1 class="proj-hero__title">Studio Knytis</h1>
+      <a href="https://studioknytis.framer.website" target="_blank" rel="noopener" class="proj-hero__live">See It In Action ↗</a>
     </div>
   </section>
 
@@ -55,53 +65,214 @@
   <section class="proj-meta">
     <div class="container proj-meta__grid">
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Role</span>
-        <p class="proj-meta__value">[Your Role]</p>
+        <span class="proj-meta__label">Client</span>
+        <p class="proj-meta__value">Educational Project</p>
       </div>
       <div class="proj-meta__item">
-        <span class="proj-meta__label">Year</span>
-        <p class="proj-meta__value">[Month Year]</p>
+        <span class="proj-meta__label">Date</span>
+        <p class="proj-meta__value">November 2025</p>
+      </div>
+      <div class="proj-meta__item">
+        <span class="proj-meta__label">Services</span>
+        <p class="proj-meta__value">Communication &amp; Social Media Strategy · Branding</p>
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Tools</span>
-        <p class="proj-meta__value">[Tools Used]</p>
-      </div>
-      <div class="proj-meta__item">
-        <span class="proj-meta__label">Platforms</span>
-        <p class="proj-meta__value">[Platforms / Channels]</p>
+        <p class="proj-meta__value">Figma · Canva · Notion · Slack</p>
       </div>
     </div>
   </section>
 
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
-    <div class="container proj-overview__inner">
-      <h2>Overview</h2>
-      <p>[Write a 2–3 sentence summary of the project — what it was, what your role was, and what you achieved.]</p>
-      <p>[Add any additional context about the brand, challenge, or creative approach.]</p>
+    <div class="container">
+      <div class="proj-overview__inner">
+        <h2>About the project</h2>
+        <p>
+          Knytis is a design studio born from the spirit of a "knytkalas", a potluck
+          where everyone brings something to the table. The Studio Knytis project was a
+          core component of the Hyper Island Digital Creative 2026 course — designed to
+          give students practical, real-world agency experience by simulating the
+          complete lifecycle of a creative studio.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- PROJECT CONTENT -->
+  <!-- PROJECT CONTENT — mirrors the case-study brief from the Framer site
+       (vicacreates.framer.website/projects/studio-knytis) -->
   <section class="proj-content">
     <div class="container">
 
+      <!-- Team photoshoot — drop in as assets/knytis-team-1.jpg and
+           assets/knytis-team-2.jpg. Plain images (no forced crop) since
+           these are landscape group shots — natural size inside a
+           2-column row. -->
+      <div class="proj-content__block proj-content__block--half">
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" data-lightbox-type="image" data-lightbox-src="assets/knytis-team-1.jpg">
+          <img src="assets/knytis-team-1.jpg" alt="Studio Knytis team photoshoot" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" data-lightbox-type="image" data-lightbox-src="assets/knytis-team-2.jpg">
+          <img src="assets/knytis-team-2.jpg" alt="Studio Knytis team photoshoot" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- drop in as assets/knytis-moodboard-1.jpg -->
       <div class="proj-content__block">
-        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" data-lightbox-type="image" data-lightbox-src="assets/knytis-moodboard-1.jpg">
+          <img src="assets/knytis-moodboard-1.jpg" alt="Studio Knytis moodboard" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Section Title]</h3>
-        <p>[Describe this aspect of the project in detail.]</p>
-      </div>
-
-      <div class="proj-content__block">
-        <img src="" alt="[Image description]" style="background: var(--surface); min-height: 400px;" />
+        <h3>Overview</h3>
+        <p>
+          Studio Knytis was a comprehensive, hands-on learning initiative undertaken for
+          the Hyper Island Digital Creative 2026 course. This project tasked students
+          with forming a fully operational creative studio, developing its complete
+          brand identity, and then executing full-scope digital strategy and creative
+          production for two distinct, real-world clients: the home renovation
+          specialists Dryft, and the culinary startup Bestick. The project simulated a
+          complete agency workflow, from initial client briefing and strategy
+          development to final implementation and performance analysis.
+        </p>
       </div>
 
       <div class="proj-content__text">
-        <h3>[Results & Impact]</h3>
-        <p>[Add metrics, outcomes, and key takeaways from this project.]</p>
+        <h3>Challenges</h3>
+        <ul>
+          <li><strong>Defining and launching the Studio's Identity:</strong> Establishing a coherent brand and operational model for Studio Knytis itself while simultaneously juggling client demands.</li>
+          <li><strong>Delivering High-Impact Results under Real Constraints:</strong> Solving complex, high-stakes business challenges for two clients operating in different sectors (B2C home services and culinary tech) within tight timelines, all while navigating the steep learning curve of new channels (like Pinterest) and limited resources.</li>
+        </ul>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Objective</h3>
+        <p>To successfully operate as a professional creative agency, delivering strategic and measurable digital solutions that directly addressed each client's core business needs:</p>
+        <ul>
+          <li><strong>For Dryft:</strong> To unlock a high-intent marketing channel (Pinterest) and provide actionable insights for optimizing their Customer Relationship Management (CRM) and conversion funnel, ultimately increasing market presence and transparency in the home services sector.</li>
+          <li><strong>For Bestick:</strong> To execute bold, awareness-building marketing campaigns and produce high-quality visual assets to drive app discovery and position them as the leading platform connecting food enthusiasts with emerging culinary talent.</li>
+        </ul>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Studio Knytis Brand Identity</h3>
+        <!-- drop in as assets/knytis-moodboard-2.jpg -->
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" style="margin-bottom: 16px;" data-lightbox-type="image" data-lightbox-src="assets/knytis-moodboard-2.jpg">
+          <img src="assets/knytis-moodboard-2.jpg" alt="Studio Knytis brand identity moodboard" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <p>To launch the studio, the team executed a complete branding process, including:</p>
+        <ul>
+          <li><strong>Creative Concept Development:</strong> Defining the core concept and personality of Studio Knytis.</li>
+          <li><strong>Stylescape and Visual Direction:</strong> Creating a stylescape to guide the look and feel.</li>
+          <li><strong>Brand Guidelines:</strong> Deciding on final branding, color palettes, and creating a comprehensive Branding Book.</li>
+          <li><strong>Foundational Assets:</strong> Executing a professional team photoshoot and building core digital presences, including an Instagram Page, a Website, and a LinkedIn profile.</li>
+        </ul>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Client 1: Dryft (Home Services &amp; Renovation)</h3>
+        <!-- drop in as assets/knytis-dryft-logo.png -->
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" style="max-width: 280px; margin-bottom: 16px;" data-lightbox-type="image" data-lightbox-src="assets/knytis-dryft-logo.png">
+          <img src="assets/knytis-dryft-logo.png" alt="Studio Knytis x Dryft" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <p>Dryft specializes in home renovations and fixes, aiming to provide transparency and accessibility in a historically opaque market.</p>
+        <p><strong>Project Scope:</strong> The project had a large scope, focusing on building Dryft's presence on Pinterest and optimizing their CRM and conversion funnel. This included full ownership of organic and paid Pinterest campaigns, setting up content and SEO strategies, and analyzing advertising data. On the strategic side, we conducted Customer Journey Mapping and analyzed the sales funnel.</p>
+        <p><strong>Key Deliverables &amp; Results:</strong></p>
+        <ul>
+          <li><strong>Pinterest Playbook</strong> — a complete guide for building awareness, from audience insights and SEO setup to a 24-week roadmap</li>
+          <li><strong>Insight Report</strong> based on 9 customer interviews</li>
+          <li><strong>Concept Deck</strong> of creative solutions</li>
+          <li><strong>Implementation Roadmap</strong> for efficient concept rollout</li>
+        </ul>
+        <p>We achieved a remarkable <strong>1.31 Million % increase in monthly impressions</strong> on Pinterest (131.18K total impressions) from 132 pins. Our paid campaigns delivered superior engagement and CPC, while organic content helped identify successful content patterns.</p>
+        <p>Check their <a href="https://dryft.se" target="_blank" rel="noopener">website</a> and their <a href="https://se.pinterest.com/DryftSE/" target="_blank" rel="noopener">Pinterest</a>.</p>
+        <p><strong>Tools:</strong> Figma, Canva, Notion, Slack, Pinterest Trends, Pinterest Analytics</p>
+        <p><strong>Learnings:</strong> The biggest challenge was navigating a new, large-scope channel (Pinterest) for both the studio and the client, requiring a long-term, "marathon" approach. This challenge was mitigated by the client's generosity with internal data, enabling a highly effective, cyclical, data-driven workflow.</p>
+        <!-- drop in as assets/knytis-dryft-mockup.jpg -->
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" style="margin-top: 16px;" data-lightbox-type="image" data-lightbox-src="assets/knytis-dryft-mockup.jpg">
+          <img src="assets/knytis-dryft-mockup.jpg" alt="Dryft Pinterest Playbook shown on laptop, phone and tablet" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Client 2: Bestick (Culinary Tech Startup)</h3>
+        <!-- drop in as assets/knytis-bestick-logo.png -->
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" style="max-width: 280px; margin-bottom: 16px;" data-lightbox-type="image" data-lightbox-src="assets/knytis-bestick-logo.png">
+          <img src="assets/knytis-bestick-logo.png" alt="Studio Knytis x Bestick" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+        <p>Bestick is an app connecting food enthusiasts with emerging chefs, with a goal of making fine dining more accessible. Their main challenge was gaining recognition and attracting users to book experiences.</p>
+        <p><strong>Project Scope:</strong> Our engagement with Bestick involved two distinct projects. First, we developed a bold, unexpected marketing campaign using playful, "in-your-face" posters designed to immediately grab attention and spark curiosity. Second, we executed a full professional photoshoot, managing concept development, styling, photography, and editing to create trust-building visual assets that reflected the brand.</p>
+        <p><strong>Key Deliverables &amp; Results:</strong> The poster campaign generated a strong initial spike in traffic, peaking dramatically and showing high immediate engagement. While traffic normalized afterward, we achieved a notable <strong>25% Scan-to-Download Conversion Rate</strong> from the posters, resulting in 52 total app downloads. The photoshoot successfully provided high-quality visual content to professionalize the brand's image.</p>
+        <p>Check their <a href="https://www.instagram.com/bestick_app/" target="_blank" rel="noopener">Instagram</a> and <a href="https://apps.apple.com/us/app/bestick/id6742112450" target="_blank" rel="noopener">download the app</a>.</p>
+        <p><strong>Learnings:</strong> The collaboration had a short duration and lacked extensive resources, limiting our ability to track and affect long-term outcomes. However, the client's openness allowed for great creative freedom and delivered the instant gratification of a high-impact creative output. Key takeaways for the studio included the necessity of aligning on preferred working styles and setting clear boundaries with the client.</p>
+        <!-- drop in as assets/knytis-bestick-poster.jpg -->
+        <div class="proj__gallery-item-wrap proj__gallery-item-wrap--natural" style="margin-top: 16px;" data-lightbox-type="image" data-lightbox-src="assets/knytis-bestick-poster.jpg">
+          <img src="assets/knytis-bestick-poster.jpg" alt="Bestick poster campaign on a city wall" />
+          <span class="proj__gallery-expand" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Things I Did and Learnings</h3>
+        <p><strong>Studio Knytis Branding:</strong> I contributed to the development of the studio's brand identity, specifically in content creation and strategy for our social media presence. Using Canva and Photoshop, I produced carousel and text posts for the Instagram and LinkedIn pages. A continuous part of my role was providing critical feedback to the team to ensure visual and strategic consistency across all platforms.</p>
+        <p><strong>Client 1: Dryft (Major Role):</strong> My role for Dryft involved taking full ownership of their Pinterest presence. I developed the entire Pinterest strategy, which required a deep dive into studying the platform's algorithm and identifying key trends to maximize reach and conversion intent. I managed the account completely, creating the posting calendar and handling the end-to-end workflow, from collaborating with the copywriter for approval to scheduling and publishing content weekly. I also assisted the design team in the production of specific pins using Canva when needed. Furthermore, I created the strategy, set up, and initially managed the paid advertising campaign. The project concluded with me synthesizing and delivering all performance insights and the future strategic roadmap to the client.</p>
+        <p><strong>Client 2: Bestick (Supporting Role):</strong> My involvement here was mainly supportive. I participated in all client and internal meetings, consistently providing strategic feedback and critical insights to the group throughout the duration of the project.</p>
+      </div>
+
+      <div class="proj-content__text">
+        <h3>Key Learnings and Professional Growth</h3>
+        <p>My main takeaway from the Studio Knytis experience was the discovery of a strong interest and aptitude for social media strategy and deep platform study. The challenge of mastering Pinterest was unique, providing deep learning about algorithm management, trend analysis, and strategic content planning for a new channel.</p>
+        <p>I greatly valued the experience of having a fixed, specialized role (Content Strategist) within the group, which successfully simulated the structure of a real agency. This experience solidified my professional path, although it also highlighted a desire to be more actively involved in the creative execution aspect of future projects.</p>
+        <p>Operationally, I learned the critical importance of setting clear client boundaries and aligning on working styles to ensure project efficiency and team well-being — "Rest fuels creativity" became a key operational insight.</p>
+      </div>
+
+      <div class="proj-content__text proj-content__text--wide">
+        <h3>Team</h3>
+        <div class="proj-content__team">
+          <div class="proj-content__team-member">
+            <strong>Victoria Caroline</strong>
+            <span>Content Strategy</span>
+            <a href="mailto:victoria@caroline.eng.br">victoria@caroline.eng.br</a>
+          </div>
+          <div class="proj-content__team-member">
+            <strong>Elin Andersson</strong>
+            <span>Art Director &amp; Graphic and Motion Designer</span>
+            <a href="mailto:elinandersson@live.co.uk">elinandersson@live.co.uk</a>
+          </div>
+          <div class="proj-content__team-member">
+            <strong>Jessica Monteza</strong>
+            <span>Art Director &amp; Graphic Designer</span>
+            <a href="mailto:jessica.monteza@hyperisland.se">jessica.monteza@hyperisland.se</a>
+          </div>
+          <div class="proj-content__team-member">
+            <strong>Federico Lindqvist</strong>
+            <span>Researcher &amp; Strategist</span>
+            <a href="mailto:federico.lindqvist@hyperisland.se">federico.lindqvist@hyperisland.se</a>
+          </div>
+          <div class="proj-content__team-member">
+            <strong>Soeun Choi</strong>
+            <span>Project Manager</span>
+            <a href="mailto:soeun.choi@hyperisland.se">soeun.choi@hyperisland.se</a>
+          </div>
+          <div class="proj-content__team-member">
+            <strong>Emma Lundstedt</strong>
+            <span>Assistant Manager</span>
+            <a href="mailto:emma.lundstedt@hyperisland.se">emma.lundstedt@hyperisland.se</a>
+          </div>
+          <div class="proj-content__team-member">
+            <strong>Patricija Mlost</strong>
+            <span>Creative Director &amp; Photographer</span>
+            <a href="mailto:patricija.mlost@hyperisland.se">patricija.mlost@hyperisland.se</a>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -109,13 +280,22 @@
 
   <!-- NEXT PROJECT -->
   <section class="proj-next">
-    <a href="project-07.html" class="proj-next__link">
-      <div class="proj-next__meta">
-        <span class="proj-next__label">Next project</span>
-        <span class="proj-next__name">[Next Project Title]</span>
-      </div>
-      <span class="proj-next__arrow">→</span>
-    </a>
+    <div class="proj-next__row">
+      <a href="project-05.html" class="proj-next__link proj-next__link--prev">
+        <span class="proj-next__arrow">←</span>
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Previous project</span>
+          <span class="proj-next__name">I will be there for your event!</span>
+        </div>
+      </a>
+      <a href="project-07.html" class="proj-next__link proj-next__link--next">
+        <div class="proj-next__meta">
+          <span class="proj-next__label">Next project</span>
+          <span class="proj-next__name">My own brand - Vica Creates</span>
+        </div>
+        <span class="proj-next__arrow">→</span>
+      </a>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -125,6 +305,17 @@
       <a href="#" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- GALLERY LIGHTBOX — click-to-expand for every gallery photo/video
+       above (see data-lightbox-src and the "GALLERY LIGHTBOX" block in
+       main.js). -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Expanded media" hidden>
+    <div class="lightbox__backdrop" id="galleryLightboxBackdrop"></div>
+    <div class="lightbox__box">
+      <button type="button" class="lightbox__close" id="galleryLightboxClose" aria-label="Close">✕</button>
+      <div class="lightbox__frame" id="galleryLightboxFrame"></div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

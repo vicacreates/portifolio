@@ -61,7 +61,7 @@ ul { list-style: none; }
 }
 
 .section {
-  padding: 120px 0;
+  padding: 90px 0;
 }
 
 .section__label {
@@ -106,7 +106,7 @@ ul { list-style: none; }
 }
 
 .section__header {
-  margin-bottom: 64px;
+  margin-bottom: 48px;
 }
 
 /* ================================================
@@ -310,22 +310,76 @@ ul { list-style: none; }
 }
 
 /* ================================================
-   MOBILE MENU
+   MOBILE MENU — right-side slide-in drawer over a dimmed backdrop
    ================================================ */
-.mobile-menu {
+.mobile-menu-backdrop {
   display: none;
   position: fixed;
   inset: 0;
+  background: rgba(20, 12, 4, 0.45);
+  z-index: 150; /* above .nav (z-index:100), which otherwise sits on top of the drawer and eats clicks meant for its close button */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.mobile-menu-backdrop.open {
+  display: block;
+  opacity: 1;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 80vw);
   background: #FFFCDB;
-  z-index: 99;
+  z-index: 151;
+  display: flex;
   flex-direction: column;
+  padding: 90px 32px 40px;
+  box-shadow: -12px 0 32px rgba(0,0,0,0.18);
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+}
+.mobile-menu.open { transform: translateX(0); }
+
+.mobile-menu__close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(43,43,43,0.06);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 40px;
 }
-.mobile-menu.open { display: flex; }
-.mobile-menu ul { display: flex; flex-direction: column; align-items: center; gap: 32px; }
-.mobile-menu .nav__link { font-size: 1.6rem; font-family: var(--font-display); font-weight: 700; }
+.mobile-menu__close:hover { background: rgba(43,43,43,0.12); }
+
+.mobile-menu ul {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.mobile-menu li { border-bottom: 1px solid var(--border); }
+.mobile-menu .nav__link {
+  display: block;
+  padding: 18px 0;
+  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.mobile-menu .nav__link::after { display: none; }
+
+.mobile-menu__cta {
+  margin-top: 32px;
+  text-align: center;
+}
 
 /* ================================================
    HERO — full-bleed desk scene (wood + cutting mat + pen + phone)
@@ -547,8 +601,16 @@ ul { list-style: none; }
   font-weight: 800;
   line-height: 1.0;
   letter-spacing: -0.02em;
-  margin-bottom: 28px;
+  margin-bottom: 12px;
   color: #FDFCEE; /* creme — legível sobre a foto da madeira */
+}
+
+.hero__byline {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FDFCEE; /* mesmo creme do título */
+  margin-bottom: 32px;
 }
 
 .highlight {
@@ -594,7 +656,7 @@ ul { list-style: none; }
 }
 .hero__stat-num {
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 2.6rem;
   font-weight: 800;
   color: #FDFCEE;
   line-height: 1;
@@ -620,11 +682,6 @@ ul { list-style: none; }
   justify-content: center;
   align-items: center;
  
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-18px); }
 }
 
 /* Video position/size inside the phone screen — edit these 4 directly to
@@ -729,41 +786,6 @@ ul { list-style: none; }
 }
 
 /* ================================================
-   TICKER
-   ================================================ */
-
-.ticker {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 28px 0;
-  overflow: hidden;
-  white-space: nowrap;
-  background: #B1E1A3;
-}
-
-.ticker__track {
-  display: inline-flex;
-  align-items: center;
-  gap: 32px;
-  animation: ticker 25s linear infinite;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-.ticker__track:hover { animation-play-state: paused; }
-
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.ticker__dot {
-  color: #B1E1A3;
-  font-size: 0.7rem;
-}
-
-/* ================================================
    WORK — Split layout (bonniexu style)
    ================================================ */
 
@@ -809,16 +831,51 @@ ul { list-style: none; }
   box-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
 }
 
+/* Home page's 3 featured projects: undo the floating-card look (the
+   .proj-section wrapper around this now provides the background + the
+   separator shadow instead), everything else about .proj is unchanged. */
+.proj--plain {
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  height: auto;
+  min-height: 640px;
+  margin-bottom: 0;
+  box-shadow: none;
+  /* Don't stretch .proj__right to match .proj__left's height (which is
+     much taller now, with the Details block) — the gallery grid inside
+     .proj__right should only be as tall as its own content. */
+  align-items: start;
+  /* Size of the pink "01 / 02 / 03" number above each title — edit this
+     one line to make it bigger/smaller (affects all 3 home page
+     projects; only used here, the .proj__num on projects.html's cards
+     is unaffected). */
+  --proj-num-size: 2.6rem;
+}
+/* The right panel now holds a gallery grid (see .proj__gallery below)
+   instead of one big image, so it doesn't need to fill a fixed height or
+   clip anything — just some breathing room and a positioning context for
+   .proj__corner-btn. */
+.proj--plain .proj__right {
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  padding: 0 0 100px 48px; /* room for the "See full case" pill below the grid (it's taller than the old round button), and breathing room from the divider line */
+}
+
 /* ---- LEFT PANEL ---- */
 .proj__left {
   padding: 28px 30px;
   display: flex;
   flex-direction: column;
+  justify-content: center; /* only visible on projects.html's fixed-height
+    cards, which no longer have a sub-item list to fill the column — on
+    .proj--plain (home page) height is auto so this has no effect */
   border-right: 1px solid var(--c-divider);
 }
 
 .proj__num {
-  font-size: 0.8rem;
+  font-size: var(--proj-num-size, 0.8rem);
   font-weight: 600;
   color: var(--c-num);
   margin-bottom: 6px;
@@ -948,6 +1005,268 @@ ul { list-style: none; }
   background: var(--c-tag-bg);
 }
 
+/* ---- DETAILS / PLATFORMS / GOAL / APPROACH ---- */
+.proj__details {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--c-divider);
+}
+.proj__details-heading {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--c-title);
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+.proj__details-heading:first-child { margin-top: 0; }
+.proj__details p {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--c-desc);
+  margin-bottom: 4px;
+}
+.proj__details p strong { color: var(--c-title); }
+
+.proj__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.proj__platforms span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: 1.5px solid var(--c-tag-border);
+  border-radius: 100px;
+  color: var(--c-tag-text);
+  /* Swap this pill list for real platform icon images any time —
+     e.g. <img src="assets/platform-instagram.png"> — no other markup
+     needs to change. */
+}
+
+/* ---- GALLERIES: one grid per tab in .proj__items, shown only when its
+   matching tab is active (toggled by main.js alongside the existing
+   image/video swap — same click, same index). ---- */
+.proj__gallery {
+  display: none;
+  /* minmax(0, 1fr) instead of plain 1fr — a bare 1fr track can collapse to
+     the intrinsic content size of a replaced element (e.g. a <video> with
+     no metadata loaded yet, or a 404'd src), which breaks the whole row's
+     column widths. minmax(0, 1fr) keeps all 4 columns equal regardless. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.proj__gallery.active { display: grid; }
+
+/* The wrapper is the actual grid cell — it owns the aspect-ratio/sizing
+   — and the media element inside is absolutely positioned to fill it.
+   This split exists so the hover-to-expand overlay below (a plain
+   sibling element) can sit on top of a <video>, which — unlike a <div>
+   — can't take ::before/::after generated content directly. */
+.proj__gallery-item-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-empty-a);
+  cursor: pointer;
+}
+.proj__gallery-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: contain;
+  background-repeat: no-repeat;
+  /* --gallery-pos controls where the image sits inside the box when it's
+     cropped (cover) — set it inline per item, e.g.
+     style="--gallery-pos: center 20%" to shift it down, or "left top" /
+     "right bottom" / any background-position value. Defaults to
+     centered when not set. Drives both background-position (for the
+     background-image placeholders) and object-position (for real
+     <img>/<video> elements). */
+  background-position: var(--gallery-pos, center);
+  object-position: var(--gallery-pos, center);
+}
+/* Hover-to-expand affordance: dark fade + expand icon, both plain
+   siblings of the media element (not pseudo-elements on it) so this
+   works over a <video> too — clicking opens the lightbox (see main.js). */
+.proj__gallery-expand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 12, 4, 0.32);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.proj__gallery-expand::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  transform: scale(0.7);
+  transition: transform 0.25s ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cpolyline points='9 21 3 21 3 15'/%3E%3Cline x1='21' y1='3' x2='14' y2='10'/%3E%3Cline x1='3' y1='21' x2='10' y2='14'/%3E%3C/svg%3E") center / 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cpolyline points='9 21 3 21 3 15'/%3E%3Cline x1='21' y1='3' x2='14' y2='10'/%3E%3Cline x1='3' y1='21' x2='10' y2='14'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.proj__gallery-item-wrap:hover .proj__gallery-expand,
+.proj__performance-shot-wrap:hover .proj__gallery-expand {
+  opacity: 1;
+}
+.proj__gallery-item-wrap:hover .proj__gallery-expand::before,
+.proj__performance-shot-wrap:hover .proj__gallery-expand::before {
+  transform: scale(1);
+}
+
+.proj__gallery--video {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 per row, e.g. 6 items = 3+3 */
+}
+.proj__gallery--video .proj__gallery-item-wrap {
+  aspect-ratio: 9 / 16; /* reels/stories proportions, for video tabs */
+}
+/* Single big video tab (e.g. Svensk's Campaign Management) — sized
+   directly by width + aspect-ratio instead of a grid column, so it's
+   fully manual. Edit these 2 lines to resize it (bump --solo-width to
+   make it wider/taller at the same ratio, or change --solo-ratio for a
+   different shape — e.g. taller to match the left panel's height). */
+.proj__gallery--solo {
+  grid-template-columns: 1fr;
+  justify-items: start;
+  --solo-width: 380px;
+  --solo-ratio: 9 / 16;
+}
+.proj__gallery--solo .proj__gallery-item-wrap {
+  width: var(--solo-width);
+  aspect-ratio: var(--solo-ratio);
+}
+/* Mixed tab: 1 horizontal video (full width) + 1 vertical video + 3
+   mockup photos, all sharing the base 4-column grid — the horizontal
+   video spans every column on its own row, then the vertical video and
+   3 mockups fill the row below.
+   ---- SIZE CONTROLS — edit these 2 lines to reshape the tiles ----
+   Each is width / height: lower the second number (or raise the first)
+   to make a tile WIDER; raise the second number (or lower the first) to
+   make it TALLER. --mixed-tile-ratio drives the vertical video + the 3
+   mockups below (all 4 always match each other); --mixed-h-ratio drives
+   only the big video on top. */
+.proj__gallery--mixed {
+  --mixed-h-ratio: 16 / 9;
+  --mixed-tile-ratio: 3 / 5.5;
+}
+.proj__gallery-item-wrap--video-h {
+  grid-column: 1 / -1;
+  aspect-ratio: var(--mixed-h-ratio);
+}
+/* The vertical video + 3 mockup photos sit in the same row and need to
+   read as 4 equal tiles — force them all to the same box and fill it
+   completely (cover, not contain), since these come from real assets of
+   mismatched orientations (a portrait poster next to landscape photos)
+   that would otherwise leave empty letterboxing. */
+.proj__gallery--mixed .proj__gallery-item-wrap:not(.proj__gallery-item-wrap--video-h) {
+  aspect-ratio: var(--mixed-tile-ratio);
+}
+.proj__gallery--mixed .proj__gallery-item-wrap:not(.proj__gallery-item-wrap--video-h) .proj__gallery-item {
+  background-size: cover;
+}
+.proj__gallery--grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 per row, e.g. 9 items = 3+3+3 */
+}
+/* Fill variant of the 3x3 grid (e.g. Svensk's VideoMaker & Photography) —
+   photos cover their tile completely instead of showing the whole image
+   (which is what the plain .proj__gallery--grid3 tabs do elsewhere, like
+   Gamestreet's Social Media). Edit --grid3-ratio to reshape the tiles. */
+.proj__gallery--fill {
+  --grid3-ratio: 4 / 5;
+}
+.proj__gallery--fill .proj__gallery-item-wrap {
+  aspect-ratio: var(--grid3-ratio);
+}
+.proj__gallery--fill .proj__gallery-item {
+  background-size: cover;
+}
+
+/* ---- PERFORMANCE: full-width block at the end of each project ---- */
+.proj__performance {
+  grid-column: 1 / -1;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--c-divider);
+  /* ---- SIZE/SPACING CONTROLS — edit these 4 lines ----
+     --perf-num-size / --perf-label-size: font size of the big number and
+     its label underneath. --perf-stats-gap: horizontal space between the
+     3 stat groups. --perf-label-gap: vertical space between a number and
+     its own label. */
+  --perf-num-size: 3.4rem;
+  --perf-label-size: 1rem;
+  --perf-stats-gap: 56px;
+  --perf-label-gap: 6px;
+}
+.proj__performance-heading {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--c-title);
+  margin-bottom: 24px;
+  text-align: center;
+}
+.proj__performance-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--perf-stats-gap);
+  margin-bottom: 28px;
+}
+.proj__performance-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* keeps the label centered under its number even when the label text is wider */
+  text-align: center;
+}
+.proj__performance-num {
+  font-family: var(--font-display);
+  font-size: var(--perf-num-size);
+  font-weight: 800;
+  color: var(--c-num);
+  line-height: 1;
+}
+.proj__performance-label {
+  font-size: var(--perf-label-size);
+  color: var(--c-meta);
+  margin-top: var(--perf-label-gap);
+}
+.proj__performance-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.proj__performance-shot-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-empty-a);
+  cursor: pointer;
+}
+.proj__performance-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: var(--gallery-pos, center);
+}
+
 /* ---- RIGHT PANEL ---- */
 .proj__right {
   position: relative;
@@ -1033,6 +1352,22 @@ ul { list-style: none; }
   background: var(--white);
   transform: scale(1.1);
 }
+/* Home page's 3 projects: a labeled pill instead of a bare round arrow
+   — same color/shadow, just wider with text. */
+.proj--plain .proj__corner-btn {
+  bottom: 28px;
+  width: auto;
+  height: auto;
+  border-radius: 100px;
+  padding: 16px 30px;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.proj--plain .proj__corner-btn:hover {
+  transform: scale(1.04);
+}
 
 /* ================================================
    SERVICES
@@ -1112,157 +1447,17 @@ ul { list-style: none; }
 }
 
 /* ================================================
-   ABOUT
+   ABOUT — column 1: polaroid + paper + intro text
+           column 2: core skills / education / resume btn / softwares
    ================================================ */
 .about__inner {
-  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
 }
 
-/* Torn paper layer, absolutely positioned within .about__inner (not just
-   .about__image), so it can bleed from the image column into the content
-   column and sit behind the title. top/left/width are %, relative to the
-   whole .about__inner box; rotate lives on .about__paper-img. */
-.about__deco {
-  position: absolute;
-  pointer-events: none;
-}
-.about__deco--paper {
-  top: 5%;
-  left: 72%;
-  width: 41%;
-  z-index: 1;
-}
-.about__paper-img {
-  width: 100%;
-  height: auto;
-  transform: rotate(-9deg);
-  filter: drop-shadow(0 14px 22px rgba(20,12,4,0.22));
-}
-
-/* change --about-photo-size to resize, e.g. style="--about-photo-size:80%" on .about__image */
-.about__img-wrap {
-  aspect-ratio: 3/4;
-  position: relative;
-  animation: float 5s ease-in-out infinite;
-  width: var(--about-photo-size, 100%);
-}
-
-.about__img-wrap > img:not(.about__extra) {
-  object-fit: contain;
-  object-position: center bottom;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.about__img-wrap:hover > img:not(.about__extra) {
-  transform: scale(0.87);
-}
-
-.about__img-placeholder {
-  background: linear-gradient(135deg, #D9D4CF 0%, #C5BDB6 100%);
-  border-radius: var(--radius-lg);
-  aspect-ratio: 3/4;
-}
-
-.about__image { position: relative; }
-
-/* ── About burst effect ── */
-.about__extra {
-  position: absolute;
-  width: 130px;
-  height: auto;
-  top: 50%;
-  left: 50%;
-  object-fit: unset;
-  transform: translate(-50%, -50%) scale(0) rotate(0deg);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 20;
-  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.18));
-  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
-              opacity   0.3s ease;
-}
-
-/* stagger delays */
-.about__extra--1 { transition-delay: 0s,    0s;    }
-.about__extra--2 { transition-delay: 0.06s, 0.06s; }
-.about__extra--3 { transition-delay: 0.12s, 0.12s; }
-.about__extra--4 { transition-delay: 0.18s, 0.18s; }
-.about__extra--5 { transition-delay: 0.24s, 0.24s; }
-
-/* burst positions on hover */
-.about__img-wrap:hover .about__extra { opacity: 1; }
-
-.about__img-wrap:hover .about__extra--1 {
-  transform: translate(calc(-50% - 210px), calc(-50% - 250px)) scale(1) rotate(-14deg);
-}
-.about__img-wrap:hover .about__extra--2 {
-  transform: translate(calc(-50% + 180px), calc(-50% - 235px)) scale(1) rotate(11deg);
-}
-.about__img-wrap:hover .about__extra--3 {
-  transform: translate(calc(-50% + 255px), calc(-50% + 30px)) scale(1) rotate(17deg);
-}
-.about__img-wrap:hover .about__extra--4 {
-  transform: translate(calc(-50% - 250px), calc(-50% + 110px)) scale(1) rotate(-9deg);
-}
-.about__img-wrap:hover .about__extra--5 {
-  transform: translate(calc(-50% + 30px), calc(-50% + 280px)) scale(1) rotate(6deg);
-}
-
-.about__badge {
-  position: absolute;
-  bottom: 24px;
-  right: -20px;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: #B1E1A3;
-  box-shadow: 0 12px 32px rgba(43,43,43,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.about__badge-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-origin: center;
-  animation: badge-spin 14s linear infinite;
-}
-
-.about__badge-ring text {
-  font-size: 9px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  fill: #2B2B2B;
-  text-transform: uppercase;
-}
-
-@keyframes badge-spin {
-  to { transform: rotate(360deg); }
-}
-
-.about__badge-num {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  color: #2B2B2B;
-  line-height: 1;
-  position: relative;
-  z-index: 1;
-}
-
-/* Sits above .about__deco--paper (z-index:1) so the paper reads as tucked
-   behind the title/text instead of covering it. */
-.about__content {
-  position: relative;
-  z-index: 5;
-}
+.about__col { position: relative; }
 
 .about__title-row {
   display: flex;
@@ -1270,16 +1465,13 @@ ul { list-style: none; }
   gap: 20px;
 }
 
-/* Small polaroid next to the title — same photo/frame assets as the big
-   decorative one lower in the section, just a compact inline copy instead
-   of an absolutely-positioned layer.
-
-   All three pieces (wrapper, photo, frame) have their own editable
-   top/left so you can nudge each independently — e.g. if the photo
-   doesn't line up perfectly inside the frame's window, move the photo's
-   top/left until it does, without affecting the frame. Rotation lives on
-   each *-photo/*-frame image; width on .about__title-polaroid resizes the
-   whole thing (photo + frame scale together since both are 100% of it). */
+/* Small polaroid — photo behind, frame on top. All three pieces (wrapper,
+   photo, frame) have their own editable top/left so you can nudge each
+   independently — e.g. if the photo doesn't line up perfectly inside the
+   frame's window, move the photo's top/left until it does, without
+   affecting the frame. Rotation lives on each *-photo/*-frame image;
+   width on .about__title-polaroid resizes the whole thing (photo + frame
+   scale together since both are 100% of it). */
 .about__title-polaroid {
   position: relative;
   flex-shrink: 0;
@@ -1296,7 +1488,7 @@ ul { list-style: none; }
 .about__title-polaroid-photo-layer {
   position: absolute;
   top: 30px;
-  left: 0px;
+  left: 30px;
   z-index: 1;
   width: 95%;
 }
@@ -1308,7 +1500,7 @@ ul { list-style: none; }
 .about__title-polaroid-shadow {
   position: relative;
   top: 0;
-  left: 0;
+  left: 30px;
   z-index: 2;
   filter: drop-shadow(0 10px 16px rgba(20,12,4,0.22));
 }
@@ -1319,41 +1511,282 @@ ul { list-style: none; }
 }
 
 .about__text {
-  font-size: 0.97rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  line-height: 1.8;
+  line-height: 1.7;
   margin: 16px 0;
+  text-align: justify;
 }
 
-/* The torn-paper decoration behind the title extends below it (see
-   .about__deco--paper) and was overlapping the first paragraph by ~43px —
-   push just that paragraph down to clear it, without adding extra gap
-   between the two .about__text paragraphs themselves. */
-.about__title-row + .about__text {
-  margin-top: 80px;
-}
-
-.about__stats {
+/* ================================================
+   VIDEO MODAL
+   ================================================ */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
   display: flex;
-  gap: 32px;
-  margin: 40px 0;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.video-modal[hidden] { display: none; }
+
+.video-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20,12,4,0.75);
 }
 
-.about__stat { display: flex; flex-direction: column; }
+.video-modal__box {
+  position: relative;
+  width: min(900px, 100%);
+}
 
-.about__stat-num {
+.video-modal__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.video-modal__close:hover { background: #FEF9C2; }
+
+.video-modal__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.video-modal__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ================================================
+   GALLERY LIGHTBOX — click-to-expand for any project
+   gallery photo/video and any performance screenshot
+   ================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 12, 4, 0.8);
+}
+
+.lightbox__box {
+  position: relative;
+  width: min(1100px, 100%);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.lightbox__close:hover { background: #FEF9C2; }
+
+.lightbox__frame {
+  position: relative;
+  width: 100%;
+  max-height: 85vh;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+.lightbox__frame img,
+.lightbox__frame video {
+  display: block;
+  width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+/* ── Column 2: resume-style blocks ── */
+.about__resume-block {
+  margin-bottom: 40px;
+}
+.about__resume-block:last-child {
+  margin-bottom: 0;
+}
+
+.about__resume-heading {
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
 }
 
-.about__stat-label {
+/* ── Column 2 (middle): experience timeline — pink line, green dots ── */
+.exp__timeline {
+  position: relative;
+  padding-left: 22px;
+}
+.exp__timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: #FC98A4;
+  border-radius: 2px;
+}
+
+.exp__item {
+  position: relative;
+  padding-bottom: 32px;
+}
+.exp__item:last-child { padding-bottom: 0; }
+
+.exp__dot {
+  position: absolute;
+  left: -22px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #B1E1A3;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px #B1E1A3;
+}
+
+.exp__date {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.exp__role {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.exp__company {
   font-size: 0.8rem;
   color: var(--text-muted);
-  margin-top: 4px;
+}
+
+.about__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.about__skills span {
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  background: #B1E1A3;
+  border: 1.5px solid #B1E1A3;
+  border-radius: 100px;
+  color: #FEF9C2;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.about__skills span:hover {
+  background: #9dd492;
+  border-color: #9dd492;
+  transform: translateY(-2px);
+}
+
+.about__edu-degree {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.about__edu-school {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.about__col--resume .about__btns {
+  margin-bottom: 40px;
+}
+
+.about__col--experience .about__btns {
+  margin-top: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about__software-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: var(--software-icon-gap-x, -0px); /* horizontal space between icons */
+  row-gap: var(--software-icon-gap-y, 10px);   /* vertical space between icons */
+}
+.about__software-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.about__software-item img {
+  width: 80%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: transparent;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.about__software-item:hover img {
+  transform: scale(1.18) translateY(-4px);
+}
+.about__software-item span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
 }
 
 /* ================================================
@@ -1371,7 +1804,10 @@ ul { list-style: none; }
   position: relative;
   width: 320px;
   max-width: 86vw;
-  height: 420px;
+  height: 560px; /* was 480 — the 2 longest testimonials (Michelle,
+    Anna) needed more lines than the quote's clamp allowed, so real
+    words were getting cut off with "…" even though the card technically
+    had headroom below the fold */
   /* Back-of-stack cards are both translated down AND rotated (see
      transformFor() in main.js) — the rotation swings a tall card's bottom
      corners out further than the translateY offset alone would suggest
@@ -1391,6 +1827,8 @@ ul { list-style: none; }
   border-radius: var(--radius-lg);
   box-shadow: 0 20px 40px rgba(43,43,43,0.10), 0 4px 12px rgba(43,43,43,0.06);
   padding: 36px 32px;
+  overflow: hidden; /* guard: keeps long quotes from pushing the avatar
+                       (or anything else) past the card's own edges */
   will-change: transform;
   touch-action: none;
   user-select: none;
@@ -1406,18 +1844,36 @@ ul { list-style: none; }
   box-shadow: 0 30px 60px rgba(43,43,43,0.18), 0 10px 24px rgba(43,43,43,0.10);
 }
 
-.testimonial-stack__stars {
-  color: #F59E0B;
+.testimonial-stack__headline {
   font-size: 1rem;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #FF7E47; /* same orange as the section label / CTAs */
+  margin-bottom: 12px;
+  /* safety clamp — not expected to trigger at current content lengths,
+     just a guard against a future headline blowing the card's budget */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .testimonial-stack__quote {
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text);
   flex: 1;
+  min-height: 0; /* let the clamp below govern height instead of the
+                    text's own content size, which is what let longer
+                    quotes grow past the card and shove the avatar out */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12; /* was 8 — too tight for Michelle/Anna's
+    longer quotes, which need ~9 lines and were getting their last
+    sentence cut off by the clamp itself, not by lack of card height */
+  line-clamp: 12;
+  overflow: hidden;
 }
 
 .testimonial-stack__avatar {
@@ -1425,6 +1881,8 @@ ul { list-style: none; }
   height: 48px;
   border-radius: 50%;
   background: #C5BDB6;
+  background-size: cover;
+  background-position: center;
   margin-top: 20px;
   flex-shrink: 0;
 }
@@ -1434,12 +1892,12 @@ ul { list-style: none; }
 }
 .testimonial-stack__caption strong {
   display: block;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: var(--text);
 }
 .testimonial-stack__caption span {
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
 }
 
@@ -1592,12 +2050,13 @@ ul { list-style: none; }
 }
 
 .footer__logo {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--text);
+  display: flex;
+  align-items: center;
 }
-.footer__logo span { color: var(--text-muted); }
+.footer__logo img {
+  height: 80px;
+  width: auto;
+}
 
 .footer__copy {
   font-size: 0.85rem;
@@ -1625,6 +2084,11 @@ ul { list-style: none; }
     --pad-x: 48px;
   }
 
+  /* Fixed height instead of min-height:100vh — content here is a fixed
+     size, so on a tall-but-narrow device (e.g. an iPad in portrait) tying
+     the hero to 100vh just stretches empty space between the buttons and
+     the mat/pen/phone below instead of showing more content. */
+  .hero { min-height: 900px; }
   .hero__inner {
     max-width: 100%;
     padding: 120px 48px 320px;
@@ -1637,17 +2101,53 @@ ul { list-style: none; }
 
   .hero__cta { justify-content: center; }
 
-  /* Reflow the desk objects lower on the frame so they don't fight the text */
-  .hero__layer--mat  { top: auto; bottom: 12%; left: 12%; width: 66%; }
-  .hero__layer--pen  { top: auto; bottom: 30%; left: 54%; width: 30%; }
-  .hero__layer--phone{ bottom: 5%; right: 6%; width: 24%; min-width: 130px; }
+  /* Compact desk scene reused as-is down through the ≤768px breakpoint
+     below (that block doesn't redeclare any of this — CSS % values here
+     resolve against whatever .hero height applies at the current width,
+     so the same numbers stay safe at every size from ~1024px down to
+     mobile). Centered text now spans the full width (was only the left
+     half on desktop), so anything still sitting at its desktop
+     top%/left% would land right on top of it — everything moves into
+     the band below the buttons instead, clustered onto/around the mat
+     the same way it is on mobile. */
+  .hero__layer--clip-1 { top: auto; left: 4%;  bottom: 28%; width: 9%; }
+  .hero__layer--clip-2 { top: auto; left: 12%; bottom: 30%; width: 9%; }
+  .hero__layer--clip-3 { top: auto; left: 20%; bottom: 26%; width: 9%; }
+  .hero__layer--glasses { top: auto; left: 8%;  bottom: 11%; width: 44%; }
+  .hero__layer--sticker { top: auto; left: 28%; bottom: 24%; width: 18%; }
+  .hero__layer--postit  { top: auto; left: 13%; bottom: 2%;  width: 22%; }
+  .hero__layer--pen     { top: auto; left: 38%; bottom: 8%;  width: 26%; }
+  .hero__layer--pen .hero__pen-img { transform: rotate(-80deg); }
+  /* phone is capped with max-width (via min()) as well as sized by % —
+     at tablet widths (up to 1024px) a bare percentage keeps growing with
+     the viewport, but the hero's own height barely grows to match, so by
+     ~900-1024px wide it was ballooning tall enough to reach back up into
+     the text above it. The cap keeps it the same comfortable size from
+     ~440px wide upward. */
+  .hero__layer--phone { top: auto; left: auto; width: min(48%, 210px); min-width: 170px; right: 4%; bottom: 3%; }
+  /* mat is capped the same way, but positioned with `right` instead of
+     `left` — computed directly from phone's own position formula above,
+     plus a constant 152px so it always extends exactly that far past
+     phone's left edge. That keeps the phone visually resting on the mat
+     (a fixed overlap) at every width, instead of `left` and `right`
+     drifting apart into a gap once phone's cap kicks in and stops
+     growing while mat (anchored from the other side) keeps moving.
+     Also needed `top: auto` — without it the desktop `top: 1%` and this
+     `bottom: 4%` were both active at once, and `top` was winning,
+     pinning it near the very top of the hero instead of near the
+     bottom. */
+  .hero__layer--mat {
+    top: auto;
+    left: auto;
+    right: calc(4% + min(48%, 210px) - 152px);
+    width: min(82%, 480px);
+    bottom: 4%;
+  }
 
   .about__inner {
     grid-template-columns: 1fr;
     gap: 48px;
   }
-
-  .about__badge { right: 0; }
 
   .contact__inner {
     grid-template-columns: 1fr;
@@ -1663,7 +2163,8 @@ ul { list-style: none; }
 @media (max-width: 768px) {
   :root { --pad-x: 20px; }
 
-  .section { padding: 80px 0; }
+  .section { padding: 56px 0; }
+  .section__header { margin-bottom: 36px; }
 
   .nav__links,
   .nav > .btn--sm {
@@ -1672,12 +2173,21 @@ ul { list-style: none; }
 
   .nav__burger { display: flex; }
 
+  /* Fixed height instead of the desktop min-height:100vh — the content
+     (title/byline/stats/buttons) and the mat+phone below it are a fixed
+     size on mobile (font sizes and paddings here don't scale with vh),
+     so tying the section to 100vh means taller phones (e.g. iPhone Pro
+     Max) just stretch empty space between the buttons and the mat/phone
+     instead of showing more content. A fixed height sized to fit
+     everything looks right on any phone regardless of its exact screen
+     height. */
+  /* Shorter fixed height than the ≤1024px breakpoint above — mobile's
+     text block is narrower so it wraps onto more lines, needing less
+     leftover room below it for the desk scene to look right. The scene
+     itself (mat/pen/phone/etc.) is already positioned by the ≤1024px
+     rules above and needs no mobile-specific overrides. */
+  .hero { min-height: 820px; }
   .hero__inner { padding: 100px 20px 300px; }
-
-  /* Objeto pequeno demais para caber bem em telas de celular — some, mat + phone continuam */
-  .hero__layer--pen { display: none; }
-  .hero__layer--mat { width: 78%; left: 11%; bottom: 8%; }
-  .hero__layer--phone { width: 30%; min-width: 120px; right: 6%; bottom: 4%; }
 
   /* Project cards: stack vertically on mobile */
   .proj {
@@ -1686,6 +2196,17 @@ ul { list-style: none; }
   }
   .proj__left { border-right: none; border-bottom: 1px solid var(--border); }
   .proj__right { min-height: 300px; }
+
+  /* .proj--plain .proj__right's 48px left padding exists to clear the
+     VERTICAL divider line next to it on desktop's side-by-side layout —
+     but .proj stacks vertically below 768px (see .proj above), so that
+     divider becomes a HORIZONTAL line above .proj__right instead. Left
+     padding in that layout just shoves the gallery grid off-center with
+     nothing to justify it; swap it for top padding (clearing the
+     horizontal line) and drop the left offset entirely. */
+  .proj--plain .proj__right {
+    padding: 24px 0 100px;
+  }
 
   .service__card { padding: 32px 24px; flex-wrap: wrap; }
 
@@ -1696,23 +2217,51 @@ ul { list-style: none; }
     gap: 12px;
     text-align: center;
   }
-
-  .about__stats { flex-wrap: wrap; gap: 20px; }
 }
 
 @media (max-width: 480px) {
   .hero__title { font-size: 2.6rem; letter-spacing: -0.01em; }
   .contact__title { font-size: 2rem; }
   .work__grid { gap: 20px; }
-  .about__badge { position: static; margin-top: -20px; display: inline-flex; }
+  .section__header { margin-bottom: 24px; }
+
+  /* At this width the big number + its label rarely fit 3-across without
+     an uneven wrap (2 stats on one row, 1 alone on the next) — stack them
+     instead, one per row. */
+  .proj__performance-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+/* Very narrow phones (iPhone SE/mini and similar, ~320-340px): the title
+   wraps onto one extra line at 2.6rem, and the two hero buttons together
+   are wider than the screen so they wrap onto 2 rows too — both push the
+   clips/sticker below far enough down to start overlapping. Shrinking
+   the title (avoids its extra line) and tightening the button padding
+   just enough for both to fit on one row brings everything back in line
+   with the rest of the mobile range. */
+@media (max-width: 340px) {
+  .hero__title { font-size: 2.25rem; }
+  .hero__cta .btn { padding: 14px 16px; }
+  /* The 3 stats' combined min-content width doesn't fit this narrow
+     with the standard 32px gap — the 3rd number's tail end runs past
+     the screen edge (clipped by body's overflow-x:hidden, not wrapped,
+     since flex items don't shrink below their own content width by
+     default). Smaller gap + smaller number size bring it back inside. */
+  .hero__stats { gap: 14px; }
+  .hero__stat-num { font-size: 2.1rem; }
 }
 
 /* ================================================
-   STACKING CARDS — projects page + home work section
-   Both pages put their .proj cards inside a <section class="work">, so one
-   selector covers the standalone projects page and the home page's 3 cards.
+   STACKING CARDS — projects.html only
+   The standalone projects page still stacks its .proj cards with
+   position:sticky. The home page's 3 featured projects used to as well,
+   but are now full sections (.proj--plain, see below) instead of stacked
+   cards, so they're excluded here.
    ================================================ */
-.work .proj {
+.work .proj:not(.proj--plain) {
   position: sticky;
   will-change: transform, opacity;
   transition: transform 0.15s ease, opacity 0.15s ease;
@@ -1721,12 +2270,54 @@ ul { list-style: none; }
 }
 
 /* ================================================
+   WORK — featured projects as full sections (home page only)
+   Each project (Gamestreet 1, Svensk Musikvår 2026, Havocville Campaign)
+   is wrapped in a <section class="proj-section"> containing a
+   .proj.proj--plain — same info panel/image panel/item-switcher markup
+   and CSS as the projects.html cards, just not styled as a floating card.
+   ================================================ */
+.proj-section {
+  /* Same cream as the rest of the site (--bg is set once on :root and
+     used for body's background too) — stays in sync automatically if
+     --bg is ever changed. */
+  background: var(--bg);
+  padding: 72px 0;
+  /* Inset (not a normal drop-shadow) so it stays inside this section's
+     own box — sections sit flush against each other with no gap, so a
+     regular shadow would just get painted over by the next section's
+     opaque background and never show. This is what "separates" each
+     project section from the one before it. */
+  box-shadow: inset 0 18px 32px -24px rgba(43,43,43,0.22);
+}
+/* The first project section sits right under the "Projects I'm proud
+   of" header, not after another project section, so it doesn't need
+   the separator shadow at its top edge — only Svensk/Havocville (which
+   follow another project) keep it. */
+#project-gamestreet.proj-section {
+  box-shadow: none;
+}
+/* NOTE: these live here (right after the base .proj-section rule) rather
+   than up in the main responsive section further up the file — CSS
+   applies same-specificity rules in source order, so a plain
+   `.proj-section { padding: 72px 0 }` declared AFTER a media-query
+   override always wins the tie and silently cancels it, regardless of
+   the media condition being true. Keep any future .proj-section
+   breakpoint tweaks down here, after the base rule, or they'll have no
+   effect. */
+@media (max-width: 768px) {
+  .proj-section { padding: 40px 0; }
+}
+@media (max-width: 480px) {
+  .proj-section { padding: 28px 0; }
+}
+
+/* ================================================
    WORK — see all CTA
    ================================================ */
 .work__see-all {
   display: flex;
   justify-content: center;
-  padding-top: 64px;
+  padding-top: 32px;
 }
 
 /* ================================================
@@ -1753,141 +2344,6 @@ ul { list-style: none; }
 }
 
 /* ================================================
-   CV / EXPERIENCE SECTION
-   ================================================ */
-.cv-section { padding: 80px 0 60px; }
-
-.cv__inner {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.cv__right { width: 70%; }
-
-/* Timeline */
-.cv__timeline {
-  position: relative;
-  padding-left: 160px;
-}
-
-.cv__timeline::before {
-  content: '';
-  position: absolute;
-  left: 154px;
-  top: 8px;
-  bottom: 0;
-  width: 2px;
-  background: var(--border);
-  border-radius: 2px;
-}
-
-.cv__item {
-  position: relative;
-  padding-left: 32px;
-  padding-bottom: 48px;
-}
-
-.cv__item:last-child { padding-bottom: 0; }
-
-.cv__date {
-  position: absolute;
-  left: -155px;
-  width: 138px;
-  text-align: right;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  line-height: 1.45;
-  padding-top: 3px;
-}
-
-.cv__dot {
-  position: absolute;
-  left: -9px;
-  top: 4px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 3px solid var(--bg);
-}
-
-.cv__dot--current {
-  background: #FC98A4;
-  box-shadow: 0 0 0 3px rgba(252,152,164,0.22);
-}
-
-.cv__dot--past {
-  background: #B1E1A3;
-  box-shadow: 0 0 0 3px rgba(177,225,163,0.22);
-}
-
-.cv__role {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 12px;
-}
-
-.cv__body {
-  font-size: 0.875rem;
-  color: var(--text);
-  line-height: 1.75;
-}
-
-.cv__body p { margin-bottom: 14px; }
-.cv__body p:last-child { margin-bottom: 0; }
-
-/* ================================================
-   TOOLS TICKER
-   ================================================ */
-.tools-ticker {
-  padding: 0 0 80px;
-  overflow: hidden;
-}
-
-.tools-ticker__label {
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-}
-
-.tools-ticker__wrap { overflow: hidden; white-space: nowrap; }
-
-.tools-ticker__track {
-  display: inline-flex;
-  align-items: center;
-  gap: 32px;
-  animation: ticker 30s linear infinite;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--text);
-}
-
-.tools-ticker__track:hover { animation-play-state: paused; }
-
-.tools-ticker__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.tools-ticker__item img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-/* ================================================
    PROJECT DETAIL PAGE
    ================================================ */
 .proj-hero {
@@ -1901,7 +2357,8 @@ ul { list-style: none; }
   width: 100%;
   height: 100%;
 }
-.proj-hero__img img {
+.proj-hero__img img,
+.proj-hero__img video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1944,6 +2401,37 @@ ul { list-style: none; }
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
+/* Pulsing CTA pill — same pulse-orange animation as the nav's "Let's
+   talk" button and the hero's primary button, so every project page
+   gets the same "look, click me" treatment pointing at its live link
+   (Instagram, Figma prototype, Behance, live site — whatever it is). */
+.proj-hero__live {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start; /* .proj-hero__overlay is a column flexbox with
+    the default align-items:stretch, which was stretching this button to
+    the overlay's full width since it has a solid background (unlike the
+    plain text siblings above it, where the stretch went unnoticed) */
+  gap: 6px;
+  margin-top: 20px;
+  padding: 12px 26px;
+  background: #FF7E47;
+  border: 1.5px solid #FF7E47;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 100px;
+  text-decoration: none;
+  white-space: nowrap;
+  animation: pulse-orange 2s infinite;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.proj-hero__live:hover {
+  background: #444;
+  border-color: #444;
+  transform: translateY(-2px);
+  animation: none;
+}
 
 .proj-meta {
   border-bottom: 1px solid var(--border);
@@ -1976,10 +2464,21 @@ ul { list-style: none; }
 }
 
 .proj-overview {
-  padding: 80px 0;
+  padding: 80px 0 0; /* no bottom padding — .proj-content__text's own 40px
+    top padding (plus the last <p>'s margin-bottom) already provides the
+    gap before the first "Overview"/"Challenge"/etc. heading; adding this
+    section's padding on top of that was stacking into an oversized gap,
+    way bigger than the 80px rhythm between every other pair of blocks */
 }
 .proj-overview__inner {
   max-width: 720px;
+  /* A plain child of .container now (see project-gamestreet.html), not
+     combined onto the same element — that's what was wrong before: as
+     .container itself, its own max-width (720) replaced .container's
+     1320px page-wide one, so on screens wider than 1320px it sat flush
+     against the true viewport edge instead of lining up with the shared
+     1320px content column every other section (and .proj-content__text)
+     aligns to. */
 }
 .proj-overview h2 {
   font-family: var(--font-display);
@@ -2007,14 +2506,361 @@ ul { list-style: none; }
   border-radius: var(--radius-lg);
   display: block;
 }
+/* Natural-size gallery wrap — the same .proj__gallery-item-wrap used
+   everywhere else (hover fade + expand icon, click opens the lightbox —
+   see main.js's "GALLERY LIGHTBOX"), but with aspect-ratio:auto instead
+   of its usual fixed ratio, and no .proj__gallery-item on the <img>
+   (which would absolutely-position + cover-crop it). Height is just
+   whatever the image's own natural aspect renders at full width, so
+   nothing gets cropped — the wrap exists only to host the hover+expand
+   affordance and the click target. */
+.proj__gallery-item-wrap--natural {
+  aspect-ratio: auto;
+}
+.proj__gallery-item-wrap--natural img {
+  width: 100%;
+  display: block;
+  /* no border-radius here — the wrap's own border-radius + overflow:hidden
+     already rounds the corners, since the wrap's size now exactly
+     matches the image (aspect-ratio:auto above) */
+}
 .proj-content__block--half {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
+
+/* One mixed-size gallery (vs. scattering single images between every
+   text block) — a 3-column grid where one tile can span 2 columns via
+   --wide, e.g. a lead video next to a photo, then plain rows of 3. */
+.proj-content__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+/* Gallery tiles are .proj__gallery-item-wrap (the same click-to-expand
+   wrapper the homepage cards use — see main.js's "GALLERY LIGHTBOX"),
+   not bare <img>/<video>, so they already come with their own sizing,
+   rounding and hover-expand icon. This just sets the aspect ratio for
+   the two shapes used here. */
+.proj-content__gallery .proj__gallery-item-wrap {
+  aspect-ratio: 4 / 3;
+}
+.proj-content__gallery-item--wide { grid-column: span 2; }
+/* Vertical-reel variant — for a gallery that's all video (9:16), vs. the
+   4:3 default meant for photos. */
+.proj-content__gallery--video .proj__gallery-item-wrap {
+  aspect-ratio: 9 / 16;
+}
+/* 4-column variant — 4 items side by side in one row (smaller tiles)
+   instead of the default 3 columns. */
+.proj-content__gallery--4col {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 700px) {
+  .proj-content__gallery--4col { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .proj-content__gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .proj-content__gallery { grid-template-columns: 1fr; }
+  .proj-content__gallery-item--wide { grid-column: span 1; }
+}
+/* Per-gallery ratio overrides — the default 4:3 only fits some assets;
+   mismatched ones were getting cropped (cover) right through baked-in
+   caption text. Match the tile to what's actually in the file instead
+   of guessing: --portrait for posts shot at 4:5 (e.g. Gamestreet's and
+   Havocville's social/strategy posts, 1080x1350), --internal for the 3
+   landscape mockup photos in Gamestreet's Internal Marketing tab
+   (3:2 — the 2 videos that used to share this gallery now live in
+   .proj-content__video-row below, each keeping its own real ratio). */
+.proj-content__gallery--portrait .proj__gallery-item-wrap {
+  aspect-ratio: 4 / 5;
+}
+.proj-content__gallery--internal .proj__gallery-item-wrap {
+  aspect-ratio: 3 / 2;
+}
+/* A row of videos/images at one shared height, each its own width per
+   its own aspect-ratio (e.g. a 16:9 video next to a 9:16-ish one) —
+   flexbox + align-items:stretch does this naturally; CSS Grid can't
+   (grid tracks force a shared column width, not a shared row height
+   with free-running widths). */
+.proj-content__video-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  height: 320px;
+  margin-bottom: 40px;
+}
+.proj-content__video-row .proj__gallery-item-wrap {
+  width: auto;
+  height: 100%;
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .proj-content__video-row {
+    flex-direction: column;
+    height: auto;
+  }
+  .proj-content__video-row .proj__gallery-item-wrap {
+    width: 100%;
+    height: auto;
+  }
+}
+/* Moodboard strip — 4 plain images (no forced crop, each keeps its own
+   aspect ratio) in a row. */
+.proj-content__moodboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .proj-content__moodboard { grid-template-columns: repeat(2, 1fr); }
+}
+/* Feature cards — a small grid of title + description, for a "things I
+   do" / services-style list. Fixed 3-column grid (not auto-fit) so
+   every card is the same size whether its row is full or not —
+   auto-fit was stretching an incomplete last row's cards wider than
+   the row above, which broke the column alignment. Same pale tile
+   palette + "big colored headline over a muted line" layout as
+   .proj-content__results (Key Results) elsewhere, for a consistent
+   look across project pages — no icon, the title itself is the
+   colored accent. */
+.proj-content__cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* all 5 in one row — no second,
+    uneven row to misalign */
+  gap: 12px;
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  .proj-content__cards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .proj-content__cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 400px) {
+  .proj-content__cards { grid-template-columns: 1fr; }
+}
+.proj-content__card {
+  padding: 16px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.proj-content__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(43, 43, 43, 0.08);
+}
+.proj-content__card:nth-child(5n+1) { --tile-bg: #FFF0F1; --tile-border: #FDD9DD; --tile-accent: #FC98A4; }
+.proj-content__card:nth-child(5n+2) { --tile-bg: #FFF1E9; --tile-border: #FFDCC4; --tile-accent: #FF7E47; }
+.proj-content__card:nth-child(5n+3) { --tile-bg: #EEF8EB; --tile-border: #D3EDC9; --tile-accent: #6FAE57; }
+.proj-content__card:nth-child(5n+4) { --tile-bg: #FFFCDB; --tile-border: #FBF2A8; --tile-accent: #E0A800; }
+.proj-content__card:nth-child(5n+5) { --tile-bg: #EEF0FF; --tile-border: #D8DCFA; --tile-accent: #8EA7E8; }
+.proj-content__card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--tile-accent);
+  margin-bottom: 8px;
+}
+/* Specificity note: .proj-content__text p (defined later in this file)
+   sets color + margin-bottom on every <p>, and these cards sit inside a
+   .proj-content__text block — same specificity (one class + one
+   element) means source order would let that later rule win. The extra
+   .proj-content__cards ancestor here bumps specificity so this always
+   applies regardless of where either rule sits in the file. */
+.proj-content__cards .proj-content__card p {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Video link cards — for a "watch it online" list of external links
+   (no local video file, just a URL), styled as clickable media rows
+   instead of plain bulleted text links. */
+.proj-content__videolinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+/* With an actual video preview above each link — two side by side
+   (9:16 reels), the link button stretching to match its own video's
+   width directly underneath it. */
+.proj-content__videolinks--with-media {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 560px) {
+  .proj-content__videolinks--with-media { grid-template-columns: 1fr; }
+}
+.proj-content__video-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.proj-content__videolink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.proj-content__videolink:hover {
+  background: #FFF0F1;
+  border-color: #FDD9DD;
+  transform: translateX(4px);
+}
+.proj-content__videolink-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FF7E47;
+  color: #fff;
+  font-size: 0.8rem;
+}
+.proj-content__videolink-text {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.proj-content__videolink-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+.proj-content__videolink:hover .proj-content__videolink-arrow { transform: translate(2px, -2px); }
+
+/* Team credits — branding orange tiles (the same orange as the site's
+   CTAs / stat accents, e.g. #FF7E47), pale tint + border. Flex-wrap +
+   justify-content:center (not a grid) so an incomplete last row (e.g. 2
+   of 7 cards) sits centered under the row above instead of stuck to the
+   left with empty space trailing off to the right. */
+.proj-content__team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.proj-content__team-member {
+  flex: 0 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: #FFF1E9;
+  border: 1px solid #FFDCC4;
+}
+.proj-content__team-member strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FF7E47;
+}
+.proj-content__team-member span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.proj-content__team-member a {
+  font-size: 0.8rem;
+  color: var(--c-link, #4A7C59);
+  margin-top: 6px;
+  text-decoration: none;
+  word-break: break-all;
+}
+.proj-content__team-member a:hover { text-decoration: underline; }
+
+/* Simple 2x2 gallery (Vica Creates' first 2 brand-board images, NoorD's
+   4 brand-board slides) — rectangular tiles, click-to-expand like every
+   other gallery. */
+.proj-content__gallery--2x2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.proj-content__gallery--2x2 .proj__gallery-item-wrap {
+  aspect-ratio: 3 / 2;
+}
+
+/* Results grid — reuses the exact classes (.proj__performance-stats /
+   .proj__performance-num) the homepage's animated count-up already
+   targets in main.js (see "HERO STATS — count-up animation"), so these
+   tiles count up on scroll for free with zero JS changes. Scoped colors
+   below override the homepage version's --c-num/--c-meta, which aren't
+   defined out here on the plain detail-page background. */
+.proj-content__results {
+  margin: 8px 0 16px;
+}
+.proj-content__results .proj__performance-stats {
+  /* flex, not grid — with 7 tiles a fixed column count leaves the last
+     row (e.g. 3 of 4 columns) sitting in reserved-but-empty tracks,
+     visually "broken". flex-wrap lets each row's own items grow to fill
+     whatever width is actually there, full row or not. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: initial;
+  margin-bottom: 0;
+}
+.proj-content__results .proj__performance-stat {
+  flex: 1 1 150px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+}
+.proj-content__results .proj__performance-stat:nth-child(7n+1) { --tile-bg: #FFF0F1; --tile-border: #FDD9DD; --c-num: #FC98A4; }
+.proj-content__results .proj__performance-stat:nth-child(7n+2) { --tile-bg: #FFF1E9; --tile-border: #FFDCC4; --c-num: #FF7E47; }
+.proj-content__results .proj__performance-stat:nth-child(7n+3) { --tile-bg: #EEF8EB; --tile-border: #D3EDC9; --c-num: #6FAE57; }
+.proj-content__results .proj__performance-stat:nth-child(7n+4) { --tile-bg: #FFF0F1; --tile-border: #FDD9DD; --c-num: #FC98A4; }
+.proj-content__results .proj__performance-stat:nth-child(7n+5) { --tile-bg: #FFF1E9; --tile-border: #FFDCC4; --c-num: #FF7E47; }
+.proj-content__results .proj__performance-stat:nth-child(7n+6) { --tile-bg: #EEF8EB; --tile-border: #D3EDC9; --c-num: #6FAE57; }
+.proj-content__results .proj__performance-stat:nth-child(7n+7) { --tile-bg: #FFFCDB; --tile-border: #FBF2A8; --c-num: #E0A800; }
+.proj-content__results .proj__performance-num {
+  --perf-num-size: 1.9rem;
+  font-family: var(--font-display);
+}
+.proj-content__results .proj__performance-label {
+  --perf-label-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.proj-content__results .proj__performance-label strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
 .proj-content__text {
   padding: 40px 0;
   max-width: 720px;
+}
+/* Lets one text block use the full .container width instead of the
+   720px column — for content like the 5-across "Things I Do" cards,
+   where 720px squeezed each column too narrow to read comfortably. */
+.proj-content__text--wide {
+  max-width: none;
 }
 .proj-content__text h3 {
   font-family: var(--font-display);
@@ -2026,7 +2872,22 @@ ul { list-style: none; }
   font-size: 1rem;
   line-height: 1.8;
   color: var(--text-muted);
+  margin-bottom: 16px;
 }
+.proj-content__text p:last-child { margin-bottom: 0; }
+.proj-content__text ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.proj-content__text ul:last-child { margin-bottom: 0; }
+.proj-content__text li {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.proj-content__text li:last-child { margin-bottom: 0; }
 
 .proj-next {
   border-top: 1px solid var(--border);
@@ -2067,6 +2928,27 @@ ul { list-style: none; }
   transition: transform 0.2s ease;
 }
 .proj-next__link:hover .proj-next__arrow { transform: translateX(8px); }
+
+/* Split variant — previous + next side by side, used from project 02
+   onward (project 01 has no previous; the last project has no next —
+   see each project-*.html's "NEXT PROJECT" section). */
+.proj-next__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.proj-next__row .proj-next__link {
+  max-width: none;
+  margin: 0;
+  padding: 48px calc(var(--pad-x) * 0.7);
+}
+.proj-next__link--prev { border-right: 1px solid var(--border); }
+.proj-next__link--prev:hover .proj-next__arrow { transform: translateX(-8px); }
+@media (max-width: 700px) {
+  .proj-next__row { grid-template-columns: 1fr; }
+  .proj-next__link--prev { border-right: none; border-bottom: 1px solid var(--border); }
+}
 
 /* ================================================
    PROJECTS PAGE — header
