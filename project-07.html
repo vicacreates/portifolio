@@ -62,7 +62,7 @@
 
   <!-- PROJECT META -->
   <section class="proj-meta">
-    <div class="container proj-meta__grid">
+    <div class="container proj-meta__grid fade-up">
       <div class="proj-meta__item">
         <span class="proj-meta__label">Client</span>
         <p class="proj-meta__value">Personal Project</p>
@@ -85,7 +85,7 @@
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
     <div class="container">
-      <div class="proj-overview__inner">
+      <div class="proj-overview__inner fade-up">
         <h2>About the project</h2>
         <p>
           During the Professional Path course at Hyper Island, I discovered myself as a
@@ -107,7 +107,7 @@
            assets/vica-creates-tablet.jpg, assets/vica-creates-mug.jpg.
            Click-to-expand, same as every other gallery (see "GALLERY
            LIGHTBOX" in main.js and the #galleryLightbox modal below). -->
-      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2">
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2 fade-up">
         <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-brandboard.jpg">
           <img class="proj__gallery-item" src="assets/vica-creates-brandboard.jpg" alt="Vica Creates logo, business card mockup and color palette" style="--gallery-pos: top" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -117,7 +117,7 @@
           <span class="proj__gallery-expand" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="proj-content__block proj-content__gallery">
+      <div class="proj-content__block proj-content__gallery fade-up">
         <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/vica-creates-totebag.jpg">
           <img class="proj__gallery-item" src="assets/vica-creates-totebag.jpg" alt="Vica Creates tote bag mockup" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -132,7 +132,7 @@
         </div>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Project Details</h3>
         <p>
           The vibe of Vica Creates is all about fun, creativity, and vibrancy. I wanted
@@ -152,7 +152,7 @@
         </p>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Things I Did</h3>
         <ul>
           <li>Designed the brand identity, including logo, colors and visual style.</li>
@@ -203,6 +203,16 @@
       <div class="lightbox__frame" id="galleryLightboxFrame"></div>
     </div>
   </div>
+
+  <!-- FLOATING PROJECT NAV — stays on screen while scrolling, so you
+       don't have to reach the bottom of the page to move between case
+       studies (the full "NEXT PROJECT" section down there still works
+       too). -->
+  <nav class="proj-float-nav" aria-label="Project navigation">
+    <a href="project-06.html" class="proj-float-nav__btn proj-float-nav__btn--prev">← <span>Prev</span></a>
+    <a href="projects.html" class="proj-float-nav__btn proj-float-nav__btn--all" aria-label="All projects" title="All projects">⌂</a>
+    <a href="project-08.html" class="proj-float-nav__btn proj-float-nav__btn--next"><span>Next</span> →</a>
+  </nav>
 
   <script src="main.js"></script>
 </body>

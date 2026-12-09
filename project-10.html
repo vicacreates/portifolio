@@ -62,7 +62,7 @@
 
   <!-- PROJECT META -->
   <section class="proj-meta">
-    <div class="container proj-meta__grid">
+    <div class="container proj-meta__grid fade-up">
       <div class="proj-meta__item">
         <span class="proj-meta__label">Client</span>
         <p class="proj-meta__value">Educational Project</p>
@@ -85,7 +85,7 @@
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
     <div class="container">
-      <div class="proj-overview__inner">
+      <div class="proj-overview__inner fade-up">
         <h2>About the project</h2>
         <p>
           Twerk is a vertical social network tailored to the Drag community, a stage
@@ -112,7 +112,7 @@
            and assets/twerk-cover-2.jpg. Click-to-expand, same as every
            other gallery (see "GALLERY LIGHTBOX" in main.js and the
            #galleryLightbox modal below). -->
-      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2">
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2 fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 3 / 2;" data-lightbox-type="image" data-lightbox-src="assets/twerk-cover-1.jpg">
           <img class="proj__gallery-item" src="assets/twerk-cover-1.jpg" alt="Twerk app screens and logo" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -124,14 +124,14 @@
       </div>
 
       <!-- drop in as assets/twerk-showcase.mp4 -->
-      <div class="proj-content__block">
+      <div class="proj-content__block fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 3 / 2;" data-lightbox-type="video" data-lightbox-src="assets/twerk-showcase.mp4">
           <video class="proj__gallery-item" src="assets/twerk-showcase.mp4" muted loop playsinline autoplay></video>
           <span class="proj__gallery-expand" aria-hidden="true"></span>
         </div>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Project Brief</h3>
         <p><strong>Overview:</strong> Twerk is a digital community platform tailored to the Drag culture, designed to bring together performers, fans, and allies in a vibrant and inclusive online space.</p>
         <p><strong>Challenge:</strong> The challenge was to build a bold and distinctive platform made specifically for the Drag community — one that goes beyond mainstream social networks to celebrate self-expression, foster connection, and provide meaningful opportunities for learning and showcasing talent.</p>
@@ -139,7 +139,7 @@
         <p><strong>Tools:</strong> Canva, Figma, Miro, Slack, Jitter.video</p>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Things I Did</h3>
         <p>
           As part of the Twerk project team, I contributed to both Branding and UX/UI
@@ -159,7 +159,7 @@
         </p>
       </div>
 
-      <div class="proj-content__text proj-content__text--wide">
+      <div class="proj-content__text proj-content__text--wide fade-up">
         <h3>Team</h3>
         <div class="proj-content__team">
           <div class="proj-content__team-member">
@@ -222,6 +222,16 @@
       <div class="lightbox__frame" id="galleryLightboxFrame"></div>
     </div>
   </div>
+
+  <!-- FLOATING PROJECT NAV — stays on screen while scrolling, so you
+       don't have to reach the bottom of the page to move between case
+       studies (the full "NEXT PROJECT" section down there still works
+       too). -->
+  <nav class="proj-float-nav" aria-label="Project navigation">
+    <a href="project-09.html" class="proj-float-nav__btn proj-float-nav__btn--prev">← <span>Prev</span></a>
+    <a href="projects.html" class="proj-float-nav__btn proj-float-nav__btn--all" aria-label="All projects" title="All projects">⌂</a>
+    
+  </nav>
 
   <script src="main.js"></script>
 </body>

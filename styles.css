@@ -2496,6 +2496,7 @@ ul { list-style: none; }
 
 .proj-content {
   padding: 0 0 80px;
+  counter-reset: proj-section;
 }
 .proj-content__block {
   margin-bottom: 40px;
@@ -2582,29 +2583,36 @@ ul { list-style: none; }
   aspect-ratio: 3 / 2;
 }
 /* A row of videos/images at one shared height, each its own width per
-   its own aspect-ratio (e.g. a 16:9 video next to a 9:16-ish one) —
-   flexbox + align-items:stretch does this naturally; CSS Grid can't
-   (grid tracks force a shared column width, not a shared row height
-   with free-running widths). */
+   its own aspect-ratio (e.g. a 16:9 video next to a 9:16-ish one),
+   while still filling the full row width (matching the gallery grid
+   below it, instead of leaving a gap on the right). A fixed height +
+   free-running widths (what this used to do) doesn't guarantee the
+   widths add up to 100% — this does: flex-grow set to each item's own
+   aspect-ratio value, with flex-basis:0, makes width_i proportional to
+   ratio_i, which works out to an equal height for every item for free
+   (height_i = width_i / ratio_i = totalWidth / sum(ratios), the same
+   for all i) while the row as a whole still fills 100%. */
 .proj-content__video-row {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 16px;
-  height: 320px;
   margin-bottom: 40px;
 }
 .proj-content__video-row .proj__gallery-item-wrap {
+  flex-basis: 0;
+  flex-grow: var(--ratio, 1); /* set to the item's own aspect-ratio
+    value inline, e.g. style="--ratio: 1.778" for a 16:9 tile */
+  min-width: 0;
   width: auto;
-  height: 100%;
-  flex-shrink: 0;
+  height: auto;
 }
 @media (max-width: 700px) {
   .proj-content__video-row {
     flex-direction: column;
-    height: auto;
   }
   .proj-content__video-row .proj__gallery-item-wrap {
     width: 100%;
+    flex-grow: 0;
     height: auto;
   }
 }
@@ -2789,6 +2797,33 @@ ul { list-style: none; }
 }
 .proj-content__team-member a:hover { text-decoration: underline; }
 
+/* Chapter divider — marks a new phase of the same project (e.g. "the
+   launch campaign" vs. "the ongoing partnership that followed") with a
+   colored banner instead of just another numbered topic, so it reads as
+   a clear break in the page, not one more item in the same list. */
+.proj-content__chapter {
+  margin: 24px 0 8px;
+  padding: 32px 28px;
+  background: #FFF1E9;
+  border: 1px solid #FFDCC4;
+  border-radius: var(--radius-lg);
+}
+.proj-content__chapter-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FF7E47;
+  margin-bottom: 8px;
+}
+.proj-content__chapter-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
 /* Simple 2x2 gallery (Vica Creates' first 2 brand-board images, NoorD's
    4 brand-board slides) — rectangular tiles, click-to-expand like every
    other gallery. */
@@ -2852,9 +2887,20 @@ ul { list-style: none; }
   margin-bottom: 2px;
 }
 
+/* Each "topic" (Overview, Challenge, Objective, …) now reads as its own
+   clearly separated section: a divider line above it, extra breathing
+   room, and an auto-numbered eyebrow before the heading — no HTML
+   changes needed, the number comes from a CSS counter so adding or
+   reordering sections just renumbers itself. */
 .proj-content__text {
-  padding: 40px 0;
+  counter-increment: proj-section;
+  padding: 56px 0;
   max-width: 720px;
+  border-top: 1px solid var(--border);
+}
+.proj-content__text:first-child {
+  border-top: none;
+  padding-top: 0;
 }
 /* Lets one text block use the full .container width instead of the
    720px column — for content like the 5-across "Things I Do" cards,
@@ -2863,10 +2909,22 @@ ul { list-style: none; }
   max-width: none;
 }
 .proj-content__text h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+.proj-content__text h3::before {
+  content: counter(proj-section, decimal-leading-zero);
+  flex-shrink: 0;
+  font-size: 0.8rem;
   font-weight: 700;
-  margin-bottom: 16px;
+  letter-spacing: 0.08em;
+  color: #FF7E47; /* same orange used for stat accents / CTAs elsewhere */
 }
 .proj-content__text p {
   font-size: 1rem;
@@ -2888,6 +2946,48 @@ ul { list-style: none; }
   margin-bottom: 8px;
 }
 .proj-content__text li:last-child { margin-bottom: 0; }
+
+/* "Findings" list — any <ul> whose items start with a <strong> label
+   (e.g. "<strong>Location gate blocked everything</strong> Users had
+   to…") gets the numbered, divided layout instead of plain bullets:
+   detected purely structurally via :has(), so no HTML/class changes
+   were needed on the 10 project pages already using this li pattern. */
+.proj-content__text ul:has(> li > strong:first-child) {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: proj-finding;
+}
+.proj-content__text ul:has(> li > strong:first-child) > li {
+  counter-increment: proj-finding;
+  position: relative;
+  padding: 20px 0 20px 48px;
+  margin-bottom: 0;
+  border-top: 1px solid var(--border);
+}
+.proj-content__text ul:has(> li > strong:first-child) > li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.proj-content__text ul:has(> li > strong:first-child) > li::before {
+  content: counter(proj-finding, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FF7E47;
+}
+.proj-content__text ul:has(> li > strong:first-child) > li:first-child::before {
+  top: 0;
+}
+.proj-content__text ul:has(> li > strong:first-child) > li strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
 
 .proj-next {
   border-top: 1px solid var(--border);
@@ -2948,6 +3048,61 @@ ul { list-style: none; }
 @media (max-width: 700px) {
   .proj-next__row { grid-template-columns: 1fr; }
   .proj-next__link--prev { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+/* ================================================
+   FLOATING PROJECT NAV — a small always-on-screen pill (prev / all
+   projects / next) so visitors can move between case studies without
+   scrolling all the way down to the full "NEXT PROJECT" section at the
+   bottom of the page, which still exists unchanged below.
+   ================================================ */
+.proj-float-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  box-shadow: 0 10px 28px rgba(43, 43, 43, 0.14);
+}
+.proj-float-nav__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.proj-float-nav__btn:hover {
+  background: #FF7E47;
+  color: #fff;
+}
+.proj-float-nav__btn--all {
+  padding: 11px 14px;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+.proj-float-nav__btn--all:hover {
+  background: var(--border);
+  color: var(--text);
+}
+@media (max-width: 560px) {
+  .proj-float-nav { bottom: 14px; }
+  .proj-float-nav__btn { padding: 11px 14px; font-size: 0.78rem; }
+  .proj-float-nav__btn span { display: none; } /* icon-only on small screens */
 }
 
 /* ================================================

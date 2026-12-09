@@ -54,7 +54,7 @@
     </div>
     <div class="proj-hero__overlay">
       <a href="projects.html" class="proj-back">← All projects</a>
-      <span class="proj-hero__cat">Branding &amp; Mkt Strategy</span>
+      <span class="proj-hero__cat">Branding &amp; Content Strategy</span>
       <h1 class="proj-hero__title">The Future of DEI is Bold - A rebranding story</h1>
       <a href="https://www.figma.com/proto/n1FWJ3j57y7QI8RSqCVCbQ/NoorD-Web--Copy---Copy-?page-id=292%3A11637&node-id=1102-2863&p=f&viewport=501%2C488%2C0.27&t=xrywSeHJDgbBQIPI-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1102%3A2863" target="_blank" rel="noopener" class="proj-hero__live">See It In Action ↗</a>
     </div>
@@ -62,7 +62,7 @@
 
   <!-- PROJECT META -->
   <section class="proj-meta">
-    <div class="container proj-meta__grid">
+    <div class="container proj-meta__grid fade-up">
       <div class="proj-meta__item">
         <span class="proj-meta__label">Client</span>
         <p class="proj-meta__value">NoorD Consulting</p>
@@ -73,7 +73,7 @@
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Services</span>
-        <p class="proj-meta__value">Branding · Mkt Strategy</p>
+        <p class="proj-meta__value">Branding · Content Strategy</p>
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Tools</span>
@@ -85,7 +85,7 @@
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
     <div class="container">
-      <div class="proj-overview__inner">
+      <div class="proj-overview__inner fade-up">
         <h2>About the project</h2>
         <p>
           A rebranding project for NoorD Consulting with a refreshed strategy and
@@ -110,7 +110,7 @@
   <section class="proj-content">
     <div class="container">
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Project Brief</h3>
         <p><strong>Overview:</strong> NoorD Consulting is a strategic DEI consultancy working with companies to foster inclusive and equitable workplaces.</p>
         <p><strong>Challenge:</strong> The founder wanted to shift the brand from a personal identity to a bold, distinctive presence that reflects innovation and leadership in the DEI space.</p>
@@ -131,7 +131,7 @@
            (horizontal) below. Click-to-expand, same as every other
            gallery (see "GALLERY LIGHTBOX" in main.js and the
            #galleryLightbox modal below). -->
-      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2">
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2 fade-up">
         <div class="proj__gallery-item-wrap" data-lightbox-type="image" data-lightbox-src="assets/noord-brandboard-1.jpg">
           <img class="proj__gallery-item" src="assets/noord-brandboard-1.jpg" alt="NoorD Consulting logo and color palette" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -149,14 +149,14 @@
           <span class="proj__gallery-expand" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="proj-content__block">
+      <div class="proj-content__block fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 16 / 9;" data-lightbox-type="video" data-lightbox-src="assets/noord-video.mp4">
           <video class="proj__gallery-item" src="assets/noord-video.mp4" muted loop playsinline autoplay></video>
           <span class="proj__gallery-expand" aria-hidden="true"></span>
         </div>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Things I Did</h3>
         <p>
           As part of the project team, I focused on branding, including the creation of
@@ -169,7 +169,7 @@
         </p>
       </div>
 
-      <div class="proj-content__text proj-content__text--wide">
+      <div class="proj-content__text proj-content__text--wide fade-up">
         <h3>Team</h3>
         <div class="proj-content__team">
           <div class="proj-content__team-member">
@@ -236,6 +236,16 @@
       <div class="lightbox__frame" id="galleryLightboxFrame"></div>
     </div>
   </div>
+
+  <!-- FLOATING PROJECT NAV — stays on screen while scrolling, so you
+       don't have to reach the bottom of the page to move between case
+       studies (the full "NEXT PROJECT" section down there still works
+       too). -->
+  <nav class="proj-float-nav" aria-label="Project navigation">
+    <a href="project-07.html" class="proj-float-nav__btn proj-float-nav__btn--prev">← <span>Prev</span></a>
+    <a href="projects.html" class="proj-float-nav__btn proj-float-nav__btn--all" aria-label="All projects" title="All projects">⌂</a>
+    <a href="project-09.html" class="proj-float-nav__btn proj-float-nav__btn--next"><span>Next</span> →</a>
+  </nav>
 
   <script src="main.js"></script>
 </body>

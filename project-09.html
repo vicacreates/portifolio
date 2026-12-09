@@ -63,7 +63,7 @@
 
   <!-- PROJECT META -->
   <section class="proj-meta">
-    <div class="container proj-meta__grid">
+    <div class="container proj-meta__grid fade-up">
       <div class="proj-meta__item">
         <span class="proj-meta__label">Client</span>
         <p class="proj-meta__value">Confidential</p>
@@ -86,7 +86,7 @@
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
     <div class="container">
-      <div class="proj-overview__inner">
+      <div class="proj-overview__inner fade-up">
         <h2>About the project</h2>
         <p>
           KindRed is a user-centered app concept that enhances youth engagement in
@@ -113,7 +113,7 @@
       <!-- drop in as assets/kindred-cover.jpg. Click-to-expand, same as
            every other gallery (see "GALLERY LIGHTBOX" in main.js and the
            #galleryLightbox modal below). -->
-      <div class="proj-content__block">
+      <div class="proj-content__block fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 16 / 9;" data-lightbox-type="image" data-lightbox-src="assets/kindred-cover.jpg">
           <img class="proj__gallery-item" src="assets/kindred-cover.jpg" alt="KindRed app overview" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -122,7 +122,7 @@
 
       <!-- App feature screens (6 images, all gif) — drop in as
            assets/kindred-feature-1.gif … assets/kindred-feature-6.gif. -->
-      <div class="proj-content__block proj-content__gallery">
+      <div class="proj-content__block proj-content__gallery fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 3 / 2;" data-lightbox-type="image" data-lightbox-src="assets/kindred-feature-1.gif">
           <img class="proj__gallery-item" src="assets/kindred-feature-1.gif" alt="KindRed — secure login" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -151,7 +151,7 @@
 
       <!-- Brand mood + UI slides (2 images, first gif, second jpg) —
            drop in as assets/kindred-brand-1.gif and assets/kindred-brand-2.jpg. -->
-      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2">
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--2x2 fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 3 / 2;" data-lightbox-type="image" data-lightbox-src="assets/kindred-brand-1.gif">
           <img class="proj__gallery-item" src="assets/kindred-brand-1.gif" alt="KindRed brand mood — calm, optimism and vivacity" style="--gallery-pos: left" />
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -162,7 +162,7 @@
         </div>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Project Brief</h3>
         <p><strong>Overview:</strong> A specialized care organization supporting young people (13–25) with addiction, offering medical, psychological, and social support while involving family in treatment.</p>
         <p><strong>Challenge:</strong> Low engagement with treatment plans due to lost materials, lack of reminders, difficult tasks, and negative emotional impact.</p>
@@ -170,7 +170,7 @@
         <p><strong>Tools:</strong> Figma, Illustrator, Jitter.video, CapCut, Miro, Slack</p>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Things I Did</h3>
         <p>
           As part of a collaborative team, I focused on conception, Figma prototyping and
@@ -186,14 +186,14 @@
       </div>
 
       <!-- Presentation video (horizontal) — drop in as assets/kindred-video.mp4 -->
-      <div class="proj-content__block">
+      <div class="proj-content__block fade-up">
         <div class="proj__gallery-item-wrap" style="aspect-ratio: 16 / 9;" data-lightbox-type="video" data-lightbox-src="assets/kindred-video.mp4">
           <video class="proj__gallery-item" src="assets/kindred-video.mp4" muted loop playsinline autoplay></video>
           <span class="proj__gallery-expand" aria-hidden="true"></span>
         </div>
       </div>
 
-      <div class="proj-content__text proj-content__text--wide">
+      <div class="proj-content__text proj-content__text--wide fade-up">
         <h3>Team</h3>
         <div class="proj-content__team">
           <div class="proj-content__team-member">
@@ -255,6 +255,16 @@
       <div class="lightbox__frame" id="galleryLightboxFrame"></div>
     </div>
   </div>
+
+  <!-- FLOATING PROJECT NAV — stays on screen while scrolling, so you
+       don't have to reach the bottom of the page to move between case
+       studies (the full "NEXT PROJECT" section down there still works
+       too). -->
+  <nav class="proj-float-nav" aria-label="Project navigation">
+    <a href="project-08.html" class="proj-float-nav__btn proj-float-nav__btn--prev">← <span>Prev</span></a>
+    <a href="projects.html" class="proj-float-nav__btn proj-float-nav__btn--all" aria-label="All projects" title="All projects">⌂</a>
+    <a href="project-10.html" class="proj-float-nav__btn proj-float-nav__btn--next"><span>Next</span> →</a>
+  </nav>
 
   <script src="main.js"></script>
 </body>

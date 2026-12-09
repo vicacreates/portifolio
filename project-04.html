@@ -54,7 +54,7 @@
     </div>
     <div class="proj-hero__overlay">
       <a href="projects.html" class="proj-back">← All projects</a>
-      <span class="proj-hero__cat">Mkt Strategy &amp; Content Creation</span>
+      <span class="proj-hero__cat">Content Creation</span>
       <h1 class="proj-hero__title">Explore the Secret Garden</h1>
       <a href="https://www.instagram.com/vicksecretgarden" target="_blank" rel="noopener" class="proj-hero__live">See It In Action ↗</a>
     </div>
@@ -62,7 +62,7 @@
 
   <!-- PROJECT META -->
   <section class="proj-meta">
-    <div class="container proj-meta__grid">
+    <div class="container proj-meta__grid fade-up">
       <div class="proj-meta__item">
         <span class="proj-meta__label">Client</span>
         <p class="proj-meta__value">Several — Personal Project</p>
@@ -73,7 +73,7 @@
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Services</span>
-        <p class="proj-meta__value">Mkt Strategy · Content Creation</p>
+        <p class="proj-meta__value">Content Creation</p>
       </div>
       <div class="proj-meta__item">
         <span class="proj-meta__label">Tools</span>
@@ -85,7 +85,7 @@
   <!-- PROJECT OVERVIEW -->
   <section class="proj-overview">
     <div class="container">
-      <div class="proj-overview__inner">
+      <div class="proj-overview__inner fade-up">
         <h2>About the project</h2>
         <p>
           At @vicksecretgarden, I create a cozy space where anime, manga, and games come
@@ -111,7 +111,7 @@
            assets/secret-garden-reel-4.mp4 (vertical, 9:16). Click-to-expand
            like every other gallery (see "GALLERY LIGHTBOX" in main.js and
            the #galleryLightbox modal below). -->
-      <div class="proj-content__block proj-content__gallery proj-content__gallery--video proj-content__gallery--4col">
+      <div class="proj-content__block proj-content__gallery proj-content__gallery--video proj-content__gallery--4col fade-up">
         <div class="proj__gallery-item-wrap" data-lightbox-type="video" data-lightbox-src="assets/secret-garden-reel-1.mp4">
           <video class="proj__gallery-item" src="assets/secret-garden-reel-1.mp4" muted loop playsinline autoplay></video>
           <span class="proj__gallery-expand" aria-hidden="true"></span>
@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <div class="proj-content__text">
+      <div class="proj-content__text fade-up">
         <h3>Project Details — How the magic happens</h3>
         <p><strong>Storytelling &amp; Concept:</strong></p>
         <ul>
@@ -154,7 +154,7 @@
         </ul>
       </div>
 
-      <div class="proj-content__text proj-content__text--wide">
+      <div class="proj-content__text proj-content__text--wide fade-up">
         <h3>Things I Do</h3>
         <div class="proj-content__cards">
           <div class="proj-content__card">
@@ -221,6 +221,16 @@
       <div class="lightbox__frame" id="galleryLightboxFrame"></div>
     </div>
   </div>
+
+  <!-- FLOATING PROJECT NAV — stays on screen while scrolling, so you
+       don't have to reach the bottom of the page to move between case
+       studies (the full "NEXT PROJECT" section down there still works
+       too). -->
+  <nav class="proj-float-nav" aria-label="Project navigation">
+    <a href="project-svensk.html" class="proj-float-nav__btn proj-float-nav__btn--prev">← <span>Prev</span></a>
+    <a href="projects.html" class="proj-float-nav__btn proj-float-nav__btn--all" aria-label="All projects" title="All projects">⌂</a>
+    <a href="project-05.html" class="proj-float-nav__btn proj-float-nav__btn--next"><span>Next</span> →</a>
+  </nav>
 
   <script src="main.js"></script>
 </body>
