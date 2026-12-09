@@ -3090,12 +3090,12 @@ ul { list-style: none; }
   background: #FF7E47;
   color: #fff;
 }
-.proj-float-nav__btn--all {
+.proj-float-nav__btn--top {
   padding: 11px 14px;
-  font-size: 1.05rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
-.proj-float-nav__btn--all:hover {
+.proj-float-nav__btn--top:hover {
   background: var(--border);
   color: var(--text);
 }
